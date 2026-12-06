@@ -1,0 +1,294 @@
+/**
+ * JSprocket – privacy-friendly embeds: two-click placeholder, layouts "video" and "map".
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jsprocket {
+  --jps-embed-shadow: 0 18px 48px rgb(0 0 0 / .14);
+}
+
+/* ---------- Two-click placeholder ---------- */
+.jps-consent {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+  background: #1f2430;
+  color: #fff;
+}
+
+.jps-consent-video {
+  aspect-ratio: var(--jps-ratio, 16 / 9);
+  container: jps-consent / inline-size;
+}
+
+/* Small players (video gallery, narrow columns): compact notice */
+@container jps-consent (max-width: 460px) {
+  .jps-consent-box { padding: .75rem 1rem; }
+  .jsprocket .jps-consent-load { margin-bottom: .5rem; padding: .55rem 1rem; font-size: .875rem; }
+  .jps-consent-text { margin-bottom: .375rem; font-size: .72rem; line-height: 1.35; }
+  .jps-consent-remember { font-size: .72rem; }
+}
+
+@container jps-consent (max-width: 300px) {
+  .jps-consent-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+}
+
+.jps-consent-map {
+  height: var(--jps-map-height, 450px);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 46px, rgb(31 36 48 / .07) 46px 48px),
+    repeating-linear-gradient(90deg, transparent 0 46px, rgb(31 36 48 / .07) 46px 48px),
+    #e9edf3;
+  color: #1f2430;
+}
+
+[data-bs-theme="dark"] .jps-consent-map {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 46px, rgb(255 255 255 / .05) 46px 48px),
+    repeating-linear-gradient(90deg, transparent 0 46px, rgb(255 255 255 / .05) 46px 48px),
+    #262b36;
+}
+
+.jsprocket .jps-consent-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.jps-consent-video .jps-consent-poster { filter: brightness(.5); }
+
+.jps-consent-box {
+  position: relative;
+  max-width: 34rem;
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.jps-consent-map .jps-consent-box {
+  margin: 1rem;
+  border-radius: var(--jps-radius);
+  background: rgb(255 255 255 / .94);
+  box-shadow: 0 10px 30px rgb(0 0 0 / .12);
+}
+
+.jsprocket .jps-consent-load {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  margin-bottom: .875rem;
+  padding: .75rem 1.375rem;
+  border: 0;
+  border-radius: var(--jps-btn-radius, 999px);
+  background: var(--jps-accent, var(--bs-primary, #0d6efd));
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .25);
+  transition: transform .2s var(--jps-ease);
+}
+
+.jsprocket .jps-consent-load:hover { transform: scale(1.04); }
+
+.jsprocket .jps-consent-load:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.jps-consent-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  background: currentColor;
+  -webkit-mask: var(--jps-consent-icon) center / contain no-repeat;
+  mask: var(--jps-consent-icon) center / contain no-repeat;
+}
+
+.jps-consent-icon-play {
+  --jps-consent-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z'/%3E%3C/svg%3E");
+}
+
+.jps-consent-icon-map {
+  --jps-consent-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
+}
+
+.jps-consent-text {
+  margin: 0 0 .625rem;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.jsprocket .jps-consent-text a { color: inherit; text-decoration: underline; }
+
+.jps-consent-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.jps-consent-remember input { margin: 0; }
+
+.jps-consent.is-loaded { background: #000; }
+
+.jps-consent.is-loaded iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.jsprocket .jps-consent-revoke {
+  display: block;
+  margin: .5rem 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bs-secondary-color, #6c757d);
+  font-size: .78rem;
+  text-decoration: underline;
+}
+
+.jps-embed-missing {
+  padding: 1rem;
+  border: 1px dashed var(--bs-border-color, #dee2e6);
+  border-radius: var(--jps-radius);
+  color: var(--bs-secondary-color, #6c757d);
+  font-size: .9rem;
+  text-align: center;
+}
+
+/* ---------- Layout "video" ---------- */
+.jps-video-frame-soft :is(.jps-consent, .jps-video-file) {
+  border-radius: var(--jps-radius);
+  box-shadow: var(--jps-embed-shadow);
+}
+
+.jps-video-file {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--jps-ratio, 16 / 9);
+  object-fit: cover;
+  background: #000;
+}
+
+.jps-videos-default {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 65rem;
+  margin-inline: auto;
+}
+
+.jps-videos-default .jps-video.is-portrait {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.jps-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--jps-columns, 3), minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+@container jps (max-width: 900px) {
+  .jps-videos-grid { grid-template-columns: repeat(min(var(--jps-columns, 3), 2), minmax(0, 1fr)); }
+}
+
+@container jps (max-width: 560px) {
+  .jps-videos-grid { grid-template-columns: 1fr; }
+}
+
+
+.jps-video-caption { margin-top: 1rem; }
+.jps-video-title { margin: 0 0 .35rem; font-size: 1.25rem; }
+.jps-videos-grid .jps-video-title { font-size: 1.05rem; }
+.jps-video-text > :last-child { margin-bottom: 0; }
+
+/* ---------- Layout "map" ---------- */
+.jps-map { position: relative; }
+
+.jps-map-frame-soft .jps-consent {
+  border-radius: var(--jps-radius);
+  box-shadow: var(--jps-embed-shadow);
+}
+
+.jps-map-gray :is(.jps-consent iframe, .jps-consent-poster) { filter: grayscale(1); }
+
+.jps-map-locations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin-bottom: 1.25rem;
+}
+
+.jsprocket .jps-map-location {
+  padding: .4rem 1rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: var(--jps-btn-radius, 999px);
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #212529);
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+.jsprocket .jps-map-location:hover { border-color: var(--jps-accent, var(--bs-primary, #0d6efd)); }
+
+.jsprocket .jps-map-location[aria-pressed="true"] {
+  border-color: var(--jps-accent, var(--bs-primary, #0d6efd));
+  background: var(--jps-accent, var(--bs-primary, #0d6efd));
+  color: #fff;
+}
+
+.jps-map-card {
+  position: absolute;
+  top: 50%;
+  left: 2rem;
+  z-index: 2;
+  width: min(21rem, calc(100% - 4rem));
+  transform: translateY(-50%);
+  padding: 1.75rem;
+  border-radius: var(--jps-radius);
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #212529);
+  box-shadow: 0 18px 48px rgb(0 0 0 / .16);
+}
+
+.jps-map-card[hidden] { display: none; }
+.jps-map-card-right .jps-map-card { left: auto; right: 2rem; }
+.jps-map-card-title { margin: 0 0 .5rem; font-size: 1.2rem; }
+.jps-map-card address, .jps-map-card-text { margin-bottom: .75rem; font-style: normal; }
+.jps-map-card-text > :last-child { margin-bottom: 0; }
+.jps-map-card-contact { margin: 0 0 1rem; padding: 0; list-style: none; }
+.jps-map-card-contact li + li { margin-top: .25rem; }
+.jsprocket .jps-map-card-contact a { color: var(--jps-accent, var(--bs-primary, #0d6efd)); }
+
+/* Leave the consent box visible next to the card */
+.jps-map-card-left .jps-consent-map:not(.is-loaded) { padding-left: min(25rem, 40%); }
+.jps-map-card-right .jps-consent-map:not(.is-loaded) { padding-right: min(25rem, 40%); }
+
+.jps-map-route { margin-top: .875rem; text-align: end; }
+
+@container jps (max-width: 760px) {
+  .jps-map-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin: -2.5rem 1rem 0;
+    transform: none;
+  }
+
+  .jps-map-card-right .jps-map-card { right: auto; }
+
+  .jps-map-card-left .jps-consent-map:not(.is-loaded),
+  .jps-map-card-right .jps-consent-map:not(.is-loaded) { padding: 0 0 2rem; }
+
+  .jps-consent-box { padding: 1.125rem; }
+  .jps-consent-text { font-size: .8rem; }
+}

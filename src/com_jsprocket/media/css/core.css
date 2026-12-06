@@ -1,0 +1,222 @@
+/**
+ * JSprocket – shared styles for all layouts.
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ *
+ * Custom properties can be overridden in the template, e.g.
+ *   .jsprocket { --jps-duration: 600ms; --jps-radius: 0; }
+ */
+.jsprocket {
+  /* Soft ease-out: starts gently, glides out (no abrupt jump at the start) */
+  --jps-duration: 750ms;
+  --jps-ease: cubic-bezier(.25, .75, .3, 1);
+  --jps-stagger: 90ms;
+  --jps-radius: var(--bs-border-radius, .375rem);
+  --jps-gap: 1rem;
+  margin-block-end: var(--jps-gap);
+  /* Layouts react to the width of their column (module position), not to the viewport */
+  container: jps / inline-size;
+}
+
+/* Zero specificity (:where), so every layout rule wins over these defaults */
+:where(.jsprocket img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--jps-radius);
+}
+
+.jsprocket .jps-subtitle {
+  display: block;
+  font-size: .875em;
+  /* No opacity: many templates already use a grey body colour, a transparent subtitle would fall below WCAG AA */
+}
+
+/* Placeholder for entries without image */
+.jps-placeholder {
+  background: linear-gradient(135deg, var(--bs-primary, #0d6efd), var(--bs-dark, #212529));
+}
+
+/* Play / pause button for moving content (WCAG 2.2.2) – carousels, tickers */
+.jsprocket .jps-play-toggle {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: .75rem;
+  inset-inline-end: .75rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(0 0 0 / .45);
+  transition: background-color var(--jps-duration) var(--jps-ease);
+}
+
+.jsprocket .jps-play-toggle:hover,
+.jsprocket .jps-play-toggle:focus-visible {
+  background: rgb(0 0 0 / .75);
+}
+
+.jsprocket .jps-icon-pause,
+.jsprocket .jps-icon-play {
+  display: block;
+  width: .8rem;
+  height: .8rem;
+}
+
+.jsprocket .jps-icon-pause {
+  border-inline: .25rem solid currentColor;
+}
+
+.jsprocket .jps-icon-play {
+  margin-inline-start: .15rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Play button inside a navigation bar (strips, quotes, headlines) */
+.jsprocket .jps-play-toggle.jps-play-inline {
+  position: static;
+  color: var(--bs-body-color, #212529);
+  background: var(--bs-secondary-bg, #e9ecef);
+}
+
+/* Option "Animation speed" (widget or component options) */
+.jsprocket[data-jps-speed="slow"] { --jps-duration: 1.1s; --jps-stagger: 130ms; }
+.jsprocket[data-jps-speed="fast"] { --jps-duration: 420ms; --jps-stagger: 55ms; }
+
+/* Entries fade in one after another */
+/* Uses the separate "translate" property, so transform-based hover effects (scale, lift) keep working */
+@keyframes jps-fade-up {
+  from { opacity: 0; translate: 0 1rem; }
+  to   { opacity: 1; translate: none; }
+}
+
+.jsprocket .jps-item {
+  animation: jps-fade-up var(--jps-duration) var(--jps-ease) both;
+  animation-delay: calc(var(--jps-index, 0) * var(--jps-stagger));
+}
+
+/* Browsers with scroll-driven animations: fade in when the entry scrolls into view */
+@supports (animation-timeline: view()) {
+  .jsprocket .jps-item {
+    animation-delay: 0s;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jsprocket *,
+  .jsprocket *::before,
+  .jsprocket *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Display option "Titles: hide" – titles stay available to screen readers
+ * ---------------------------------------------------------------------------------------- */
+.jps-no-titles :is(.card-title, .card-subtitle, .jps-subtitle, .jps-grid-title, .jps-strip-title, .jps-tile-title, .jps-slider-title, .jps-slider-content-title, .jps-features-title, .jps-panel-title, .jps-accordion-title):not(.stretched-link) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Card bodies that only held the (now hidden) title take no space */
+.jps-no-titles .card-body:not(:has(> :not(.card-title, .card-subtitle, .jps-subtitle))) {
+  padding: 0;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Helper classes for the "CSS class" option
+ * ---------------------------------------------------------------------------------------- */
+
+/* Dark surface, e.g. for white logos */
+.jsprocket.jps-surface-dark {
+  --jps-surface: #1d2238;
+  padding: clamp(1rem, 4cqi, 2.5rem);
+  color: #fff;
+  background: var(--jps-surface);
+  border-radius: var(--jps-radius);
+}
+
+/* Light surface, e.g. for dark logos */
+.jsprocket.jps-surface-light {
+  padding: clamp(1rem, 4cqi, 2.5rem);
+  background: #f3f4f8;
+  border-radius: var(--jps-radius);
+}
+
+/* Logos: never cropped, no card frame, slightly dimmed until hover */
+.jps-logos :is(.card, .jps-card) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.jps-logos img {
+  object-fit: contain !important;
+  padding: 8% 12%;
+  opacity: .75;
+  transition: opacity var(--jps-duration) var(--jps-ease);
+}
+
+.jps-logos :is(li, figure, .card):hover img {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * No underlines on links inside widgets – also overrides templates that underline on hover.
+ * Keyboard focus stays visible through the outline.
+ * ---------------------------------------------------------------------------------------- */
+.jsprocket a,
+.jsprocket a:is(:hover, :focus, :focus-visible, :active) {
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Dark mode (Bootstrap 5.3: data-bs-theme="dark", used by Astroid, Cassiopeia & co.)
+ * Many templates use a dark primary colour that is fine on white but too dark on a dark page.
+ * Outline buttons and links in widgets use the lighter "text emphasis" variant instead.
+ * ---------------------------------------------------------------------------------------- */
+[data-bs-theme="dark"] .jsprocket {
+  --jps-primary-on-dark: var(--bs-primary-text-emphasis, color-mix(in srgb, var(--bs-primary, #0d6efd) 55%, #fff));
+}
+
+[data-bs-theme="dark"] .jsprocket .btn-outline-primary {
+  --bs-btn-color: var(--jps-primary-on-dark);
+  --bs-btn-border-color: var(--jps-primary-on-dark);
+  --bs-btn-disabled-color: var(--jps-primary-on-dark);
+  --bs-btn-disabled-border-color: var(--jps-primary-on-dark);
+}
+
+[data-bs-theme="dark"] .jsprocket .btn-link {
+  --bs-btn-color: var(--jps-primary-on-dark);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Neutral navigation buttons (previous/next of strips & stripes) follow the text colour of the
+ * page instead of the template's "secondary" colour – some templates use a dark grey there that
+ * disappears on a dark page.
+ * ---------------------------------------------------------------------------------------- */
+.jsprocket .btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: color-mix(in srgb, var(--bs-body-color) 45%, transparent);
+  --bs-btn-hover-color: var(--bs-body-bg);
+  --bs-btn-hover-bg: var(--bs-body-color);
+  --bs-btn-hover-border-color: var(--bs-body-color);
+  --bs-btn-active-color: var(--bs-body-bg);
+  --bs-btn-active-bg: var(--bs-body-color);
+  --bs-btn-active-border-color: var(--bs-body-color);
+  --bs-btn-disabled-color: var(--bs-body-color);
+  --bs-btn-disabled-border-color: color-mix(in srgb, var(--bs-body-color) 30%, transparent);
+}

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "features": hero slider based on Bootstrap 5 Carousel -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_FEATURES</title>
+    <description>COM_JSPROCKET_LAYOUT_FEATURES_DESC</description>
+
+    <themes>
+        <theme name="slideshow">COM_JSPROCKET_THEME_SLIDESHOW</theme>
+        <theme name="showcase">COM_JSPROCKET_THEME_SHOWCASE</theme>
+        <theme name="overlap">COM_JSPROCKET_THEME_OVERLAP</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.features</style>
+        <script>com_jsprocket.carousel</script>
+    </assets>
+
+    <params>
+        <field name="features_height" type="list" label="COM_JSPROCKET_FEATURES_HEIGHT_LABEL" description="COM_JSPROCKET_FEATURES_HEIGHT_DESC" default="60vh">
+            <option value="auto">COM_JSPROCKET_HEIGHT_AUTO</option>
+            <option value="400px">400 px</option>
+            <option value="600px">600 px</option>
+            <option value="50vh">COM_JSPROCKET_HEIGHT_50VH</option>
+            <option value="60vh">COM_JSPROCKET_HEIGHT_60VH</option>
+            <option value="80vh">COM_JSPROCKET_HEIGHT_80VH</option>
+            <option value="100vh">COM_JSPROCKET_HEIGHT_100VH</option>
+        </field>
+        <field name="features_animation" type="list" label="COM_JSPROCKET_FEATURES_ANIMATION_LABEL" default="slide">
+            <option value="slide">COM_JSPROCKET_ANIMATION_SLIDE</option>
+            <option value="fade">COM_JSPROCKET_ANIMATION_FADE</option>
+        </field>
+        <field name="features_speed" type="list" label="COM_JSPROCKET_FEATURES_SPEED_LABEL" description="COM_JSPROCKET_FEATURES_SPEED_DESC" default="normal" validate="options">
+            <option value="slow">COM_JSPROCKET_SPEED_SLOW</option>
+            <option value="normal">COM_JSPROCKET_SPEED_NORMAL</option>
+            <option value="fast">COM_JSPROCKET_SPEED_FAST</option>
+        </field>
+        <field name="features_kenburns" type="radio" label="COM_JSPROCKET_FEATURES_KENBURNS_LABEL" description="COM_JSPROCKET_FEATURES_KENBURNS_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="features_autoplay" type="radio" label="COM_JSPROCKET_AUTOPLAY_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="features_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" description="COM_JSPROCKET_INTERVAL_DESC" default="6" min="2" max="60" filter="integer" showon="features_autoplay:1" />
+        <field name="features_pause_hover" type="radio" label="COM_JSPROCKET_PAUSE_HOVER_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer" showon="features_autoplay:1">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="features_arrows" type="radio" label="COM_JSPROCKET_ARROWS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="features_indicators" type="radio" label="COM_JSPROCKET_INDICATORS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="features_caption" type="list" label="COM_JSPROCKET_FEATURES_CAPTION_LABEL" default="start">
+            <option value="start">COM_JSPROCKET_POSITION_LEFT</option>
+            <option value="center">COM_JSPROCKET_POSITION_CENTER</option>
+            <option value="end">COM_JSPROCKET_POSITION_RIGHT</option>
+        </field>
+        <field name="features_overlay" type="radio" label="COM_JSPROCKET_FEATURES_OVERLAY_LABEL" description="COM_JSPROCKET_FEATURES_OVERLAY_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="features_heading" type="list" label="COM_JSPROCKET_HEADING_TAG_LABEL" default="h2" validate="options">
+            <option value="h2">h2</option>
+            <option value="h3">h3</option>
+            <option value="h4">h4</option>
+            <option value="div">div</option>
+        </field>
+    </params>
+</layout>

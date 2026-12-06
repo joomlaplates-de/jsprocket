@@ -1,0 +1,169 @@
+/**
+ * JSprocket – layout "sliders" (image accordion)
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jps-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.jps-slider-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 4rem;
+  overflow: hidden;
+  color: #fff;
+  border-radius: var(--jps-radius);
+  background: var(--bs-dark, #212529);
+  transition: flex-grow calc(var(--jps-duration) * 1.4) var(--jps-ease), min-height calc(var(--jps-duration) * 1.4) var(--jps-ease);
+}
+
+.jps-slider-panel.is-active {
+  flex-grow: 5;
+  min-height: calc(var(--jps-height, 420px) * .75);
+}
+
+.jps-slider-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform calc(var(--jps-duration) * 3) var(--jps-ease), filter var(--jps-duration) var(--jps-ease);
+}
+
+.jps-slider-panel.is-active .jps-slider-img {
+  transform: scale(1.04);
+}
+
+/* Inactive panels darker, so the active one stands out */
+.jps-slider-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(0 0 0 / .7), rgb(0 0 0 / .1) 60%);
+  transition: background-color var(--jps-duration) var(--jps-ease);
+}
+
+.jps-overlay .jps-slider-panel:not(.is-active)::after {
+  background-color: rgb(0 0 0 / .45);
+}
+
+.jps-slider-heading {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.jps-slider-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 4rem;
+  padding: 1rem;
+  border: 0;
+  font-weight: 600;
+  text-align: start;
+  color: inherit;
+  background: transparent;
+}
+
+.jps-slider-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+.jps-slider-panel.is-active .jps-slider-heading {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.jps-slider-panel.is-active .jps-slider-toggle {
+  height: 100%;
+}
+
+.jps-slider-content {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  padding: 1.25rem;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 1rem;
+  transition: opacity var(--jps-duration) var(--jps-ease), translate var(--jps-duration) var(--jps-ease), visibility 0s linear var(--jps-duration);
+}
+
+.jps-slider-panel.is-active .jps-slider-content {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(var(--jps-duration) * .6), calc(var(--jps-duration) * .6), 0s;
+}
+
+.jps-slider-content .jps-kicker {
+  margin: 0 0 .25rem;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+
+.jps-slider-content-title {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.25rem, 3cqi, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.jps-slider-text {
+  max-width: 36rem;
+  margin-bottom: .75rem;
+  font-size: .95rem;
+}
+
+.jps-slider-text > :last-child {
+  margin-bottom: 0;
+}
+
+/* Wide widgets: panels side by side, titles of inactive panels run vertically */
+@container jps (min-width: 40rem) {
+  .jps-sliders {
+    flex-direction: row;
+    height: var(--jps-height, 420px);
+  }
+
+  .jps-slider-panel,
+  .jps-slider-panel.is-active {
+    min-height: 0;
+  }
+
+  .jps-slider-panel:not(.is-active) .jps-slider-heading {
+    position: absolute;
+    inset: 0;
+  }
+
+  .jps-slider-panel:not(.is-active) .jps-slider-toggle {
+    height: 100%;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 1.25rem .5rem;
+  }
+
+  .jps-slider-panel:not(.is-active) .jps-slider-title {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    white-space: nowrap;
+  }
+}
+
+/* Templates often give headings their own colour – on the image the titles must stay white */
+.jps-slider-panel :is(h2, h3, h4, h5, h6, .jps-slider-title, .jps-slider-heading, .jps-slider-content-title, .jps-subtitle) {
+  color: inherit;
+}

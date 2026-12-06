@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "dotnav": dots at the window edge that jump to sections of the page and show where you are (based on JP DotNav 2.5, without UIkit) -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_DOTNAV</title>
+    <description>COM_JSPROCKET_LAYOUT_DOTNAV_DESC</description>
+    <providers>custom</providers>
+
+    <themes>
+        <theme name="dots">COM_JSPROCKET_THEME_DOTNAV_DOTS</theme>
+        <theme name="lines">COM_JSPROCKET_THEME_DOTNAV_LINES</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.sidenav</style>
+        <script>com_jsprocket.sidenav</script>
+    </assets>
+
+    <params>
+        <field name="sn_position" type="list" label="COM_JSPROCKET_SN_POSITION_LABEL" default="right" validate="options">
+            <option value="left">COM_JSPROCKET_POSITION_LEFT</option>
+            <option value="right">COM_JSPROCKET_POSITION_RIGHT</option>
+        </field>
+        <field name="sn_top" type="number" label="COM_JSPROCKET_SN_TOP_LABEL" description="COM_JSPROCKET_SN_TOP_DESC" default="50" min="5" max="95" step="1" filter="integer" />
+        <field name="sn_size" type="list" label="COM_JSPROCKET_SN_SIZE_LABEL" default="m" validate="options">
+            <option value="s">COM_JSPROCKET_SIZE_S</option>
+            <option value="m">COM_JSPROCKET_SIZE_M</option>
+            <option value="l">COM_JSPROCKET_SIZE_L</option>
+        </field>
+        <field name="sn_color" type="color" label="COM_JSPROCKET_DN_COLOR_LABEL" description="COM_JSPROCKET_SN_COLOR_EMPTY_DESC" format="hex" default="" filter="string" />
+        <field name="sn_color_hover" type="color" label="COM_JSPROCKET_DN_ACTIVE_LABEL" description="COM_JSPROCKET_SN_COLOR_EMPTY_DESC" format="hex" default="" filter="string" />
+        <field name="sn_tooltips" type="radio" label="COM_JSPROCKET_SN_TOOLTIPS_LABEL" description="COM_JSPROCKET_SN_TOOLTIPS_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="dn_spy" type="radio" label="COM_JSPROCKET_DN_SPY_LABEL" description="COM_JSPROCKET_DN_SPY_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="sn_hide" type="list" label="COM_JSPROCKET_SN_HIDE_LABEL" default="phone" validate="options">
+            <option value="none">COM_JSPROCKET_SN_HIDE_NONE</option>
+            <option value="phone">COM_JSPROCKET_SN_HIDE_PHONE</option>
+            <option value="tablet">COM_JSPROCKET_SN_HIDE_TABLET</option>
+        </field>
+    </params>
+</layout>

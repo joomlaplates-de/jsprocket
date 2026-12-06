@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form addfieldprefix="JoomlaPlates\Component\JSprocket\Administrator\Field">
+    <fieldset name="details">
+        <field
+            name="id"
+            type="number"
+            label="JGLOBAL_FIELD_ID_LABEL"
+            default="0"
+            class="readonly"
+            readonly="true"
+        />
+        <field
+            name="title"
+            type="text"
+            label="JGLOBAL_TITLE"
+            maxlength="255"
+            required="true"
+        />
+        <field
+            name="layout"
+            type="sprocketlayout"
+            label="COM_JSPROCKET_FIELD_LAYOUT_LABEL"
+            description="COM_JSPROCKET_FIELD_LAYOUT_DESC"
+            required="true"
+            onchange="Joomla.submitform('widget.reload', this.form)"
+        />
+        <field
+            name="theme"
+            type="sprockettheme"
+            picker_size="xs"
+            label="COM_JSPROCKET_FIELD_THEME_LABEL"
+            description="COM_JSPROCKET_FIELD_THEME_DESC"
+        />
+        <field
+            name="provider"
+            type="sprocketprovider"
+            label="COM_JSPROCKET_FIELD_PROVIDER_LABEL"
+            description="COM_JSPROCKET_FIELD_PROVIDER_DESC"
+            default="custom"
+            onchange="Joomla.submitform('widget.reload', this.form)"
+        />
+    </fieldset>
+
+    <!-- Sidebar (joomla.edit.global) -->
+    <field
+        name="state"
+        type="list"
+        label="JSTATUS"
+        class="form-select-color-state"
+        default="1"
+        validate="options"
+        >
+        <option value="1">JPUBLISHED</option>
+        <option value="0">JUNPUBLISHED</option>
+        <option value="-2">JTRASHED</option>
+    </field>
+    <field
+        name="access"
+        type="accesslevel"
+        label="JFIELD_ACCESS_LABEL"
+        filter="UINT"
+        validate="options"
+    />
+    <field
+        name="language"
+        type="contentlanguage"
+        label="JFIELD_LANGUAGE_LABEL"
+        >
+        <option value="*">JALL</option>
+    </field>
+    <field
+        name="note"
+        type="text"
+        label="COM_JSPROCKET_FIELD_NOTE_LABEL"
+        maxlength="255"
+    />
+
+    <!-- Own entries: the inner <form> is built by WidgetModel::injectItemForm() from forms/item.xml + layout fields -->
+    <fieldset name="items">
+        <field
+            name="items"
+            type="subform"
+            label="COM_JSPROCKET_FIELD_ITEMS_LABEL"
+            multiple="true"
+            min="0"
+            layout="joomla.form.field.subform.repeatable"
+            buttons="add,remove,move"
+            groupByFieldset="false"
+        />
+    </fieldset>
+
+    <fields name="params">
+
+
+        <!-- Options for all layouts -->
+        <fieldset name="display">
+            <field
+                name="display_limit"
+                type="number"
+                label="COM_JSPROCKET_FIELD_DISPLAY_LIMIT_LABEL"
+                description="COM_JSPROCKET_FIELD_DISPLAY_LIMIT_DESC"
+                default="0"
+                min="0"
+                filter="integer"
+            />
+            <field
+                name="text_length"
+                type="number"
+                label="COM_JSPROCKET_FIELD_TEXT_LENGTH_LABEL"
+                description="COM_JSPROCKET_FIELD_TEXT_LENGTH_DESC"
+                default="0"
+                min="0"
+                filter="integer"
+            />
+            <field
+                name="strip_html"
+                type="radio"
+                label="COM_JSPROCKET_FIELD_STRIP_HTML_LABEL"
+                layout="joomla.form.field.radio.switcher"
+                default="0"
+                filter="integer"
+                >
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+            <field
+                name="prepare_content"
+                type="radio"
+                label="COM_JSPROCKET_FIELD_PREPARE_CONTENT_LABEL"
+                description="COM_JSPROCKET_FIELD_PREPARE_CONTENT_DESC"
+                layout="joomla.form.field.radio.switcher"
+                default="1"
+                filter="integer"
+                >
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+            <field
+                name="show_image"
+                type="radio"
+                label="COM_JSPROCKET_FIELD_SHOW_IMAGE_LABEL"
+                layout="joomla.form.field.radio.switcher"
+                default="1"
+                filter="integer"
+                >
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field
+                name="show_title"
+                type="radio"
+                label="COM_JSPROCKET_FIELD_SHOW_TITLE_LABEL"
+                description="COM_JSPROCKET_FIELD_SHOW_TITLE_DESC"
+                layout="joomla.form.field.radio.switcher"
+                default="1"
+                filter="integer"
+                >
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field
+                name="show_link"
+                type="radio"
+                label="COM_JSPROCKET_FIELD_SHOW_LINK_LABEL"
+                layout="joomla.form.field.radio.switcher"
+                default="1"
+                filter="integer"
+                >
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field
+                name="css_class"
+                type="text"
+                label="COM_JSPROCKET_FIELD_CSS_CLASS_LABEL"
+                description="COM_JSPROCKET_FIELD_CSS_CLASS_DESC"
+                filter="string"
+            />
+        </fieldset>
+        <fieldset name="style">
+            <field
+                name="design"
+                type="list"
+                label="COM_JSPROCKET_CONFIG_DESIGN_LABEL"
+                description="COM_JSPROCKET_FIELD_DESIGN_DESC"
+                default=""
+                validate="options"
+                >
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="modern">COM_JSPROCKET_DESIGN_MODERN</option>
+                <option value="template">COM_JSPROCKET_DESIGN_TEMPLATE</option>
+            </field>
+            <field
+                name="style_radius"
+                type="list"
+                label="COM_JSPROCKET_STYLE_RADIUS_LABEL"
+                description="COM_JSPROCKET_STYLE_RADIUS_DESC"
+                default=""
+                validate="options"
+                showon="design!:template"
+                >
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">COM_JSPROCKET_RADIUS_0</option>
+                <option value="6">6 px</option>
+                <option value="12">12 px</option>
+                <option value="18">COM_JSPROCKET_RADIUS_18</option>
+                <option value="24">24 px</option>
+                <option value="32">32 px</option>
+            </field>
+            <field
+                name="style_accent"
+                type="color"
+                label="COM_JSPROCKET_STYLE_ACCENT_LABEL"
+                description="COM_JSPROCKET_STYLE_ACCENT_WIDGET_DESC"
+                default=""
+                format="hex"
+                validate="color"
+                showon="design!:template"
+            />
+            <field
+                name="style_buttons"
+                type="list"
+                label="COM_JSPROCKET_STYLE_BUTTONS_LABEL"
+                description="COM_JSPROCKET_STYLE_BUTTONS_DESC"
+                default=""
+                validate="options"
+                showon="design!:template"
+                >
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="tinted">COM_JSPROCKET_BUTTONS_TINTED</option>
+                <option value="filled">COM_JSPROCKET_BUTTONS_FILLED</option>
+                <option value="outline">COM_JSPROCKET_BUTTONS_OUTLINE</option>
+                <option value="text">COM_JSPROCKET_BUTTONS_TEXT</option>
+            </field>
+            <field
+                name="style_button_shape"
+                type="list"
+                label="COM_JSPROCKET_STYLE_BUTTON_SHAPE_LABEL"
+                description="COM_JSPROCKET_STYLE_BUTTON_SHAPE_DESC"
+                default=""
+                validate="options"
+                showon="design!:template"
+                >
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="pill">COM_JSPROCKET_SHAPE_PILL</option>
+                <option value="rounded">COM_JSPROCKET_SHAPE_ROUNDED</option>
+                <option value="square">COM_JSPROCKET_SHAPE_SQUARE</option>
+            </field>
+            <field
+                name="style_controls"
+                type="list"
+                label="COM_JSPROCKET_STYLE_CONTROLS_LABEL"
+                description="COM_JSPROCKET_STYLE_CONTROLS_DESC"
+                default=""
+                validate="options"
+                showon="design!:template"
+                >
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="soft">COM_JSPROCKET_CONTROLS_SOFT</option>
+                <option value="light">COM_JSPROCKET_CONTROLS_LIGHT</option>
+                <option value="dark">COM_JSPROCKET_CONTROLS_DARK</option>
+                <option value="accent">COM_JSPROCKET_CONTROLS_ACCENT</option>
+                <option value="outline">COM_JSPROCKET_CONTROLS_OUTLINE</option>
+            </field>
+            <field
+                name="style_arrows"
+                type="list"
+                label="COM_JSPROCKET_STYLE_ARROWS_LABEL"
+                description="COM_JSPROCKET_STYLE_ARROWS_DESC"
+                default=""
+                validate="options"
+                showon="design!:template"
+                >
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="chevron">COM_JSPROCKET_ARROWS_CHEVRON</option>
+                <option value="arrow">COM_JSPROCKET_ARROWS_ARROW</option>
+                <option value="caret">COM_JSPROCKET_ARROWS_CARET</option>
+            </field>
+            <field
+                name="style_shadow"
+                type="list"
+                label="COM_JSPROCKET_STYLE_SHADOW_LABEL"
+                description="COM_JSPROCKET_STYLE_SHADOW_DESC"
+                default=""
+                validate="options"
+                showon="design!:template"
+                >
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="soft">COM_JSPROCKET_SHADOW_SOFT</option>
+                <option value="strong">COM_JSPROCKET_SHADOW_STRONG</option>
+                <option value="none">COM_JSPROCKET_SHADOW_NONE</option>
+            </field>
+        </fieldset>
+        <fieldset name="effects">
+            <field
+                name="reveal"
+                type="list"
+                label="COM_JSPROCKET_REVEAL_LABEL"
+                description="COM_JSPROCKET_REVEAL_DESC"
+                default=""
+                validate="options"
+                >
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="none">COM_JSPROCKET_REVEAL_NONE</option>
+                <option value="up">COM_JSPROCKET_REVEAL_UP</option>
+                <option value="fade">COM_JSPROCKET_REVEAL_FADE</option>
+                <option value="zoom">COM_JSPROCKET_REVEAL_ZOOM</option>
+                <option value="left">COM_JSPROCKET_REVEAL_LEFT</option>
+                <option value="right">COM_JSPROCKET_REVEAL_RIGHT</option>
+            </field>
+            <field
+                name="reveal_stagger"
+                type="list"
+                label="COM_JSPROCKET_REVEAL_STAGGER_LABEL"
+                description="COM_JSPROCKET_REVEAL_STAGGER_DESC"
+                default=""
+                validate="options"
+                showon="reveal!:none"
+                >
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+            <field
+                name="reveal_speed"
+                type="list"
+                label="COM_JSPROCKET_REVEAL_SPEED_LABEL"
+                description="COM_JSPROCKET_REVEAL_SPEED_DESC"
+                default=""
+                validate="options"
+                showon="reveal!:none"
+                >
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="fast">COM_JSPROCKET_SPEED_FAST</option>
+                <option value="normal">COM_JSPROCKET_SPEED_NORMAL</option>
+                <option value="slow">COM_JSPROCKET_SPEED_SLOW</option>
+            </field>
+            <field
+                name="anim_speed"
+                type="list"
+                label="COM_JSPROCKET_ANIM_SPEED_LABEL"
+                description="COM_JSPROCKET_ANIM_SPEED_DESC"
+                default=""
+                validate="options"
+                >
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="slow">COM_JSPROCKET_SPEED_SLOW</option>
+                <option value="normal">COM_JSPROCKET_SPEED_NORMAL</option>
+                <option value="fast">COM_JSPROCKET_SPEED_FAST</option>
+            </field>
+        </fieldset>
+    </fields>
+
+    <!-- Linked module: values are read from / written to #__modules by ModuleSync -->
+    <fieldset name="module" addfieldprefix="Joomla\Component\Modules\Administrator\Field">
+        <field
+            name="module_position"
+            type="ModulesPositionedit"
+            label="COM_JSPROCKET_FIELD_MODULE_POSITION_LABEL"
+            description="COM_JSPROCKET_FIELD_MODULE_POSITION_DESC"
+            client="site"
+            default=""
+            maxlength="50"
+        />
+        <field
+            name="module_published"
+            type="list"
+            label="COM_JSPROCKET_FIELD_MODULE_STATE_LABEL"
+            class="form-select-color-state"
+            default="1"
+            filter="integer"
+            >
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+        </field>
+        <field
+            name="module_showtitle"
+            type="radio"
+            label="COM_JSPROCKET_FIELD_MODULE_SHOWTITLE_LABEL"
+            layout="joomla.form.field.radio.switcher"
+            default="0"
+            filter="integer"
+            >
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field
+            name="module_access"
+            type="accesslevel"
+            label="JFIELD_ACCESS_LABEL"
+            filter="UINT"
+        />
+        <field
+            name="module_assignment"
+            type="list"
+            label="COM_JSPROCKET_FIELD_MODULE_ASSIGNMENT_LABEL"
+            default="0"
+            >
+            <option value="0">COM_JSPROCKET_ASSIGN_ALL</option>
+            <option value="-">COM_JSPROCKET_ASSIGN_NONE</option>
+            <option value="1">COM_JSPROCKET_ASSIGN_ONLY</option>
+            <option value="-1">COM_JSPROCKET_ASSIGN_EXCEPT</option>
+        </field>
+        <field
+            name="module_assigned"
+            type="menuitem"
+            label="COM_JSPROCKET_FIELD_MODULE_MENUITEMS_LABEL"
+            multiple="true"
+            layout="joomla.form.field.groupedlist-fancy-select"
+            client_id="0"
+            filter="intarray"
+            showon="module_assignment:1[OR]module_assignment:-1"
+        />
+    </fieldset>
+</form>

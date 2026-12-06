@@ -1,0 +1,48 @@
+/**
+ * JSprocket – layout "lists" (accordion)
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jps-accordion .accordion-header {
+  margin: 0;
+}
+
+.jps-accordion .jps-body {
+  display: grid;
+  gap: var(--jps-gap);
+}
+
+.jps-accordion .jps-image {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--jps-radius);
+}
+
+.jps-accordion .jps-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform var(--jps-duration) var(--jps-ease);
+}
+
+.jps-accordion .jps-image:hover img {
+  transform: scale(1.04);
+}
+
+/* Content slides in when a panel opens */
+.jps-accordion .collapse.show .jps-content,
+.jps-accordion .collapsing .jps-content {
+  animation: jps-fade-up var(--jps-duration) var(--jps-ease) both;
+}
+
+.jps-accordion .jps-readmore {
+  margin: 0;
+}
+
+/* Image beside the text only when the widget itself is wide enough (container query) */
+@container jps (min-width: 32rem) {
+  .jps-accordion .jps-image-left  { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .jps-accordion .jps-image-right { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .jps-accordion .jps-image-right .jps-image { order: 2; }
+  .jps-accordion .jps-has-image:not(.jps-image-top) .jps-image img { width: 100%; }
+}

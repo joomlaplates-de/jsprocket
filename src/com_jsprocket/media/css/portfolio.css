@@ -1,0 +1,297 @@
+/**
+ * JSprocket – layout "portfolio" (grid on top of gallery.css, stripes on top of strips.css).
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+
+/* ---- Filter -------------------------------------------------------------------------------- */
+.jps-portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  justify-content: center;
+  margin-bottom: calc(var(--jps-g, 1rem) + .5rem);
+}
+
+.jps-portfolio .jps-filter {
+  --bs-btn-padding-x: .9rem;
+  color: var(--bs-body-color);
+  background: transparent;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 2rem;
+  transition: background-color var(--jps-duration) var(--jps-ease), color var(--jps-duration) var(--jps-ease), border-color var(--jps-duration) var(--jps-ease);
+}
+
+.jps-portfolio .jps-filter:hover {
+  border-color: currentColor;
+}
+
+.jps-portfolio .jps-filter.active {
+  color: #fff;
+  background: var(--bs-primary, #0d6efd);
+  border-color: var(--bs-primary, #0d6efd);
+}
+
+/* ---- Grid tiles ---------------------------------------------------------------------------- */
+.jps-portfolio-link {
+  position: relative;
+  display: block;
+  height: 100%;
+  color: inherit;
+  cursor: pointer;
+}
+
+.jps-portfolio-link:focus-visible {
+  outline: 3px solid var(--bs-primary, #0d6efd);
+  outline-offset: 2px;
+  border-radius: var(--jps-radius);
+}
+
+.jps-portfolio .jps-gallery-figure {
+  height: 100%;
+}
+
+.jps-portfolio-noimage {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, var(--bs-primary, #0d6efd), var(--bs-dark, #212529));
+}
+
+.jps-portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  color: #fff;
+  pointer-events: none;
+  transition: opacity var(--jps-duration) var(--jps-ease), translate var(--jps-duration) var(--jps-ease);
+}
+
+.jps-portfolio-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: inherit;
+}
+
+.jps-portfolio-meta {
+  margin: 0;
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+/* Overlay "fade": title in the middle of a veil, appears on hover (like the UIkit portfolio) */
+.jps-overlay-fade .jps-portfolio-overlay {
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  background: rgb(15 17 26 / .62);
+  opacity: 0;
+}
+
+.jps-overlay-fade .jps-portfolio-link:is(:hover, :focus-visible) .jps-portfolio-overlay {
+  opacity: 1;
+}
+
+.jps-overlay-fade .jps-portfolio-overlay > * {
+  translate: 0 .5rem;
+  transition: translate var(--jps-duration) var(--jps-ease);
+}
+
+.jps-overlay-fade .jps-portfolio-link:is(:hover, :focus-visible) .jps-portfolio-overlay > * {
+  translate: 0 0;
+}
+
+/* Overlay "bottom": title always visible on a gradient at the bottom */
+.jps-overlay-bottom .jps-portfolio-overlay {
+  justify-content: flex-end;
+  padding: 2.5rem 1rem 1rem;
+  background: linear-gradient(to top, rgb(0 0 0 / .75), transparent 65%);
+}
+
+/* Touch screens have no hover: show the fade overlay title at the bottom */
+@media (hover: none) {
+  .jps-overlay-fade .jps-portfolio-overlay {
+    justify-content: flex-end;
+    padding: 2.5rem 1rem 1rem;
+    text-align: start;
+    align-items: flex-start;
+    background: linear-gradient(to top, rgb(0 0 0 / .75), transparent 65%);
+    opacity: 1;
+  }
+
+  .jps-overlay-fade .jps-portfolio-overlay > * {
+    translate: none;
+  }
+}
+
+/* Title below the picture */
+.jps-portfolio-below {
+  display: grid;
+  gap: .15rem;
+  padding: .7rem .15rem 0;
+}
+
+.jps-portfolio-below .jps-portfolio-meta {
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+.jps-overlay-below .jps-portfolio-link:is(:hover, :focus-visible) .jps-portfolio-title {
+  color: var(--bs-link-hover-color, var(--bs-primary, #0d6efd));
+}
+
+[data-bs-theme="dark"] .jps-overlay-below .jps-portfolio-link:is(:hover, :focus-visible) .jps-portfolio-title {
+  color: var(--bs-primary-text-emphasis, var(--bs-link-color));
+}
+
+/* Grid style with text below: rows get extra room for the text */
+.jps-gallery-grid.jps-overlay-below {
+  --jps-below: 4.25rem;
+}
+
+.jps-gallery-grid.jps-overlay-below .jps-gallery-list {
+  grid-auto-rows: calc((100cqi - (var(--c) - 1) * var(--jps-g)) / var(--c) / var(--jps-r, 1) + var(--jps-below));
+}
+
+.jps-gallery-grid.jps-overlay-below .jps-gallery-figure {
+  height: calc(100% - var(--jps-below));
+}
+
+/* Masonry with text below: the picture keeps its own height, the text follows */
+.jps-gallery-masonry.jps-overlay-below.is-js-masonry .jps-gallery-figure,
+.jps-gallery-masonry.jps-overlay-below.is-js-masonry .jps-gallery-img,
+.jps-gallery-masonry.jps-overlay-below.is-js-masonry .jps-portfolio-link {
+  height: auto;
+}
+
+/* ---- Stripes ------------------------------------------------------------------------------- */
+.jps-portfolio-stripes .jps-strips {
+  --jps-visible: 1;
+}
+
+@container jps (min-width: 62rem) {
+  .jps-portfolio-stripes .jps-strips {
+    --jps-visible: var(--jps-per-view);
+  }
+}
+
+.jps-stripe {
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid var(--bs-border-color-translucent, rgb(0 0 0 / .1));
+  border-radius: var(--jps-radius);
+}
+
+.jps-stripe-media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--bs-secondary-bg, #e9ecef);
+}
+
+.jps-stripe-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: scale calc(var(--jps-duration) * 2) var(--jps-ease);
+}
+
+.jps-stripe:hover .jps-stripe-img {
+  scale: 1.04;
+}
+
+.jps-stripe-body {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: clamp(1.1rem, 3cqi, 2rem);
+}
+
+.jps-stripe-body .jps-portfolio-meta {
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+.jps-stripe-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2cqi, 1.6rem);
+  line-height: 1.2;
+}
+
+.jps-stripe-title a {
+  color: inherit;
+}
+
+.jps-stripe-title a:hover {
+  color: var(--bs-link-hover-color, var(--bs-primary, #0d6efd));
+}
+
+[data-bs-theme="dark"] .jps-stripe-title a:hover {
+  color: var(--bs-primary-text-emphasis, var(--bs-link-color));
+}
+
+.jps-stripe-text > :last-child {
+  margin-bottom: 0;
+}
+
+.jps-stripe-more {
+  margin: auto 0 0;
+  padding-top: .5rem;
+}
+
+/* Side by side once the card is wide enough */
+@container jps (min-width: 36rem) {
+  .jps-stripes-cols-1 .jps-stripe:not(.jps-stripe-noimage) {
+    grid-template-columns: var(--jps-stripe-img, 50%) minmax(0, 1fr);
+  }
+
+  .jps-stripes-cols-1 .jps-stripe-right:not(.jps-stripe-noimage) {
+    grid-template-columns: minmax(0, 1fr) var(--jps-stripe-img, 50%);
+  }
+
+  .jps-stripes-cols-1 .jps-stripe-right .jps-stripe-media {
+    order: 2;
+  }
+
+  .jps-stripes-cols-1 .jps-stripe-media {
+    aspect-ratio: auto;
+    min-height: 18rem;
+  }
+}
+
+@container jps (min-width: 62rem) {
+  .jps-stripes-cols-2 .jps-stripe:not(.jps-stripe-noimage) {
+    grid-template-columns: var(--jps-stripe-img, 50%) minmax(0, 1fr);
+  }
+
+  .jps-stripes-cols-2 .jps-stripe-right:not(.jps-stripe-noimage) {
+    grid-template-columns: minmax(0, 1fr) var(--jps-stripe-img, 50%);
+  }
+
+  .jps-stripes-cols-2 .jps-stripe-right .jps-stripe-media {
+    order: 2;
+  }
+
+  .jps-stripes-cols-2 .jps-stripe-media {
+    aspect-ratio: auto;
+    min-height: 16rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-portfolio-overlay,
+  .jps-portfolio-overlay > *,
+  .jps-stripe-img {
+    transition: none;
+  }
+
+  .jps-stripe:hover .jps-stripe-img {
+    scale: none;
+  }
+}

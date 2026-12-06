@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form addfieldprefix="JoomlaPlates\Component\JSprocket\Administrator\Field">
+    <fields name="filter">
+        <field
+            name="search"
+            type="text"
+            label="COM_JSPROCKET_FILTER_SEARCH_LABEL"
+            description="COM_JSPROCKET_FILTER_SEARCH_DESC"
+            hint="JSEARCH_FILTER"
+        />
+        <field
+            name="published"
+            type="status"
+            label="JSTATUS"
+            optionsFilter="*,0,1,-2"
+            onchange="this.form.submit();"
+            >
+            <option value="">JOPTION_SELECT_PUBLISHED</option>
+        </field>
+        <field
+            name="layout"
+            type="sprocketlayout"
+            picker="false"
+            label="COM_JSPROCKET_FIELD_LAYOUT_LABEL"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_JSPROCKET_OPTION_SELECT_LAYOUT</option>
+        </field>
+        <field
+            name="provider"
+            type="sprocketprovider"
+            label="COM_JSPROCKET_FIELD_PROVIDER_LABEL"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_JSPROCKET_OPTION_SELECT_PROVIDER</option>
+        </field>
+        <field
+            name="access"
+            type="accesslevel"
+            label="JGRID_HEADING_ACCESS"
+            onchange="this.form.submit();"
+            >
+            <option value="">JOPTION_SELECT_ACCESS</option>
+        </field>
+        <field
+            name="language"
+            type="contentlanguage"
+            label="JGRID_HEADING_LANGUAGE"
+            onchange="this.form.submit();"
+            >
+            <option value="">JOPTION_SELECT_LANGUAGE</option>
+            <option value="*">JALL</option>
+        </field>
+    </fields>
+    <fields name="list">
+        <field
+            name="fullordering"
+            type="list"
+            label="JGLOBAL_SORT_BY"
+            default="a.id DESC"
+            onchange="this.form.submit();"
+            validate="options"
+            >
+            <option value="">JGLOBAL_SORT_BY</option>
+            <option value="a.state ASC">JSTATUS_ASC</option>
+            <option value="a.state DESC">JSTATUS_DESC</option>
+            <option value="a.title ASC">JGLOBAL_TITLE_ASC</option>
+            <option value="a.title DESC">JGLOBAL_TITLE_DESC</option>
+            <option value="a.layout ASC">COM_JSPROCKET_LAYOUT_ASC</option>
+            <option value="a.layout DESC">COM_JSPROCKET_LAYOUT_DESC</option>
+            <option value="m.position ASC">COM_JSPROCKET_POSITION_ASC</option>
+            <option value="m.position DESC">COM_JSPROCKET_POSITION_DESC</option>
+            <option value="a.access ASC">JGRID_HEADING_ACCESS_ASC</option>
+            <option value="a.access DESC">JGRID_HEADING_ACCESS_DESC</option>
+            <option value="a.id ASC">JGRID_HEADING_ID_ASC</option>
+            <option value="a.id DESC">JGRID_HEADING_ID_DESC</option>
+        </field>
+        <field
+            name="limit"
+            type="limitbox"
+            label="JGLOBAL_LIST_LIMIT"
+            default="25"
+            onchange="this.form.submit();"
+        />
+    </fields>
+</form>

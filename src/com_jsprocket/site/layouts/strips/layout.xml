@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "strips": horizontal card strip with previous/next (CSS scroll snap) -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_STRIPS</title>
+    <description>COM_JSPROCKET_LAYOUT_STRIPS_DESC</description>
+
+    <themes>
+        <theme name="default">COM_JSPROCKET_THEME_OVERLAY</theme>
+        <theme name="cards">COM_JSPROCKET_THEME_CARDS</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.strips</style>
+        <script>com_jsprocket.strips</script>
+    </assets>
+
+    <params>
+        <field name="strips_per_view" type="list" label="COM_JSPROCKET_STRIPS_PER_VIEW_LABEL" description="COM_JSPROCKET_STRIPS_PER_VIEW_DESC" default="3" filter="integer">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+        </field>
+        <field name="strips_ratio" type="list" label="COM_JSPROCKET_MOSAIC_RATIO_LABEL" default="4/3">
+            <option value="1/1">1:1</option>
+            <option value="4/3">4:3</option>
+            <option value="3/2">3:2</option>
+            <option value="16/9">16:9</option>
+            <option value="3/4">3:4</option>
+            <option value="2/3">2:3</option>
+        </field>
+        <field name="strips_arrows" type="radio" label="COM_JSPROCKET_ARROWS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="strips_dots" type="radio" label="COM_JSPROCKET_INDICATORS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="strips_autoplay" type="radio" label="COM_JSPROCKET_AUTOPLAY_LABEL" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="strips_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" default="5" min="2" max="60" filter="integer" showon="strips_autoplay:1" />
+        <field name="strips_show_text" type="radio" label="COM_JSPROCKET_SHOW_TEXT_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+    </params>
+</layout>

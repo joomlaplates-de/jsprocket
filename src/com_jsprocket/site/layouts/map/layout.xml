@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "map": Google Maps or OpenStreetMap with address card – loaded only after a click -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_MAP</title>
+    <description>COM_JSPROCKET_LAYOUT_MAP_DESC</description>
+    <providers>custom</providers>
+
+    <themes>
+        <theme name="default">COM_JSPROCKET_THEME_MAP_CARD</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.embed</style>
+        <script>com_jsprocket.embed</script>
+    </assets>
+
+    <params>
+        <field name="map_provider" type="list" label="COM_JSPROCKET_MAP_PROVIDER_LABEL" description="COM_JSPROCKET_MAP_PROVIDER_DESC" default="gmaps" validate="options">
+            <option value="gmaps">Google Maps</option>
+            <option value="osm">OpenStreetMap</option>
+        </field>
+        <field name="map_type" type="list" label="COM_JSPROCKET_MAP_TYPE_LABEL" default="roadmap" validate="options" showon="map_provider:gmaps">
+            <option value="roadmap">COM_JSPROCKET_MAP_TYPE_ROADMAP</option>
+            <option value="satellite">COM_JSPROCKET_MAP_TYPE_SATELLITE</option>
+        </field>
+        <field name="map_zoom" type="number" label="COM_JSPROCKET_MAP_ZOOM_LABEL" description="COM_JSPROCKET_MAP_ZOOM_DESC" default="15" min="1" max="20" filter="integer" />
+        <field name="map_height" type="number" label="COM_JSPROCKET_MAP_HEIGHT_LABEL" default="450" min="250" max="900" step="10" filter="integer" />
+        <field name="map_card" type="list" label="COM_JSPROCKET_MAP_CARD_LABEL" default="left" validate="options">
+            <option value="left">COM_JSPROCKET_POSITION_LEFT</option>
+            <option value="right">COM_JSPROCKET_POSITION_RIGHT</option>
+            <option value="none">JHIDE</option>
+        </field>
+        <field name="map_route" type="text" label="COM_JSPROCKET_MAP_ROUTE_LABEL" description="COM_JSPROCKET_MAP_ROUTE_DESC" hint="COM_JSPROCKET_MAP_ROUTE_DEFAULT" filter="string" />
+        <field name="map_gray" type="radio" label="COM_JSPROCKET_MAP_GRAY_LABEL" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="map_frame" type="list" label="COM_JSPROCKET_EMBED_FRAME_LABEL" default="soft" validate="options">
+            <option value="soft">COM_JSPROCKET_EMBED_FRAME_SOFT</option>
+            <option value="plain">COM_JSPROCKET_EMBED_FRAME_PLAIN</option>
+        </field>
+    </params>
+
+    <itemfields>
+        <field name="address" type="textarea" label="COM_JSPROCKET_ITEM_ADDRESS_LABEL" description="COM_JSPROCKET_ITEM_ADDRESS_DESC" rows="3" filter="string" />
+        <field name="coords" type="text" label="COM_JSPROCKET_ITEM_COORDS_LABEL" description="COM_JSPROCKET_ITEM_COORDS_DESC" hint="50.110556, 8.682222" filter="string" />
+        <field name="phone" type="text" label="COM_JSPROCKET_ITEM_PHONE_LABEL" filter="string" />
+        <field name="email" type="email" label="COM_JSPROCKET_ITEM_EMAIL_LABEL" filter="string" validate="email" />
+    </itemfields>
+</layout>

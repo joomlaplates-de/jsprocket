@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+    <layout title="COM_JSPROCKET_VIEW_WIDGET_TITLE">
+        <message>COM_JSPROCKET_VIEW_WIDGET_DESC</message>
+    </layout>
+    <fields name="request" addfieldprefix="JoomlaPlates\Component\JSprocket\Administrator\Field">
+        <fieldset name="request">
+            <field
+                name="id"
+                type="sprocketwidget"
+                label="COM_JSPROCKET_FIELD_WIDGET_LABEL"
+                required="true"
+                >
+                <option value="">JSELECT</option>
+            </field>
+        </fieldset>
+    </fields>
+</metadata>

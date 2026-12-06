@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "counter": large numbers that count up when scrolled into view -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_COUNTER</title>
+    <description>COM_JSPROCKET_LAYOUT_COUNTER_DESC</description>
+    <providers>custom</providers>
+
+    <themes>
+        <theme name="default">COM_JSPROCKET_THEME_COUNTER_PLAIN</theme>
+        <theme name="cards">COM_JSPROCKET_THEME_CARDS</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.counter</style>
+        <script>com_jsprocket.counter</script>
+    </assets>
+
+    <params>
+        <field name="counter_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" description="COM_JSPROCKET_COUNTER_COLUMNS_DESC" default="0" filter="integer">
+            <option value="0">COM_JSPROCKET_COLUMNS_AUTO</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+        </field>
+        <field name="counter_duration" type="list" label="COM_JSPROCKET_COUNTER_DURATION_LABEL" default="1600" filter="integer">
+            <option value="0">COM_JSPROCKET_COUNTER_DURATION_NONE</option>
+            <option value="900">COM_JSPROCKET_SPEED_FAST</option>
+            <option value="1600">COM_JSPROCKET_SPEED_NORMAL</option>
+            <option value="2600">COM_JSPROCKET_SPEED_SLOW</option>
+        </field>
+        <field name="counter_icons" type="radio" label="COM_JSPROCKET_COUNTER_ICONS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="counter_align" type="list" label="COM_JSPROCKET_TABLES_ALIGN_LABEL" default="center" validate="options">
+            <option value="center">COM_JSPROCKET_POSITION_CENTER</option>
+            <option value="start">COM_JSPROCKET_POSITION_LEFT</option>
+        </field>
+    </params>
+
+    <itemfields>
+        <field name="number" type="text" label="COM_JSPROCKET_ITEM_NUMBER_LABEL" description="COM_JSPROCKET_ITEM_NUMBER_DESC" hint="1250" filter="string" />
+        <field name="prefix" type="text" label="COM_JSPROCKET_ITEM_PREFIX_LABEL" hint="€" filter="string" />
+        <field name="suffix" type="text" label="COM_JSPROCKET_ITEM_SUFFIX_LABEL" hint="+" filter="string" />
+        <field name="icon" type="text" label="COM_JSPROCKET_ITEM_ICON_LABEL" description="COM_JSPROCKET_ITEM_ICON_DESC" hint="fa-solid fa-star" filter="string" />
+    </itemfields>
+</layout>

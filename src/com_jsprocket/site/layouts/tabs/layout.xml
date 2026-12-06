@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "tabs": Bootstrap 5 tabs/pills, top or left -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_TABS</title>
+    <description>COM_JSPROCKET_LAYOUT_TABS_DESC</description>
+
+    <themes>
+        <theme name="default">COM_JSPROCKET_THEME_DEFAULT</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.tabs</style>
+        <script>com_jsprocket.tabs</script>
+    </assets>
+
+    <params>
+        <field name="tabs_position" type="list" label="COM_JSPROCKET_TABS_POSITION_LABEL" description="COM_JSPROCKET_TABS_POSITION_DESC" default="top">
+            <option value="top">COM_JSPROCKET_POSITION_TOP</option>
+            <option value="left">COM_JSPROCKET_POSITION_LEFT</option>
+        </field>
+        <field name="tabs_style" type="list" label="COM_JSPROCKET_TABS_STYLE_LABEL" default="tabs">
+            <option value="tabs">COM_JSPROCKET_TABS_STYLE_TABS</option>
+            <option value="pills">COM_JSPROCKET_TABS_STYLE_PILLS</option>
+            <option value="underline">COM_JSPROCKET_TABS_STYLE_UNDERLINE</option>
+        </field>
+        <field name="tabs_fade" type="radio" label="COM_JSPROCKET_TABS_FADE_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="tabs_autoplay" type="radio" label="COM_JSPROCKET_AUTOPLAY_LABEL" description="COM_JSPROCKET_TABS_AUTOPLAY_DESC" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="tabs_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" description="COM_JSPROCKET_INTERVAL_DESC" default="6" min="2" max="60" filter="integer" showon="tabs_autoplay:1" />
+        <field name="tabs_image_position" type="list" label="COM_JSPROCKET_LISTS_IMAGE_POSITION_LABEL" default="right">
+            <option value="top">COM_JSPROCKET_POSITION_TOP</option>
+            <option value="left">COM_JSPROCKET_POSITION_LEFT</option>
+            <option value="right">COM_JSPROCKET_POSITION_RIGHT</option>
+        </field>
+        <field name="tabs_show_title" type="radio" label="COM_JSPROCKET_TABS_SHOW_TITLE_LABEL" description="COM_JSPROCKET_TABS_SHOW_TITLE_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+    </params>
+
+    <itemfields>
+        <field name="icon" type="text" label="COM_JSPROCKET_ITEM_ICON_LABEL" description="COM_JSPROCKET_ITEM_ICON_DESC" hint="fa-solid fa-star" filter="string" />
+    </itemfields>
+</layout>

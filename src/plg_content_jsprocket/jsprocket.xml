@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="content" method="upgrade">
+    <name>plg_content_jsprocket</name>
+    <version>0.1.0</version>
+    <creationDate>2026-11</creationDate>
+    <author>JoomlaPlates</author>
+    <authorUrl>https://www.joomlaplates.com</authorUrl>
+    <copyright>(C) 2026 JoomlaPlates</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>PLG_CONTENT_JSPROCKET_XML_DESCRIPTION</description>
+
+    <namespace path="src">JoomlaPlates\Plugin\Content\JSprocket</namespace>
+
+    <files>
+        <folder plugin="jsprocket">services</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+    </files>
+</extension>

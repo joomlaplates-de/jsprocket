@@ -1,0 +1,2 @@
+-- 0.1.0: Ausgangsversion. Die Datei registriert die Schema-Version für Joomlas Datenbank-Prüfung.
+-- Spätere Änderungen kommen als neue Datei <version>.sql in diesen Ordner.

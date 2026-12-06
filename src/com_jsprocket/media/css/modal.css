@@ -1,0 +1,274 @@
+/**
+ * JSprocket – content modal (native <dialog>), styles "split", "centered" and "full".
+ * Colours come from Bootstrap variables, so light and dark mode of the template work automatically.
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+html.jps-modal-open {
+  overflow: hidden;
+}
+
+.jps-modal {
+  --jps-modal-bg: var(--bs-body-bg, #fff);
+  --jps-modal-color: var(--bs-body-color, #212529);
+  --jps-modal-muted: var(--bs-secondary-color, #6c757d);
+  --jps-modal-border: var(--bs-border-color, #dee2e6);
+  --jps-modal-bar: color-mix(in srgb, var(--jps-modal-bg) 88%, transparent);
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--jps-modal-color);
+  background: var(--jps-modal-bg);
+  border: 0;
+  opacity: 0;
+  transition: opacity .25s ease, overlay .25s allow-discrete, display .25s allow-discrete;
+}
+
+.jps-modal[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .jps-modal[open] {
+    opacity: 0;
+  }
+}
+
+.jps-modal::backdrop {
+  background: rgb(10 12 20 / .7);
+}
+
+.jps-modal-inner {
+  height: 100%;
+}
+
+/* ---- Media -------------------------------------------------------------------------------- */
+.jps-modal-media {
+  position: relative;
+  background: var(--bs-secondary-bg, #e9ecef);
+}
+
+.jps-modal-media[hidden] {
+  display: none;
+}
+
+.jps-modal-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .3s ease;
+}
+
+.jps-modal-media.is-loading .jps-modal-img {
+  opacity: .4;
+}
+
+/* ---- Content ------------------------------------------------------------------------------ */
+.jps-modal-content {
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4rem);
+  outline: none;
+}
+
+.jps-modal-meta {
+  margin: 0 0 .5rem;
+  font-size: .8125rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--jps-modal-muted);
+}
+
+.jps-modal-meta[hidden] {
+  display: none;
+}
+
+.jps-modal-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.jps-modal-body {
+  line-height: 1.7;
+}
+
+.jps-modal-body > :first-child {
+  margin-top: 0;
+}
+
+.jps-modal-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: .35rem;
+}
+
+.jps-modal-loading,
+.jps-modal-error {
+  color: var(--jps-modal-muted);
+}
+
+.jps-modal.is-loading .jps-modal-body {
+  animation: jps-modal-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes jps-modal-pulse {
+  50% { opacity: .55; }
+}
+
+.jps-modal-footer {
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--jps-modal-border);
+}
+
+.jps-modal-footer[hidden] {
+  display: none;
+}
+
+.jps-modal-permalink {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---- Bar: counter, previous, next, close ---------------------------------------------------- */
+.jps-modal-bar {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  z-index: 2;
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  padding: .3rem;
+  background: var(--jps-modal-bar);
+  border-radius: 2rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 .25rem 1rem rgb(0 0 0 / .12);
+}
+
+.jps-modal-counter {
+  padding: 0 .5rem 0 .65rem;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--jps-modal-muted);
+}
+
+.jps-modal-counter:empty {
+  display: none;
+}
+
+.jps-modal-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+
+.jps-modal-btn:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.jps-modal-btn:focus-visible {
+  outline: 2px solid var(--bs-primary, #0d6efd);
+  outline-offset: 1px;
+}
+
+.jps-modal-btn[hidden] {
+  display: none;
+}
+
+/* ---- Style "split": image left (sticky), text right with its own scrollbar --------------------- */
+.jps-modal-split .jps-modal-inner {
+  overflow-y: auto;
+}
+
+@media (min-width: 52rem) {
+  .jps-modal-split.has-image .jps-modal-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .jps-modal-split .jps-modal-media {
+    height: 100dvh;
+  }
+
+  .jps-modal-split.has-image .jps-modal-content {
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: clamp(4.5rem, 10vh, 7rem);
+  }
+}
+
+@media (max-width: 51.99rem) {
+  .jps-modal-split .jps-modal-media {
+    aspect-ratio: 4 / 3;
+    max-height: 55dvh;
+  }
+}
+
+.jps-modal-split:not(.has-image) .jps-modal-content,
+.jps-modal-full .jps-modal-content {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+/* ---- Style "full": image as wide header, text below --------------------------------------- */
+.jps-modal-full .jps-modal-inner {
+  overflow-y: auto;
+}
+
+.jps-modal-full .jps-modal-media {
+  height: min(70dvh, 56vw);
+}
+
+/* ---- Style "centered": card in the middle of a dark backdrop ----------------------------- */
+.jps-modal-centered {
+  inset: 0;
+  width: min(56rem, calc(100vw - 2rem));
+  height: auto;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  border-radius: .75rem;
+  box-shadow: 0 2rem 5rem rgb(0 0 0 / .35);
+}
+
+.jps-modal-centered .jps-modal-inner {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.jps-modal-centered .jps-modal-media {
+  aspect-ratio: 16 / 9;
+}
+
+.jps-modal-centered .jps-modal-bar {
+  top: .6rem;
+  right: .6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-modal,
+  .jps-modal-img {
+    transition: none;
+  }
+
+  .jps-modal.is-loading .jps-modal-body {
+    animation: none;
+  }
+}

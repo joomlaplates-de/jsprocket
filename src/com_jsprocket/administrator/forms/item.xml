@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    One own entry (subform row). Layout-specific fields are appended by WidgetModel::injectItemForm()
+    as fieldset "extra" and stored in #__jsprocket_items.extra (JSON).
+-->
+<form>
+    <fieldset name="item">
+        <field name="id" type="hidden" default="0" filter="integer" />
+        <field
+            name="title"
+            type="text"
+            label="JGLOBAL_TITLE"
+            maxlength="255"
+        />
+        <field
+            name="subtitle"
+            type="text"
+            label="COM_JSPROCKET_ITEM_SUBTITLE_LABEL"
+            maxlength="255"
+        />
+        <field
+            name="image"
+            type="media"
+            label="COM_JSPROCKET_ITEM_IMAGE_LABEL"
+            preview="tooltip"
+        />
+        <field
+            name="image_alt"
+            type="text"
+            label="COM_JSPROCKET_ITEM_IMAGE_ALT_LABEL"
+            maxlength="255"
+        />
+        <field
+            name="text"
+            type="editor"
+            label="COM_JSPROCKET_ITEM_TEXT_LABEL"
+            buttons="false"
+            height="200"
+            filter="\Joomla\CMS\Component\ComponentHelper::filterText"
+        />
+        <field
+            name="link_url"
+            type="url"
+            label="COM_JSPROCKET_ITEM_LINK_URL_LABEL"
+            filter="url"
+            validate="url"
+            relative="true"
+        />
+        <field
+            name="link_text"
+            type="text"
+            label="COM_JSPROCKET_ITEM_LINK_TEXT_LABEL"
+            maxlength="255"
+        />
+        <field
+            name="link_target"
+            type="list"
+            label="COM_JSPROCKET_ITEM_LINK_TARGET_LABEL"
+            default=""
+            >
+            <option value="">COM_JSPROCKET_TARGET_SELF</option>
+            <option value="_blank">COM_JSPROCKET_TARGET_BLANK</option>
+        </field>
+        <field
+            name="tag_ids"
+            type="tag"
+            label="COM_JSPROCKET_ITEM_JOOMLA_TAGS_LABEL"
+            mode="nested"
+            multiple="true"
+            custom="deny"
+            filter="intarray"
+        />
+        <field
+            name="tags"
+            type="text"
+            label="COM_JSPROCKET_ITEM_TAGS_LABEL"
+            description="COM_JSPROCKET_ITEM_TAGS_DESC"
+            hint="COM_JSPROCKET_ITEM_TAGS_HINT"
+            maxlength="1024"
+        />
+        <field
+            name="date_start"
+            type="calendar"
+            label="COM_JSPROCKET_ITEM_DATE_START_LABEL"
+            showtime="true"
+            translateformat="true"
+            filter="user_utc"
+        />
+        <field
+            name="date_end"
+            type="calendar"
+            label="COM_JSPROCKET_ITEM_DATE_END_LABEL"
+            showtime="true"
+            translateformat="true"
+            filter="user_utc"
+        />
+        <field
+            name="state"
+            type="radio"
+            label="JSTATUS"
+            layout="joomla.form.field.radio.switcher"
+            default="1"
+            filter="integer"
+            >
+            <option value="0">JUNPUBLISHED</option>
+            <option value="1">JPUBLISHED</option>
+        </field>
+    </fieldset>
+</form>

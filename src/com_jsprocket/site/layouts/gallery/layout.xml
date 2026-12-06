@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "gallery": image gallery (grid or masonry) with lightbox and "load more" -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_GALLERY</title>
+    <description>COM_JSPROCKET_LAYOUT_GALLERY_DESC</description>
+
+    <!-- Content sources offered in the backend (default: custom articles) -->
+    <providers>content images</providers>
+
+    <themes>
+        <theme name="grid">COM_JSPROCKET_THEME_GALLERY_GRID</theme>
+        <theme name="masonry">COM_JSPROCKET_THEME_GALLERY_MASONRY</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.gallery</style>
+        <script>com_jsprocket.gallery</script>
+    </assets>
+
+    <params>
+        <field name="gallery_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" description="COM_JSPROCKET_MOSAIC_COLUMNS_DESC" default="4" filter="integer">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+        </field>
+        <field name="gallery_ratio" type="list" label="COM_JSPROCKET_MOSAIC_RATIO_LABEL" description="COM_JSPROCKET_GALLERY_RATIO_DESC" default="1/1">
+            <option value="1/1">1:1</option>
+            <option value="4/3">4:3</option>
+            <option value="3/2">3:2</option>
+            <option value="16/9">16:9</option>
+            <option value="3/4">3:4</option>
+            <option value="2/3">2:3</option>
+        </field>
+        <field name="gallery_gap" type="list" label="COM_JSPROCKET_GALLERY_GAP_LABEL" default="medium">
+            <option value="none">JNONE</option>
+            <option value="small">COM_JSPROCKET_SIZE_SMALL</option>
+            <option value="medium">COM_JSPROCKET_SIZE_MEDIUM</option>
+            <option value="large">COM_JSPROCKET_SIZE_LARGE</option>
+        </field>
+        <field name="gallery_per_view" type="number" label="COM_JSPROCKET_GALLERY_PER_VIEW_LABEL" description="COM_JSPROCKET_GALLERY_PER_VIEW_DESC" default="0" min="0" filter="integer" />
+        <field name="gallery_step" type="number" label="COM_JSPROCKET_GALLERY_STEP_LABEL" description="COM_JSPROCKET_GALLERY_STEP_DESC" default="0" min="0" filter="integer" showon="gallery_per_view!:0" />
+        <field name="gallery_lightbox" type="radio" label="COM_JSPROCKET_GALLERY_LIGHTBOX_LABEL" description="COM_JSPROCKET_GALLERY_LIGHTBOX_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="gallery_lightbox_caption" type="radio" label="COM_JSPROCKET_GALLERY_LIGHTBOX_CAPTION_LABEL" description="COM_JSPROCKET_GALLERY_LIGHTBOX_CAPTION_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer" showon="gallery_lightbox:1">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="gallery_captions" type="list" label="COM_JSPROCKET_GALLERY_CAPTIONS_LABEL" description="COM_JSPROCKET_GALLERY_CAPTIONS_DESC" default="hover">
+            <option value="none">JNONE</option>
+            <option value="hover">COM_JSPROCKET_GALLERY_CAPTIONS_HOVER</option>
+            <option value="always">COM_JSPROCKET_GALLERY_CAPTIONS_ALWAYS</option>
+        </field>
+        <field name="gallery_hover" type="list" label="COM_JSPROCKET_GRIDS_HOVER_LABEL" default="zoom">
+            <option value="zoom">COM_JSPROCKET_HOVER_ZOOM</option>
+            <option value="grayscale">COM_JSPROCKET_HOVER_GRAYSCALE</option>
+            <option value="dim">COM_JSPROCKET_HOVER_DIM</option>
+            <option value="none">JNONE</option>
+        </field>
+    </params>
+
+    <!-- Own entries: title + text become the caption, image is the picture -->
+    <itemfields>
+        <field name="gallery_size" type="list" label="COM_JSPROCKET_ITEM_TILE_SIZE_LABEL" description="COM_JSPROCKET_GALLERY_TILE_SIZE_DESC" default="">
+            <option value="">COM_JSPROCKET_TILE_NORMAL</option>
+            <option value="wide">COM_JSPROCKET_TILE_WIDE</option>
+            <option value="tall">COM_JSPROCKET_TILE_TALL</option>
+            <option value="big">COM_JSPROCKET_TILE_BIG</option>
+        </field>
+    </itemfields>
+</layout>

@@ -1,0 +1,1 @@
+-- 0.3.0: keine Schemaänderung (Layouts Strips, Grids, Headlines, Tables, Sliders, Quotes).

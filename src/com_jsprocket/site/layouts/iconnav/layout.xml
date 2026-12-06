@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "iconnav": icon buttons fixed at the left or right window edge (based on JP IconNav 2.5, without UIkit) -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_ICONNAV</title>
+    <description>COM_JSPROCKET_LAYOUT_ICONNAV_DESC</description>
+    <providers>custom</providers>
+
+    <themes>
+        <theme name="buttons">COM_JSPROCKET_THEME_ICONNAV_BUTTONS</theme>
+        <theme name="bar">COM_JSPROCKET_THEME_ICONNAV_BAR</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.sidenav</style>
+        <script>com_jsprocket.sidenav</script>
+    </assets>
+
+    <params>
+        <field name="sn_position" type="list" label="COM_JSPROCKET_SN_POSITION_LABEL" default="left" validate="options">
+            <option value="left">COM_JSPROCKET_POSITION_LEFT</option>
+            <option value="right">COM_JSPROCKET_POSITION_RIGHT</option>
+        </field>
+        <field name="sn_top" type="number" label="COM_JSPROCKET_SN_TOP_LABEL" description="COM_JSPROCKET_SN_TOP_DESC" default="50" min="5" max="95" step="1" filter="integer" />
+        <field name="sn_size" type="list" label="COM_JSPROCKET_SN_SIZE_LABEL" default="m" validate="options">
+            <option value="s">COM_JSPROCKET_SIZE_S</option>
+            <option value="m">COM_JSPROCKET_SIZE_M</option>
+            <option value="l">COM_JSPROCKET_SIZE_L</option>
+        </field>
+        <field name="sn_shape" type="list" label="COM_JSPROCKET_SN_SHAPE_LABEL" default="rounded" validate="options">
+            <option value="rounded">COM_JSPROCKET_SN_SHAPE_ROUNDED</option>
+            <option value="square">COM_JSPROCKET_SN_SHAPE_SQUARE</option>
+            <option value="circle">COM_JSPROCKET_SN_SHAPE_CIRCLE</option>
+        </field>
+        <field name="sn_bg" type="color" label="COM_JSPROCKET_SN_BG_LABEL" description="COM_JSPROCKET_SN_COLOR_EMPTY_DESC" format="hex" default="" filter="string" />
+        <field name="sn_color" type="color" label="COM_JSPROCKET_SN_COLOR_LABEL" description="COM_JSPROCKET_SN_COLOR_EMPTY_DESC" format="hex" default="" filter="string" />
+        <field name="sn_bg_hover" type="color" label="COM_JSPROCKET_SN_BG_HOVER_LABEL" description="COM_JSPROCKET_SN_COLOR_EMPTY_DESC" format="hex" default="" filter="string" />
+        <field name="sn_color_hover" type="color" label="COM_JSPROCKET_SN_COLOR_HOVER_LABEL" description="COM_JSPROCKET_SN_COLOR_EMPTY_DESC" format="hex" default="" filter="string" />
+        <field name="sn_tooltips" type="radio" label="COM_JSPROCKET_SN_TOOLTIPS_LABEL" description="COM_JSPROCKET_SN_TOOLTIPS_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="sn_hide" type="list" label="COM_JSPROCKET_SN_HIDE_LABEL" default="none" validate="options">
+            <option value="none">COM_JSPROCKET_SN_HIDE_NONE</option>
+            <option value="phone">COM_JSPROCKET_SN_HIDE_PHONE</option>
+            <option value="tablet">COM_JSPROCKET_SN_HIDE_TABLET</option>
+        </field>
+    </params>
+
+    <itemfields>
+        <field name="icon" type="text" label="COM_JSPROCKET_ITEM_ICON_LABEL" description="COM_JSPROCKET_ITEM_ICON_DESC" hint="fa-solid fa-envelope" filter="string" />
+    </itemfields>
+</layout>

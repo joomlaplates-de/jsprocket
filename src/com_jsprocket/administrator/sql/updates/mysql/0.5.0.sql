@@ -1,0 +1,1 @@
+-- JSprocket 0.5.0: no schema changes (gallery layout, image folder source, lightbox)

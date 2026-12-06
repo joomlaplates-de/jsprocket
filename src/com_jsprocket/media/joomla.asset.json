@@ -1,0 +1,318 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "com_jsprocket",
+  "version": "0.16.0",
+  "description": "JSprocket assets",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "com_jsprocket.admin-widgets",
+      "type": "script",
+      "uri": "com_jsprocket/admin-widgets.js",
+      "dependencies": [
+        "core"
+      ],
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "com_jsprocket.admin",
+      "type": "style",
+      "uri": "com_jsprocket/admin.css"
+    },
+    {
+      "name": "com_jsprocket.core",
+      "type": "style",
+      "uri": "com_jsprocket/core.css"
+    },
+    {
+      "name": "com_jsprocket.lists",
+      "type": "style",
+      "uri": "com_jsprocket/lists.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.features",
+      "type": "style",
+      "uri": "com_jsprocket/features.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.tabs",
+      "type": "style",
+      "uri": "com_jsprocket/tabs.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.tabs",
+      "type": "script",
+      "uri": "com_jsprocket/tabs.js",
+      "dependencies": [
+        "bootstrap.tab"
+      ],
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "com_jsprocket.mosaic",
+      "type": "style",
+      "uri": "com_jsprocket/mosaic.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.mosaic",
+      "type": "script",
+      "uri": "com_jsprocket/mosaic.js",
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "com_jsprocket.carousel",
+      "type": "script",
+      "uri": "com_jsprocket/carousel.js",
+      "attributes": {
+        "type": "module"
+      },
+      "dependencies": [
+        "bootstrap.carousel"
+      ]
+    },
+    {
+      "name": "com_jsprocket.strips",
+      "type": "style",
+      "uri": "com_jsprocket/strips.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.grids",
+      "type": "style",
+      "uri": "com_jsprocket/grids.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.headlines",
+      "type": "style",
+      "uri": "com_jsprocket/headlines.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.tables",
+      "type": "style",
+      "uri": "com_jsprocket/tables.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.sliders",
+      "type": "style",
+      "uri": "com_jsprocket/sliders.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.quotes",
+      "type": "style",
+      "uri": "com_jsprocket/quotes.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.strips",
+      "type": "script",
+      "uri": "com_jsprocket/strips.js",
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "com_jsprocket.headlines",
+      "type": "script",
+      "uri": "com_jsprocket/headlines.js",
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "com_jsprocket.sliders",
+      "type": "script",
+      "uri": "com_jsprocket/sliders.js",
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "com_jsprocket.lightbox",
+      "type": "style",
+      "uri": "com_jsprocket/lightbox.css"
+    },
+    {
+      "name": "com_jsprocket.gallery",
+      "type": "style",
+      "uri": "com_jsprocket/gallery.css",
+      "dependencies": [
+        "com_jsprocket.core",
+        "com_jsprocket.lightbox"
+      ]
+    },
+    {
+      "name": "com_jsprocket.lightbox",
+      "type": "script",
+      "uri": "com_jsprocket/lightbox.js",
+      "dependencies": [
+        "core"
+      ],
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "com_jsprocket.gallery",
+      "type": "script",
+      "uri": "com_jsprocket/gallery.js",
+      "dependencies": [
+        "com_jsprocket.lightbox"
+      ],
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "com_jsprocket.modal",
+      "type": "style",
+      "uri": "com_jsprocket/modal.css"
+    },
+    {
+      "name": "com_jsprocket.portfolio",
+      "type": "style",
+      "uri": "com_jsprocket/portfolio.css",
+      "dependencies": [
+        "com_jsprocket.core",
+        "com_jsprocket.modal"
+      ]
+    },
+    {
+      "name": "com_jsprocket.modal",
+      "type": "script",
+      "uri": "com_jsprocket/modal.js",
+      "dependencies": [
+        "core"
+      ],
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "com_jsprocket.modern",
+      "type": "style",
+      "uri": "com_jsprocket/modern.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.reveal",
+      "type": "style",
+      "uri": "com_jsprocket/reveal.css"
+    },
+    {
+      "name": "com_jsprocket.reveal",
+      "type": "script",
+      "uri": "com_jsprocket/reveal.js",
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "com_jsprocket.embed",
+      "type": "style",
+      "uri": "com_jsprocket/embed.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.embed",
+      "type": "script",
+      "uri": "com_jsprocket/embed.js",
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "com_jsprocket.counter",
+      "type": "style",
+      "uri": "com_jsprocket/counter.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.counter",
+      "type": "script",
+      "uri": "com_jsprocket/counter.js",
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "com_jsprocket.events",
+      "type": "style",
+      "uri": "com_jsprocket/events.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.events",
+      "type": "script",
+      "uri": "com_jsprocket/events.js",
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "com_jsprocket.timeline",
+      "type": "style",
+      "uri": "com_jsprocket/timeline.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.sidenav",
+      "type": "style",
+      "uri": "com_jsprocket/sidenav.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ]
+    },
+    {
+      "name": "com_jsprocket.sidenav",
+      "type": "script",
+      "uri": "com_jsprocket/sidenav.js",
+      "attributes": {
+        "type": "module"
+      }
+    }
+  ]
+}

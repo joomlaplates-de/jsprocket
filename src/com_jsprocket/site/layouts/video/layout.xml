@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "video": YouTube, Vimeo or own video files – external videos only after a click -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_VIDEO</title>
+    <description>COM_JSPROCKET_LAYOUT_VIDEO_DESC</description>
+    <providers>custom</providers>
+
+    <themes>
+        <theme name="default">COM_JSPROCKET_THEME_VIDEO_LARGE</theme>
+        <theme name="grid">COM_JSPROCKET_THEME_VIDEO_GRID</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.embed</style>
+        <script>com_jsprocket.embed</script>
+    </assets>
+
+    <params>
+        <field name="video_ratio" type="list" label="COM_JSPROCKET_VIDEO_RATIO_LABEL" default="16x9" validate="options">
+            <option value="16x9">16:9</option>
+            <option value="4x3">4:3</option>
+            <option value="21x9">21:9</option>
+            <option value="1x1">1:1</option>
+            <option value="9x16">COM_JSPROCKET_VIDEO_RATIO_PORTRAIT</option>
+        </field>
+        <field name="video_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" default="3" filter="integer">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </field>
+        <field name="video_controls" type="radio" label="COM_JSPROCKET_VIDEO_CONTROLS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="video_mute" type="radio" label="COM_JSPROCKET_VIDEO_MUTE_LABEL" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="video_loop" type="radio" label="COM_JSPROCKET_VIDEO_LOOP_LABEL" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="video_autoplay" type="radio" label="COM_JSPROCKET_VIDEO_AUTOPLAY_LABEL" description="COM_JSPROCKET_VIDEO_AUTOPLAY_DESC" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="video_frame" type="list" label="COM_JSPROCKET_EMBED_FRAME_LABEL" default="soft" validate="options">
+            <option value="soft">COM_JSPROCKET_EMBED_FRAME_SOFT</option>
+            <option value="plain">COM_JSPROCKET_EMBED_FRAME_PLAIN</option>
+        </field>
+        <field name="video_caption" type="list" label="COM_JSPROCKET_VIDEO_CAPTION_LABEL" default="below" validate="options">
+            <option value="below">COM_JSPROCKET_VIDEO_CAPTION_BELOW</option>
+            <option value="above">COM_JSPROCKET_VIDEO_CAPTION_ABOVE</option>
+            <option value="none">JHIDE</option>
+        </field>
+    </params>
+
+    <itemfields>
+        <field name="video" type="text" label="COM_JSPROCKET_ITEM_VIDEO_LABEL" description="COM_JSPROCKET_ITEM_VIDEO_DESC" hint="https://www.youtube.com/watch?v=…" filter="string" />
+    </itemfields>
+</layout>

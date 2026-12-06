@@ -1,0 +1,134 @@
+/**
+ * JSprocket – layout "tabs" (Bootstrap 5 Tabs/Pills)
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jps-tabs {
+  display: grid;
+  gap: var(--jps-gap);
+}
+
+/* Navigation scrolls horizontally instead of wrapping when space is short */
+.jps-tabs .jps-tabs-nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden; /* avoids a 1px vertical scrollbar when the template adds borders to .nav-link */
+  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+}
+
+.jps-tabs .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  transition: color var(--jps-duration) var(--jps-ease), background-color var(--jps-duration) var(--jps-ease);
+}
+
+.jps-tabs.jps-tabs-style-tabs {
+  gap: 0;
+}
+
+.jps-tabs.jps-tabs-style-tabs .jps-tabs-content {
+  padding: var(--jps-gap);
+  border: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6);
+  border-top: 0;
+  border-radius: 0 0 var(--jps-radius) var(--jps-radius);
+}
+
+/* Panel: image + content */
+.jps-tabs .jps-panel {
+  display: grid;
+  gap: var(--jps-gap);
+  align-items: start;
+}
+
+.jps-tabs .jps-image {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--jps-radius);
+}
+
+.jps-tabs .jps-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.jps-tabs .jps-panel-title {
+  margin-top: 0;
+}
+
+.jps-tabs .jps-text > :last-child,
+.jps-tabs .jps-readmore {
+  margin-bottom: 0;
+}
+
+/* Bootstrap fades panels in .15s – a little softer here (the old panel fades out first, so keep it short) */
+.jps-tabs .tab-pane.fade {
+  transition: opacity calc(var(--jps-duration) * .35) ease-out;
+}
+
+/* Content of the newly shown panel slides in */
+.jps-tabs .tab-pane.active .jps-content {
+  animation: jps-fade-up var(--jps-duration) var(--jps-ease) both;
+}
+
+.jps-tabs .tab-pane.active .jps-image img {
+  animation: jps-tabs-zoom calc(var(--jps-duration) * 1.6) var(--jps-ease) both;
+}
+
+@keyframes jps-tabs-zoom {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: none; }
+}
+
+@container jps (min-width: 36rem) {
+  .jps-tabs .jps-image-left  { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .jps-tabs .jps-image-right { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .jps-tabs .jps-image-right .jps-image { order: 2; }
+  .jps-tabs .jps-has-image:not(.jps-image-top) .jps-image img { width: 100%; }
+}
+
+/* Picture on top: fills the panel width (the frame and its radius/shadow would otherwise be wider
+ * than a smaller picture), very tall pictures are cropped to a calm banner */
+.jps-tabs .jps-image-top .jps-image img {
+  width: 100%;
+  max-height: min(32rem, 70vh);
+  object-fit: cover;
+}
+
+/* Tabs on the left – only when the widget is wide enough */
+@container jps (min-width: 40rem) {
+  .jps-tabs.jps-tabs-left {
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  .jps-tabs.jps-tabs-left .jps-tabs-nav {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .jps-tabs.jps-tabs-left .nav-link {
+    justify-content: flex-start;
+    white-space: normal;
+    text-align: start;
+  }
+
+  .jps-tabs.jps-tabs-left.jps-tabs-style-underline .jps-tabs-nav {
+    border-inline-end: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6);
+    gap: 0;
+  }
+
+  .jps-tabs.jps-tabs-left.jps-tabs-style-underline .nav-link {
+    border-bottom: 0;
+    border-inline-end: .125rem solid transparent;
+    margin-inline-end: -1px;
+    padding-inline: 0 1rem;
+  }
+
+  .jps-tabs.jps-tabs-left.jps-tabs-style-underline .nav-link.active {
+    border-inline-end-color: currentColor;
+  }
+}

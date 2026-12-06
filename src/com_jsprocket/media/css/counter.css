@@ -1,0 +1,170 @@
+/**
+ * JSprocket – layouts "counter" (numbers) and "progress" (bars, rings).
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jps-counter,
+.jps-progress {
+  --jps-progress-color: var(--jps-accent, var(--bs-primary, #0d6efd));
+  display: grid;
+  grid-template-columns: repeat(var(--jps-columns, 4), minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+@container jps (max-width: 760px) {
+  .jps-counter,
+  .jps-progress-rings { grid-template-columns: repeat(min(var(--jps-columns, 4), 2), minmax(0, 1fr)); }
+
+  .jps-progress-bars { grid-template-columns: 1fr; }
+}
+
+@container jps (max-width: 380px) {
+  .jps-counter { grid-template-columns: 1fr; }
+}
+
+/* ---------- Counter ---------- */
+.jps-counter.jps-align-center { text-align: center; }
+
+.jps-counter-item { min-width: 0; }
+
+.jps-counter-cards .jps-counter-item {
+  padding: 1.75rem 1.25rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: var(--jps-radius);
+  background: var(--bs-body-bg, #fff);
+}
+
+.jps-counter-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--jps-progress-color) 13%, transparent);
+  color: var(--jps-progress-color);
+  font-size: 1.35rem;
+}
+
+.jps-counter-number {
+  margin: 0;
+  color: var(--bs-emphasis-color, inherit);
+  font-size: clamp(2rem, 3.2vw + 1rem, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+
+.jps-counter-affix { font-size: .7em; font-weight: 600; }
+
+.jps-counter-label {
+  margin: .4rem 0 0;
+  color: var(--bs-secondary-color, #6c757d);
+  font-weight: 500;
+}
+
+.jps-counter-text { margin-top: .5rem; font-size: .9rem; }
+.jps-counter-text > :last-child { margin-bottom: 0; }
+
+/* ---------- Progress: bars ---------- */
+.jps-progress-bars { gap: 1.5rem 2.5rem; }
+
+.jps-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: .5rem;
+}
+
+.jps-progress-bars .jps-progress-label { font-weight: 600; }
+
+.jps-progress-number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jps-progress-bars .jps-progress-number { color: var(--bs-secondary-color, #6c757d); font-size: .9rem; }
+
+.jps-progress-bars .jps-progress-track {
+  --jps-bar: .625rem;
+  position: relative;
+  overflow: hidden;
+  height: var(--jps-bar);
+  border-radius: var(--jps-bar);
+  background: color-mix(in srgb, var(--bs-body-color, #212529) 10%, transparent);
+}
+
+.jps-progress-bars.jps-size-s .jps-progress-track { --jps-bar: .375rem; }
+.jps-progress-bars.jps-size-l .jps-progress-track { --jps-bar: 1rem; }
+
+.jps-progress-bars .jps-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--jps-value) * 1%);
+  border-radius: inherit;
+  background: var(--jps-progress-color);
+  transition: width var(--jps-progress-duration, 1.6s) cubic-bezier(.25, .75, .3, 1);
+}
+
+.jps-progress-text { margin-top: .5rem; font-size: .9rem; }
+.jps-progress-text > :last-child { margin-bottom: 0; }
+
+/* ---------- Progress: rings ---------- */
+.jps-progress-rings { text-align: center; }
+
+.jps-progress-ring {
+  --jps-ring: 9rem;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--jps-ring);
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto .75rem;
+}
+
+.jps-progress-rings.jps-size-s .jps-progress-ring { --jps-ring: 7rem; }
+.jps-progress-rings.jps-size-l .jps-progress-ring { --jps-ring: 11rem; }
+
+.jps-progress-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.jps-progress-ring circle {
+  fill: none;
+  stroke-width: 9;
+}
+
+.jps-progress-rings.jps-size-s circle { stroke-width: 7; }
+.jps-progress-rings.jps-size-l circle { stroke-width: 11; }
+
+.jps-progress-ring .jps-progress-track { stroke: color-mix(in srgb, var(--bs-body-color, #212529) 10%, transparent); }
+
+.jps-progress-ring .jps-progress-fill {
+  stroke: var(--jps-progress-color);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--jps-value));
+  transition: stroke-dashoffset var(--jps-progress-duration, 1.6s) cubic-bezier(.25, .75, .3, 1);
+}
+
+.jps-progress-ring .jps-progress-number {
+  position: relative;
+  color: var(--bs-emphasis-color, inherit);
+  font-size: calc(var(--jps-ring) * .2);
+  font-weight: 700;
+}
+
+.jps-progress-rings .jps-progress-label { margin: 0; font-weight: 600; }
+
+/* Start state while waiting to scroll into view (only with JavaScript, see counter.js) */
+.jps-progress.is-armed:not(.is-inview) .jps-progress-bars .jps-progress-fill,
+.jps-progress-bars.is-armed:not(.is-inview) .jps-progress-fill { width: 0; }
+.jps-progress-rings.is-armed:not(.is-inview) .jps-progress-fill { stroke-dashoffset: 100; }
+
+.jps-progress.is-static .jps-progress-fill { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-progress .jps-progress-fill { transition: none; }
+}

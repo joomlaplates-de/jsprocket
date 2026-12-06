@@ -1,0 +1,170 @@
+/**
+ * JSprocket – layout "headlines" (news ticker)
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jps-headlines {
+  --jps-ticker-height: 2.75rem;
+  display: flex;
+  align-items: stretch;
+  min-height: var(--jps-ticker-height);
+  overflow: hidden;
+  border: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6);
+  border-radius: var(--jps-radius);
+  background: var(--bs-body-bg, #fff);
+}
+
+.jps-headlines-label {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding-inline: 1rem;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--bs-primary, #0d6efd);
+  clip-path: polygon(0 0, 100% 0, calc(100% - .6rem) 100%, 0 100%);
+  padding-inline-end: 1.6rem;
+}
+
+.jps-headlines-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.jps-headlines-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jps-headline {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  min-height: var(--jps-ticker-height);
+  padding-inline: 1rem;
+  white-space: nowrap;
+}
+
+.jps-headline a,
+.jps-headline span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jps-headline a {
+  color: var(--bs-body-color, #212529);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.jps-headline a:hover,
+.jps-headline a:focus-visible {
+  color: var(--bs-link-color, #0d6efd);
+  text-decoration: none;
+}
+
+.jps-headline-date {
+  flex: none;
+  font-size: .8rem;
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+/* Slide / fade: one headline at a time */
+:is(.jps-headlines-slide, .jps-headlines-fade) .jps-headline {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--jps-duration) var(--jps-ease), transform var(--jps-duration) var(--jps-ease), visibility 0s linear var(--jps-duration);
+}
+
+.jps-headlines-slide .jps-headline { transform: translateY(100%); }
+.jps-headlines-slide .jps-headline.is-leaving { transform: translateY(-100%); }
+
+:is(.jps-headlines-slide, .jps-headlines-fade) .jps-headline.is-active {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* Marquee: endless band, the second list continues the first one */
+.jps-marquee {
+  display: flex;
+  width: max-content;
+  animation: jps-marquee var(--jps-marquee-duration, 30s) linear infinite;
+}
+
+.jps-marquee .jps-headlines-list {
+  display: flex;
+}
+
+.jps-marquee .jps-headline::after {
+  content: "•";
+  margin-inline-start: 1rem;
+  color: var(--bs-primary, #0d6efd);
+}
+
+@keyframes jps-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.jps-headlines-marquee:is(:hover, :focus-within) .jps-marquee,
+.jps-headlines.is-paused .jps-marquee {
+  animation-play-state: paused;
+}
+
+/* Edges fade out */
+.jps-headlines-marquee .jps-headlines-viewport {
+  mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+
+/* Controls */
+.jps-headlines-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: .15rem;
+  padding-inline: .35rem;
+  border-inline-start: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6);
+}
+
+.jps-headlines-btn {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--bs-body-color, #212529);
+  background: transparent;
+}
+
+.jps-headlines-btn:hover,
+.jps-headlines-btn:focus-visible {
+  background: var(--bs-secondary-bg, #e9ecef);
+}
+
+.jps-headlines-btn .jps-icon-pause,
+.jps-headlines-btn .jps-icon-play {
+  display: block;
+  width: .7rem;
+  height: .7rem;
+}
+
+.jps-headlines-btn .jps-icon-pause { border-inline: .22rem solid currentColor; }
+.jps-headlines-btn .jps-icon-play { margin-inline-start: .15rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-marquee { animation: none; }
+  .jps-headlines-marquee .jps-headlines-viewport { overflow-x: auto; mask-image: none; }
+}

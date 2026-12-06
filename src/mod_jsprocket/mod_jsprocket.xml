@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>mod_jsprocket</name>
+    <version>0.1.0</version>
+    <creationDate>2026-11</creationDate>
+    <author>JoomlaPlates</author>
+    <authorUrl>https://www.joomlaplates.com</authorUrl>
+    <copyright>(C) 2026 JoomlaPlates</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>MOD_JSPROCKET_XML_DESCRIPTION</description>
+
+    <namespace path="src">JoomlaPlates\Module\JSprocket</namespace>
+
+    <files>
+        <folder module="mod_jsprocket">services</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic" addfieldprefix="JoomlaPlates\Component\JSprocket\Administrator\Field">
+                <field
+                    name="widget_id"
+                    type="sprocketwidget"
+                    label="MOD_JSPROCKET_FIELD_WIDGET_LABEL"
+                    description="MOD_JSPROCKET_FIELD_WIDGET_DESC"
+                    required="true"
+                    filter="integer"
+                    >
+                    <option value="">JSELECT</option>
+                </field>
+            </fieldset>
+            <fieldset name="advanced">
+                <field
+                    name="layout"
+                    type="modulelayout"
+                    label="JFIELD_ALT_LAYOUT_LABEL"
+                    class="form-select"
+                    validate="moduleLayout"
+                />
+                <field
+                    name="moduleclass_sfx"
+                    type="textarea"
+                    label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+                    rows="3"
+                    validate="CssIdentifier"
+                />
+                <!--
+                    No module cache: the widget registers its CSS/JS through the WebAssetManager while
+                    rendering. A cached module would come without its assets.
+                -->
+                <field name="cache" type="hidden" default="0" />
+                <field name="cachemode" type="hidden" default="static" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

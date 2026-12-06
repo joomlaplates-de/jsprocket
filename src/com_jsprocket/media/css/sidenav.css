@@ -1,0 +1,377 @@
+/**
+ * JSprocket – layouts "iconnav", "floating" and "dotnav": navigation fixed at the left or right window edge.
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ *
+ * media/js/sidenav.js moves the <nav> to <body>, so the rules below do not depend on the .jsprocket wrapper.
+ * Colours can be set per widget (inline custom properties) or in the template, e.g.
+ *   .jps-sn-iconnav { --jps-sn-bg: #222; --jps-sn-bg-hover: #e30613; }
+ */
+
+/* The wrapper stays empty in the content: no space, no container (a container would trap position: fixed) */
+.jsprocket.jps-layout-iconnav,
+.jsprocket.jps-layout-floating,
+.jsprocket.jps-layout-dotnav {
+  container-type: normal;
+  margin: 0;
+}
+
+.jps-sn {
+  --jps-sn-accent: var(--jps-accent, var(--bs-primary, #0d6efd));
+  --jps-sn-edge: .75rem;
+  --jps-sn-gap: .5rem;
+  --jps-sn-ease: cubic-bezier(.25, .75, .3, 1);
+  position: fixed;
+  /* Below Bootstrap's offcanvas (1045) and modals (1055), above sticky headers */
+  z-index: 1029;
+  top: var(--jps-sn-top, 50%);
+  translate: 0 -50%;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.jps-sn-left { left: var(--jps-sn-edge); }
+.jps-sn-right { right: var(--jps-sn-edge); }
+
+.jps-sn .jps-sn-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jps-sn-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jps-sn .jps-sn-entry {
+  margin: 0;
+  padding: 0;
+}
+
+.jps-sn .jps-sn-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.jps-sn .jps-sn-link:focus-visible {
+  outline: 2px solid var(--jps-sn-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Tooltips (iconnav, dotnav) ---------------------------------------------------------------- */
+.jps-sn-tips .jps-sn-label {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  padding: .3rem .65rem;
+  border-radius: .3rem;
+  color: #fff;
+  background: #212529;
+  box-shadow: 0 .25rem .75rem rgb(0 0 0 / .2);
+  font-size: .8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .15s, visibility .15s, translate .15s;
+}
+
+.jps-sn-left.jps-sn-tips .jps-sn-label {
+  left: calc(100% + .6rem);
+  translate: -.25rem -50%;
+}
+
+.jps-sn-right.jps-sn-tips .jps-sn-label {
+  right: calc(100% + .6rem);
+  translate: .25rem -50%;
+}
+
+.jps-sn-tips .jps-sn-link:hover .jps-sn-label,
+.jps-sn-tips .jps-sn-link:focus-visible .jps-sn-label {
+  translate: 0 -50%;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Without tooltips the text stays for screen readers */
+.jps-sn-no-tips .jps-sn-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Icon Nav ---------------------------------------------------------------------------------- */
+.jps-sn-iconnav { --jps-sn-size: 2.75rem; }
+.jps-sn-iconnav.jps-sn-size-s { --jps-sn-size: 2.25rem; }
+.jps-sn-iconnav.jps-sn-size-l { --jps-sn-size: 3.25rem; }
+
+.jps-sn-iconnav { --jps-sn-radius: .5rem; }
+.jps-sn-iconnav.jps-sn-shape-square { --jps-sn-radius: 0; }
+.jps-sn-iconnav.jps-sn-shape-circle { --jps-sn-radius: 50%; }
+
+.jps-sn-iconnav .jps-sn-link {
+  justify-content: center;
+  width: var(--jps-sn-size);
+  height: var(--jps-sn-size);
+  border-radius: var(--jps-sn-radius);
+  color: var(--jps-sn-color, #fff);
+  background: var(--jps-sn-bg, #212529);
+  box-shadow: 0 .25rem .75rem rgb(0 0 0 / .18);
+  font-size: calc(var(--jps-sn-size) * .4);
+  transition: color .2s, background-color .2s, translate .2s var(--jps-sn-ease);
+}
+
+.jps-sn-iconnav .jps-sn-link:hover,
+.jps-sn-iconnav .jps-sn-link:focus-visible {
+  color: var(--jps-sn-color-hover, #fff);
+  background: var(--jps-sn-bg-hover, var(--jps-sn-accent));
+}
+
+.jps-sn-iconnav.jps-sn-buttons.jps-sn-left .jps-sn-link:hover { translate: 3px 0; }
+.jps-sn-iconnav.jps-sn-buttons.jps-sn-right .jps-sn-link:hover { translate: -3px 0; }
+
+.jps-sn-iconnav .jps-sn-icon {
+  line-height: 1;
+}
+
+/* Theme "bar": one joined bar at the window edge */
+.jps-sn-bar {
+  --jps-sn-edge: 0;
+  --jps-sn-gap: 0;
+}
+
+.jps-sn-bar .jps-sn-list {
+  padding-block: .25rem;
+  background: var(--jps-sn-bg, #212529);
+  box-shadow: 0 .25rem 1rem rgb(0 0 0 / .2);
+}
+
+.jps-sn-bar.jps-sn-left .jps-sn-list { border-radius: 0 .75rem .75rem 0; }
+.jps-sn-bar.jps-sn-right .jps-sn-list { border-radius: .75rem 0 0 .75rem; }
+.jps-sn-bar.jps-sn-shape-square .jps-sn-list { border-radius: 0; padding-block: 0; }
+.jps-sn-bar.jps-sn-shape-circle .jps-sn-list { padding: .35rem; }
+.jps-sn-bar.jps-sn-shape-circle.jps-sn-left .jps-sn-list { border-radius: 0 999px 999px 0; }
+.jps-sn-bar.jps-sn-shape-circle.jps-sn-right .jps-sn-list { border-radius: 999px 0 0 999px; }
+
+.jps-sn-iconnav.jps-sn-bar .jps-sn-link {
+  background: transparent;
+  box-shadow: none;
+}
+
+.jps-sn-iconnav.jps-sn-bar:not(.jps-sn-shape-circle) .jps-sn-link { border-radius: 0; }
+
+.jps-sn-iconnav.jps-sn-bar .jps-sn-link:hover,
+.jps-sn-iconnav.jps-sn-bar .jps-sn-link:focus-visible {
+  background: var(--jps-sn-bg-hover, var(--jps-sn-accent));
+}
+
+.jps-sn-iconnav.jps-sn-bar .jps-sn-link:focus-visible { outline-offset: -2px; }
+
+/* ---- Floating Buttons -------------------------------------------------------------------------- */
+.jps-sn-floating {
+  --jps-sn-size: 3.25rem;
+  --jps-sn-edge: 0;
+  --jps-fb-width: 240px;
+}
+
+.jps-sn-floating.jps-sn-size-s { --jps-sn-size: 2.75rem; }
+.jps-sn-floating.jps-sn-size-l { --jps-sn-size: 3.75rem; }
+
+.jps-sn-floating.jps-sn-right .jps-sn-list { align-items: flex-end; }
+.jps-sn-floating.jps-sn-left .jps-sn-list { align-items: flex-start; }
+
+.jps-sn-floating .jps-sn-link {
+  box-sizing: border-box;
+  gap: .25rem;
+  width: var(--jps-fb-width);
+  height: var(--jps-sn-size);
+  overflow: hidden;
+  color: var(--jps-sn-color, #fff);
+  background: var(--jps-sn-bg, var(--jps-sn-accent));
+  box-shadow: 0 .25rem .75rem rgb(0 0 0 / .22);
+  font-weight: 500;
+  transition: translate .35s var(--jps-sn-ease), width .35s var(--jps-sn-ease), filter .2s, box-shadow .2s;
+}
+
+.jps-sn-floating .jps-sn-link:hover,
+.jps-sn-floating .jps-sn-link:focus-visible,
+.jps-sn-floating .jps-sn-link.is-open {
+  color: var(--jps-sn-color, #fff);
+  filter: brightness(.92);
+  box-shadow: 0 .35rem 1rem rgb(0 0 0 / .28);
+}
+
+.jps-sn-floating .jps-sn-link:focus-visible {
+  outline-color: var(--jps-sn-color, #fff);
+  outline-offset: -4px;
+}
+
+.jps-sn-floating .jps-sn-icon {
+  flex: 0 0 var(--jps-sn-size);
+  font-size: calc(var(--jps-sn-size) * .4);
+  line-height: 1;
+  text-align: center;
+}
+
+.jps-sn-floating .jps-sn-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: max(.875rem, calc(var(--jps-sn-size) * .3));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jps-sn-floating.jps-sn-right .jps-sn-label { padding-inline-end: 1rem; }
+
+/* Left side: icon next to the visible edge, text on the left */
+.jps-sn-floating.jps-sn-left .jps-sn-link { flex-direction: row-reverse; }
+.jps-sn-floating.jps-sn-left .jps-sn-label { padding-inline-start: 1rem; text-align: end; }
+
+/* Theme "slide": attached to the edge, slides out */
+.jps-sn-slide.jps-sn-right .jps-sn-link {
+  border-radius: .5rem 0 0 .5rem;
+  translate: calc(var(--jps-fb-width) - var(--jps-sn-size)) 0;
+}
+
+.jps-sn-slide.jps-sn-left .jps-sn-link {
+  border-radius: 0 .5rem .5rem 0;
+  translate: calc(var(--jps-sn-size) - var(--jps-fb-width)) 0;
+}
+
+.jps-sn-slide .jps-sn-link:hover,
+.jps-sn-slide .jps-sn-link:focus-visible,
+.jps-sn-slide .jps-sn-link.is-open {
+  translate: 0 0;
+}
+
+/* Theme "expand": round buttons with some space to the edge, they grow into a pill */
+.jps-sn-expand { --jps-sn-edge: .75rem; }
+
+.jps-sn-expand .jps-sn-link {
+  width: var(--jps-sn-size);
+  border-radius: 999px;
+}
+
+.jps-sn-expand.jps-sn-right .jps-sn-link { flex-direction: row-reverse; }
+.jps-sn-expand.jps-sn-right .jps-sn-label { padding-inline: 1.25rem 0; text-align: start; }
+.jps-sn-expand.jps-sn-left .jps-sn-link { flex-direction: row; }
+.jps-sn-expand.jps-sn-left .jps-sn-label { padding-inline: 0 1.25rem; text-align: start; }
+
+.jps-sn-expand .jps-sn-link:hover,
+.jps-sn-expand .jps-sn-link:focus-visible,
+.jps-sn-expand .jps-sn-link.is-open {
+  width: var(--jps-fb-width);
+}
+
+/* ---- Dot Nav ----------------------------------------------------------------------------------- */
+.jps-sn-dotnav {
+  --jps-sn-gap: 0;
+  --jps-sn-dot-size: .75rem;
+  --jps-sn-dot-default: rgb(33 37 41 / .6);
+  --jps-sn-ring: rgb(255 255 255 / .9);
+}
+
+.jps-sn-dotnav.jps-sn-size-s { --jps-sn-dot-size: .5625rem; }
+.jps-sn-dotnav.jps-sn-size-l { --jps-sn-dot-size: 1rem; }
+
+/* Click area of at least 28px around every dot */
+.jps-sn-dotnav .jps-sn-link {
+  justify-content: center;
+  width: max(1.75rem, calc(var(--jps-sn-dot-size) * 2));
+  height: max(1.75rem, calc(var(--jps-sn-dot-size) * 2));
+}
+
+.jps-sn-dotnav .jps-sn-dot {
+  display: block;
+  width: var(--jps-sn-dot-size);
+  height: var(--jps-sn-dot-size);
+  border-radius: 50%;
+  background: var(--jps-sn-dot, var(--jps-sn-dot-default));
+  box-shadow: 0 0 0 2px var(--jps-sn-ring);
+  transition: background-color .2s, scale .25s var(--jps-sn-ease), width .25s var(--jps-sn-ease);
+}
+
+.jps-sn-dotnav .jps-sn-link:hover .jps-sn-dot,
+.jps-sn-dotnav .jps-sn-link:focus-visible .jps-sn-dot {
+  background: var(--jps-sn-active, var(--jps-sn-accent));
+  scale: 1.2;
+}
+
+.jps-sn-dotnav .jps-sn-link[aria-current] .jps-sn-dot {
+  background: var(--jps-sn-active, var(--jps-sn-accent));
+  scale: 1.4;
+}
+
+.jps-sn-dotnav .jps-sn-link:focus-visible { border-radius: 50%; }
+
+/* Theme "lines": short dashes, the current one is long */
+.jps-sn-lines .jps-sn-link {
+  width: calc(var(--jps-sn-dot-size) * 3.5);
+  height: max(1.5rem, calc(var(--jps-sn-dot-size) * 1.6));
+}
+
+.jps-sn-lines.jps-sn-left .jps-sn-link { justify-content: flex-start; }
+.jps-sn-lines.jps-sn-right .jps-sn-link { justify-content: flex-end; }
+
+.jps-sn-lines .jps-sn-dot {
+  width: calc(var(--jps-sn-dot-size) * 1.4);
+  height: max(3px, calc(var(--jps-sn-dot-size) * .3));
+  border-radius: 2px;
+  box-shadow: 0 0 0 1.5px var(--jps-sn-ring);
+}
+
+.jps-sn-lines .jps-sn-link:hover .jps-sn-dot,
+.jps-sn-lines .jps-sn-link:focus-visible .jps-sn-dot {
+  width: calc(var(--jps-sn-dot-size) * 2.2);
+  scale: 1;
+}
+
+.jps-sn-lines .jps-sn-link[aria-current] .jps-sn-dot {
+  width: calc(var(--jps-sn-dot-size) * 3.5);
+  scale: 1;
+}
+
+.jps-sn-lines .jps-sn-link:focus-visible { border-radius: 2px; }
+
+/* Jump targets on pages with a dot nav stop below a sticky header (zero specificity: templates can override) */
+:where(html:has(.jps-sn-dotnav)) :where([id]) {
+  scroll-margin-top: var(--jps-sn-scroll-offset, 5rem);
+}
+
+/* ---- Dark mode, visibility, motion, print ------------------------------------------------------ */
+[data-bs-theme="dark"] .jps-sn-dotnav {
+  --jps-sn-dot-default: rgb(255 255 255 / .6);
+  --jps-sn-ring: rgb(0 0 0 / .55);
+}
+
+[data-bs-theme="dark"] .jps-sn-tips .jps-sn-label {
+  color: #212529;
+  background: #f8f9fa;
+}
+
+@media (max-width: 991.98px) {
+  .jps-sn-hide-tablet { display: none; }
+}
+
+@media (max-width: 575.98px) {
+  .jps-sn-hide-phone { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-sn *,
+  .jps-sn *::before,
+  .jps-sn *::after {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .jps-sn { display: none; }
+}

@@ -1,0 +1,1009 @@
+/**
+ * JSprocket – design "modern" (component option "Design", default).
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ *
+ * More whitespace, soft surfaces instead of borders, larger radii, pill buttons, segmented controls
+ * and calmer typography. Colours still come from the template (Bootstrap variables), so light and
+ * dark mode keep working. Every rule is scoped to .jsprocket.jps-modern, so the design "Template"
+ * simply leaves it out.
+ *
+ * Tokens can be overridden in the template, e.g. .jps-modern { --jps-radius: .5rem; }
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+
+/* ============================================================================================
+ * Tokens
+ * ========================================================================================== */
+.jsprocket.jps-modern {
+  --jps-radius: 1.125rem;
+  --jps-radius-sm: .75rem;
+  --jps-gap: clamp(1.25rem, 2.2vw, 2rem);
+  --jps-pad: clamp(1.25rem, 2.4vw, 2rem);
+
+  /* Surfaces: derived from the page colours, so they fit every template and both colour modes */
+  --jps-ink: var(--bs-body-color, #1d1d1f);
+  --jps-canvas: var(--bs-body-bg, #fff);
+  --jps-surface: color-mix(in srgb, var(--jps-ink) 4.5%, var(--jps-canvas));
+  --jps-surface-strong: color-mix(in srgb, var(--jps-ink) 9%, var(--jps-canvas));
+  --jps-card: var(--jps-canvas);
+  --jps-hairline: color-mix(in srgb, var(--jps-ink) 11%, transparent);
+  --jps-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -12px rgb(0 0 0 / .14);
+  --jps-shadow-lg: 0 2px 6px rgb(0 0 0 / .05), 0 28px 56px -18px rgb(0 0 0 / .26);
+
+  /* Accent: the template's primary colour. "ink" is a darker shade for text on light ground (WCAG AA). */
+  --jps-accent: var(--bs-primary, #0071e3);
+  --jps-accent-ink: color-mix(in srgb, var(--jps-accent) 72%, #000);
+  --jps-accent-tint: color-mix(in srgb, var(--jps-accent) 10%, transparent);
+  --jps-accent-tint-strong: color-mix(in srgb, var(--jps-accent) 18%, transparent);
+
+  /* Buttons, chips, segmented controls (option "Button shape") */
+  --jps-btn-radius: 999px;
+
+  /* Round previous / next controls (option "Arrow buttons"): below content and on pictures */
+  --jps-ctrl-size: 2.75rem;
+  --jps-ctrl-color: var(--jps-ink);
+  --jps-ctrl-bg: var(--jps-surface);
+  --jps-ctrl-bg-hover: var(--jps-surface-strong);
+  --jps-ctrl-ring: none;
+  --jps-ov-color: #1d1d1f;
+  --jps-ov-bg: rgb(255 255 255 / .78);
+  --jps-ov-bg-hover: rgb(255 255 255 / .95);
+  --jps-ov-shadow: 0 4px 16px -4px rgb(0 0 0 / .3);
+
+  /* Arrow icons (option "Arrow icon"), used as masks so they take the control colour */
+  --jps-icon-prev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E");
+  --jps-icon-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
+
+  margin-block-end: clamp(2rem, 5vw, 3.5rem);
+  font-feature-settings: "kern";
+}
+
+[data-bs-theme="dark"] .jsprocket.jps-modern {
+  --jps-card: color-mix(in srgb, var(--jps-ink) 7%, var(--jps-canvas));
+  --jps-surface: color-mix(in srgb, var(--jps-ink) 8%, var(--jps-canvas));
+  --jps-surface-strong: color-mix(in srgb, var(--jps-ink) 14%, var(--jps-canvas));
+  --jps-hairline: color-mix(in srgb, var(--jps-ink) 16%, transparent);
+  --jps-shadow: 0 0 0 1px var(--jps-hairline);
+  --jps-shadow-lg: 0 0 0 1px var(--jps-hairline), 0 24px 48px -16px rgb(0 0 0 / .6);
+  --jps-accent-ink: var(--bs-primary-text-emphasis, color-mix(in srgb, var(--jps-accent) 55%, #fff));
+  --jps-accent-tint: color-mix(in srgb, var(--jps-accent) 18%, transparent);
+  --jps-accent-tint-strong: color-mix(in srgb, var(--jps-accent) 28%, transparent);
+  --jps-ov-color: #f5f5f7;
+  --jps-ov-bg: rgb(40 40 44 / .72);
+  --jps-ov-bg-hover: rgb(60 60 66 / .9);
+  --jps-ov-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 4px 16px -4px rgb(0 0 0 / .5);
+}
+
+/* ============================================================================================
+ * Style options (backend: Design). Classes come from the widget / component options.
+ * ========================================================================================== */
+
+/* Own accent colour: lighter shade for text in dark mode (the template's emphasis colour is for its own primary) */
+[data-bs-theme="dark"] .jsprocket.jps-modern.jps-accent-custom {
+  --jps-accent-ink: color-mix(in srgb, var(--jps-accent) 55%, #fff);
+}
+
+/* Shadows */
+.jsprocket.jps-modern.jps-shadow-strong {
+  --jps-shadow: 0 2px 6px rgb(0 0 0 / .06), 0 18px 40px -14px rgb(0 0 0 / .26);
+  --jps-shadow-lg: 0 4px 10px rgb(0 0 0 / .07), 0 30px 60px -18px rgb(0 0 0 / .36);
+}
+
+[data-bs-theme="dark"] .jsprocket.jps-modern.jps-shadow-strong {
+  --jps-shadow: 0 0 0 1px var(--jps-hairline), 0 16px 36px -14px rgb(0 0 0 / .7);
+  --jps-shadow-lg: 0 0 0 1px var(--jps-hairline), 0 28px 56px -16px rgb(0 0 0 / .8);
+}
+
+.jsprocket.jps-modern.jps-shadow-none {
+  --jps-shadow: none;
+  --jps-shadow-lg: none;
+}
+
+[data-bs-theme="dark"] .jsprocket.jps-modern.jps-shadow-none {
+  /* Without a shadow, cards still need an edge on a dark page */
+  --jps-shadow: 0 0 0 1px var(--jps-hairline);
+  --jps-shadow-lg: 0 0 0 1px var(--jps-hairline);
+}
+
+/* Button shape */
+.jsprocket.jps-modern.jps-shape-rounded { --jps-btn-radius: .625rem; }
+.jsprocket.jps-modern.jps-shape-square { --jps-btn-radius: 0; }
+
+/* Arrow icons */
+.jsprocket.jps-modern.jps-arrows-arrow {
+  --jps-icon-prev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E");
+  --jps-icon-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+
+.jsprocket.jps-modern.jps-arrows-caret {
+  --jps-icon-prev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 5.5v13L7 12z' fill='%23000' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --jps-icon-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 5.5v13L17 12z' fill='%23000' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Arrow buttons */
+.jsprocket.jps-modern.jps-ctrl-light {
+  --jps-ctrl-bg: var(--jps-card);
+  --jps-ctrl-bg-hover: var(--jps-card);
+  --jps-ctrl-ring: 0 1px 2px rgb(0 0 0 / .08), 0 4px 14px -4px rgb(0 0 0 / .22);
+}
+
+[data-bs-theme="dark"] .jsprocket.jps-modern.jps-ctrl-light {
+  --jps-ctrl-bg: var(--jps-surface-strong);
+  --jps-ctrl-bg-hover: color-mix(in srgb, var(--jps-ink) 20%, var(--jps-canvas));
+  --jps-ctrl-ring: 0 0 0 1px var(--jps-hairline);
+}
+
+.jsprocket.jps-modern.jps-ctrl-dark {
+  --jps-ctrl-color: var(--jps-canvas);
+  --jps-ctrl-bg: var(--jps-ink);
+  --jps-ctrl-bg-hover: color-mix(in srgb, var(--jps-ink) 82%, var(--jps-canvas));
+  --jps-ov-color: #fff;
+  --jps-ov-bg: rgb(0 0 0 / .55);
+  --jps-ov-bg-hover: rgb(0 0 0 / .75);
+}
+
+.jsprocket.jps-modern.jps-ctrl-accent {
+  --jps-ctrl-color: #fff;
+  --jps-ctrl-bg: var(--jps-accent);
+  --jps-ctrl-bg-hover: color-mix(in srgb, var(--jps-accent) 85%, #000);
+  --jps-ov-color: #fff;
+  --jps-ov-bg: var(--jps-accent);
+  --jps-ov-bg-hover: color-mix(in srgb, var(--jps-accent) 85%, #000);
+}
+
+.jsprocket.jps-modern.jps-ctrl-outline {
+  --jps-ctrl-bg: transparent;
+  --jps-ctrl-bg-hover: var(--jps-surface);
+  --jps-ctrl-ring: inset 0 0 0 1.5px color-mix(in srgb, var(--jps-ink) 30%, transparent);
+  --jps-ov-color: #fff;
+  --jps-ov-bg: transparent;
+  --jps-ov-bg-hover: rgb(255 255 255 / .16);
+  --jps-ov-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .8);
+}
+
+/* Buttons: "Read more", "Load more", "Choose plan" (outline buttons of the layouts) */
+.jsprocket.jps-modern.jps-btn-filled .btn-outline-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--jps-accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: color-mix(in srgb, var(--jps-accent) 85%, #000);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: color-mix(in srgb, var(--jps-accent) 78%, #000);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--jps-accent);
+}
+
+.jsprocket.jps-modern.jps-btn-outline .btn-outline-primary {
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--jps-accent-ink);
+  --bs-btn-hover-bg: var(--jps-accent-tint);
+  --bs-btn-hover-border-color: var(--jps-accent-ink);
+  --bs-btn-active-border-color: var(--jps-accent-ink);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--jps-accent-ink);
+  --bs-btn-border-width: 1.5px;
+}
+
+.jsprocket.jps-modern.jps-btn-text .btn-outline-primary {
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-active-bg: transparent;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-padding-x: 0;
+  font-weight: 600;
+}
+
+.jsprocket.jps-modern.jps-btn-text .btn-outline-primary::after {
+  content: "";
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  margin-inline-start: .3em;
+  vertical-align: -.02em;
+  background: currentColor;
+  mask: var(--jps-icon-next) center / contain no-repeat;
+  transition: translate .2s ease;
+}
+
+.jsprocket.jps-modern.jps-btn-text .btn-outline-primary:hover::after {
+  translate: .2em 0;
+}
+
+/* Filled template buttons follow the accent colour as well */
+.jsprocket.jps-modern.jps-accent-custom .btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--jps-accent);
+  --bs-btn-border-color: var(--jps-accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: color-mix(in srgb, var(--jps-accent) 85%, #000);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--jps-accent) 85%, #000);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: color-mix(in srgb, var(--jps-accent) 78%, #000);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--jps-accent) 78%, #000);
+}
+
+/* ============================================================================================
+ * Typography
+ * ========================================================================================== */
+.jsprocket.jps-modern :is(.card-title, .jps-panel-title, .jps-plan-title, .jps-grid-title, .jps-strip-title,
+  .jps-stripe-title, .jps-tile-title, .jps-features-title, .jps-slider-content-title, .jps-portfolio-title) {
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.jsprocket.jps-modern .jps-features-title {
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.05;
+}
+
+.jsprocket.jps-modern .jps-subtitle {
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+
+.jsprocket.jps-modern :is(.jps-text, .card-text) {
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* ============================================================================================
+ * Buttons – pills; "outline" buttons become tinted buttons
+ * ========================================================================================== */
+.jsprocket.jps-modern .btn {
+  --bs-btn-border-radius: var(--jps-btn-radius);
+  --bs-btn-font-weight: 500;
+  --bs-btn-padding-x: 1.35rem;
+  --bs-btn-padding-y: .6rem;
+  letter-spacing: -.005em;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, scale .15s ease;
+}
+
+.jsprocket.jps-modern .btn:active {
+  scale: .97;
+}
+
+.jsprocket.jps-modern .btn-sm {
+  --bs-btn-padding-x: 1.05rem;
+  --bs-btn-padding-y: .42rem;
+  --bs-btn-font-size: .875rem;
+}
+
+.jsprocket.jps-modern .btn-outline-primary {
+  --bs-btn-color: var(--jps-accent-ink);
+  --bs-btn-bg: var(--jps-accent-tint);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--jps-accent-ink);
+  --bs-btn-hover-bg: var(--jps-accent-tint-strong);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--jps-accent-ink);
+  --bs-btn-active-bg: var(--jps-accent-tint-strong);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--jps-accent-ink);
+  --bs-btn-disabled-bg: var(--jps-accent-tint);
+  --bs-btn-disabled-border-color: transparent;
+}
+
+/* Round previous / next controls below the content (strips, portfolio stripes, quotes) */
+.jsprocket.jps-modern :is(.jps-strips-nav [data-prev], .jps-strips-nav [data-next], .jps-quotes-btn) {
+  --bs-btn-color: var(--jps-ctrl-color);
+  --bs-btn-bg: var(--jps-ctrl-bg);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--jps-ctrl-color);
+  --bs-btn-hover-bg: var(--jps-ctrl-bg-hover);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--jps-ctrl-color);
+  --bs-btn-active-bg: var(--jps-ctrl-bg-hover);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--jps-ctrl-color);
+  --bs-btn-disabled-bg: var(--jps-ctrl-bg);
+  --bs-btn-disabled-border-color: transparent;
+  display: inline-grid;
+  place-items: center;
+  width: var(--jps-ctrl-size);
+  height: var(--jps-ctrl-size);
+  padding: 0;
+  color: var(--jps-ctrl-color);
+  background: var(--jps-ctrl-bg);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--jps-ctrl-ring);
+}
+
+.jsprocket.jps-modern .jps-quotes-btn:is(:hover, :focus-visible) {
+  background: var(--jps-ctrl-bg-hover);
+}
+
+.jsprocket.jps-modern .jps-headlines-btn:is([data-prev], [data-next]) {
+  color: var(--jps-ink);
+}
+
+/* The arrow glyph becomes the chosen icon (mask in the current colour) */
+.jsprocket.jps-modern :is(.jps-strips-nav [data-prev], .jps-strips-nav [data-next], .jps-quotes-btn, .jps-headlines-btn:is([data-prev], [data-next])) > [aria-hidden="true"],
+.jsprocket.jps-modern :is(.carousel-control-prev-icon, .carousel-control-next-icon) {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  font-size: 0;
+  background: currentColor;
+  mask: var(--jps-icon-next) center / contain no-repeat;
+}
+
+.jsprocket.jps-modern :is(.jps-strips-nav [data-prev], .jps-quotes-btn[data-bs-slide="prev"], .jps-headlines-btn[data-prev]) > [aria-hidden="true"],
+.jsprocket.jps-modern .carousel-control-prev-icon {
+  mask-image: var(--jps-icon-prev);
+}
+
+.jsprocket.jps-modern .jps-headlines-btn > [aria-hidden="true"] {
+  width: .95rem;
+  height: .95rem;
+}
+
+.jsprocket.jps-modern .jps-play-toggle.jps-play-inline {
+  width: var(--jps-ctrl-size);
+  height: var(--jps-ctrl-size);
+  color: var(--jps-ctrl-color);
+  background: var(--jps-ctrl-bg);
+  box-shadow: var(--jps-ctrl-ring);
+}
+
+/* Dots: small, the active one becomes a pill */
+.jsprocket.jps-modern .jps-strips-dots {
+  gap: .5rem;
+}
+
+.jsprocket.jps-modern .jps-strips-dots button {
+  width: .5rem;
+  height: .5rem;
+}
+
+.jsprocket.jps-modern .jps-strips-dots button[aria-current="true"] {
+  width: 1.6rem;
+  background: var(--jps-ink);
+}
+
+.jsprocket.jps-modern .jps-strips-nav {
+  gap: 1rem;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+/* Filters (mosaic, portfolio): chips – the active one in the text colour, like a segmented control */
+.jsprocket.jps-modern :is(.jps-mosaic, .jps-portfolio) .jps-filter {
+  --bs-btn-padding-x: 1.1rem;
+  --bs-btn-padding-y: .45rem;
+  --bs-btn-font-size: .875rem;
+  --bs-btn-font-weight: 500;
+  color: var(--jps-ink);
+  background: var(--jps-surface);
+  border: 0;
+  border-radius: var(--jps-btn-radius);
+}
+
+.jsprocket.jps-modern :is(.jps-mosaic, .jps-portfolio) .jps-filter:hover {
+  background: var(--jps-surface-strong);
+}
+
+.jsprocket.jps-modern :is(.jps-mosaic, .jps-portfolio) .jps-filter.active {
+  color: var(--jps-canvas);
+  background: var(--jps-ink);
+}
+
+.jsprocket.jps-modern .jps-mosaic-toolbar,
+.jsprocket.jps-modern .jps-portfolio-filters {
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.jsprocket.jps-modern .jps-mosaic-sort .form-select {
+  border: 0;
+  border-radius: var(--jps-btn-radius);
+  background-color: var(--jps-surface);
+}
+
+/* ============================================================================================
+ * Cards (strips "cards", mosaic "cards")
+ * ========================================================================================== */
+.jsprocket.jps-modern .card {
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: var(--jps-radius);
+  --bs-card-inner-border-radius: var(--jps-radius);
+  --bs-card-bg: var(--jps-card);
+  --bs-card-spacer-x: var(--jps-pad);
+  --bs-card-spacer-y: var(--jps-pad);
+  --bs-card-cap-padding-x: var(--jps-pad);
+  overflow: hidden;
+  box-shadow: var(--jps-shadow);
+}
+
+.jsprocket.jps-modern :is(.jps-strips, .jps-mosaic) .jps-card {
+  transition: translate var(--jps-duration) var(--jps-ease), box-shadow var(--jps-duration) var(--jps-ease);
+}
+
+.jsprocket.jps-modern :is(.jps-strips, .jps-mosaic) .jps-card:is(:hover, :focus-within) {
+  transform: none;
+  translate: 0 -6px;
+  box-shadow: var(--jps-shadow-lg);
+}
+
+.jsprocket.jps-modern .card :is(.card-footer, .jps-card-footer) {
+  padding: 0 var(--jps-pad) var(--jps-pad);
+  background: transparent;
+  border: 0;
+}
+
+.jsprocket.jps-modern .card .card-title {
+  margin-bottom: .4rem;
+  font-size: 1.2rem;
+}
+
+.jsprocket.jps-modern .card .card-subtitle {
+  margin-bottom: .75rem !important;
+}
+
+/* Images in cards: a little more room for the picture, slow and soft zoom */
+.jsprocket.jps-modern :is(.jps-strips, .jps-mosaic) .jps-media img {
+  transition: scale 1.2s var(--jps-ease);
+}
+
+.jsprocket.jps-modern :is(.jps-strips, .jps-mosaic) .jps-card:hover .jps-media img {
+  transform: none;
+  scale: 1.04;
+}
+
+/* ============================================================================================
+ * Lists – hairlines instead of boxes, "+" style toggle
+ * ========================================================================================== */
+.jsprocket.jps-modern .jps-accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-border-color: var(--jps-hairline);
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+  --bs-accordion-btn-padding-x: 0;
+  --bs-accordion-btn-padding-y: 1.35rem;
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-active-color: var(--jps-ink);
+  --bs-accordion-btn-color: var(--jps-ink);
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-body-padding-x: 0;
+  --bs-accordion-body-padding-y: 0;
+  border-top: 1px solid var(--jps-hairline);
+}
+
+.jsprocket.jps-modern .jps-accordion .accordion-item {
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+
+.jsprocket.jps-modern .jps-accordion .accordion-button {
+  gap: 1rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  box-shadow: none;
+}
+
+.jsprocket.jps-modern .jps-accordion .accordion-button:focus-visible {
+  outline: 2px solid var(--jps-accent);
+  outline-offset: 4px;
+  border-radius: .5rem;
+}
+
+/* Chevron in a soft circle */
+.jsprocket.jps-modern .jps-accordion .accordion-button::after {
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--jps-surface);
+  background-position: center;
+  background-size: .9rem;
+  border-radius: 50%;
+  transition: transform var(--jps-duration) var(--jps-ease), background-color .2s ease;
+}
+
+.jsprocket.jps-modern .jps-accordion .accordion-button:hover::after {
+  background-color: var(--jps-surface-strong);
+}
+
+.jsprocket.jps-modern .jps-accordion .jps-body {
+  padding-bottom: 1.75rem;
+}
+
+.jsprocket.jps-modern .jps-accordion .jps-image {
+  border-radius: var(--jps-radius-sm);
+}
+
+/* ============================================================================================
+ * Tabs – segmented control, pills, refined underline; no boxed panel
+ * ========================================================================================== */
+.jsprocket.jps-modern .jps-tabs {
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.jsprocket.jps-modern .jps-tabs .nav-link {
+  font-weight: 500;
+  letter-spacing: -.005em;
+}
+
+/* "Tabs" → segmented control */
+.jsprocket.jps-modern .jps-tabs-style-tabs .jps-tabs-nav {
+  justify-self: start;
+  gap: .25rem;
+  max-width: 100%;
+  padding: .3rem;
+  background: var(--jps-surface);
+  border: 0;
+  border-radius: var(--jps-btn-radius);
+}
+
+.jsprocket.jps-modern .jps-tabs-style-tabs .nav-link {
+  padding: .5rem 1.1rem;
+  color: var(--jps-ink);
+  background: transparent;
+  border: 0;
+  border-radius: var(--jps-btn-radius);
+  margin: 0;
+}
+
+.jsprocket.jps-modern .jps-tabs-style-tabs .nav-link:hover {
+  background: color-mix(in srgb, var(--jps-ink) 6%, transparent);
+}
+
+.jsprocket.jps-modern .jps-tabs-style-tabs .nav-link.active {
+  color: var(--jps-ink);
+  background: var(--jps-card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 2px 10px -2px rgb(0 0 0 / .12);
+}
+
+.jsprocket.jps-modern .jps-tabs.jps-tabs-style-tabs .jps-tabs-content {
+  padding: 0;
+  border: 0;
+}
+
+/* "Pills" */
+.jsprocket.jps-modern .jps-tabs-style-pills .jps-tabs-nav {
+  gap: .5rem;
+}
+
+.jsprocket.jps-modern .jps-tabs-style-pills .nav-link {
+  padding: .5rem 1.15rem;
+  color: var(--jps-ink);
+  background: var(--jps-surface);
+  border-radius: var(--jps-btn-radius);
+}
+
+.jsprocket.jps-modern .jps-tabs-style-pills .nav-link.active {
+  color: var(--jps-canvas);
+  background: var(--jps-ink);
+}
+
+/* "Underline" */
+.jsprocket.jps-modern .jps-tabs-style-underline .jps-tabs-nav {
+  gap: 1.75rem;
+  border-bottom: 1px solid var(--jps-hairline);
+}
+
+.jsprocket.jps-modern .jps-tabs-style-underline .nav-link {
+  padding: .75rem 0;
+  color: var(--jps-ink);
+  border-bottom-width: 2px;
+}
+
+.jsprocket.jps-modern .jps-tabs-style-underline .nav-link.active {
+  color: var(--jps-ink);
+  border-bottom-color: var(--jps-ink);
+}
+
+.jsprocket.jps-modern .jps-tabs .jps-panel {
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.jsprocket.jps-modern .jps-tabs .jps-panel-title {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  margin-bottom: .75rem;
+}
+
+.jsprocket.jps-modern .jps-tabs .jps-image {
+  border-radius: var(--jps-radius);
+  box-shadow: var(--jps-shadow);
+}
+
+@container jps (min-width: 40rem) {
+  .jsprocket.jps-modern .jps-tabs.jps-tabs-left {
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .jsprocket.jps-modern .jps-tabs.jps-tabs-left .jps-tabs-nav {
+    gap: .25rem;
+    padding: .35rem;
+    border-radius: var(--jps-radius);
+  }
+
+  .jsprocket.jps-modern .jps-tabs.jps-tabs-left.jps-tabs-style-tabs .nav-link {
+    border-radius: var(--jps-radius-sm);
+  }
+
+  .jsprocket.jps-modern .jps-tabs.jps-tabs-left.jps-tabs-style-underline .jps-tabs-nav {
+    padding: 0;
+    border-radius: 0;
+    border-bottom: 0;
+  }
+
+  .jsprocket.jps-modern .jps-tabs.jps-tabs-left.jps-tabs-style-underline .nav-link {
+    padding-block: .65rem;
+  }
+}
+
+/* ============================================================================================
+ * Features – larger type, frosted controls, thin indicators
+ * ========================================================================================== */
+.jsprocket.jps-modern .jps-features {
+  overflow: hidden;
+  border-radius: var(--jps-radius);
+}
+
+.jsprocket.jps-modern .jps-features .jps-features-title {
+  font-size: clamp(1.75rem, 5cqi, 3.75rem);
+}
+
+.jsprocket.jps-modern .jps-features .jps-kicker {
+  font-size: .8125rem;
+  letter-spacing: .08em;
+}
+
+.jsprocket.jps-modern .jps-features .jps-features-text {
+  font-size: clamp(1rem, 1.6cqi, 1.25rem);
+  line-height: 1.5;
+}
+
+.jsprocket.jps-modern .jps-features :is(.carousel-control-prev, .carousel-control-next) {
+  width: 3rem;
+  height: 3rem;
+  top: 50%;
+  translate: 0 -50%;
+  margin-inline: 1rem;
+  color: var(--jps-ov-color);
+  border-radius: 50%;
+  background: var(--jps-ov-bg);
+  box-shadow: var(--jps-ov-shadow);
+  backdrop-filter: blur(16px) saturate(1.6);
+  /* features.css inverts the controls of the showcase theme – the colours come from the tokens here */
+  filter: none;
+  opacity: 0;
+  transition: opacity .3s ease, background-color .2s ease;
+}
+
+.jsprocket.jps-modern .jps-features:is(:hover, :focus-within) :is(.carousel-control-prev, .carousel-control-next),
+.jsprocket.jps-modern .jps-showcase :is(.carousel-control-prev, .carousel-control-next) {
+  opacity: 1;
+}
+
+.jsprocket.jps-modern .jps-features :is(.carousel-control-prev, .carousel-control-next):is(:hover, :focus-visible) {
+  color: var(--jps-ov-color);
+  background: var(--jps-ov-bg-hover);
+}
+
+@media (hover: none) {
+  .jsprocket.jps-modern .jps-features :is(.carousel-control-prev, .carousel-control-next) {
+    opacity: 1;
+  }
+}
+
+.jsprocket.jps-modern .jps-features .carousel-indicators [data-bs-target] {
+  width: .5rem;
+  height: .5rem;
+  border: 0;
+  border-radius: 999px;
+  opacity: .55;
+  transition: width var(--jps-duration) var(--jps-ease), opacity .3s ease;
+}
+
+.jsprocket.jps-modern .jps-features .carousel-indicators .active {
+  width: 1.75rem;
+  opacity: 1;
+}
+
+.jsprocket.jps-modern .jps-features .jps-play-toggle {
+  background: rgb(255 255 255 / .18);
+  backdrop-filter: blur(12px) saturate(1.4);
+}
+
+/* Showcase: calmer, picture with radius and shadow */
+.jsprocket.jps-modern .jps-showcase {
+  overflow: visible;
+}
+
+.jsprocket.jps-modern .jps-showcase .jps-showcase-media {
+  overflow: hidden;
+  border-radius: var(--jps-radius);
+  box-shadow: var(--jps-shadow);
+}
+
+/* The strip scrolls horizontally, so it clips everything outside its box (shadows, hover lift).
+ * It gets room on all sides (pulled back with negative margins, so the cards stay aligned with the
+ * page; .75rem fits into the usual container gutter), and the cards in it use shadows that are
+ * tight enough to fit into that room. */
+.jsprocket.jps-modern .jps-strips-viewport {
+  --jps-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 10px 20px -10px rgb(0 0 0 / .18);
+  --jps-shadow-lg: 0 2px 4px rgb(0 0 0 / .05), 0 16px 22px -12px rgb(0 0 0 / .24);
+  padding: .75rem .75rem 2rem;
+  margin: -.75rem -.75rem -2rem;
+  scroll-padding-inline: .75rem;
+}
+
+.jsprocket.jps-modern.jps-shadow-strong .jps-strips-viewport {
+  --jps-shadow: 0 2px 4px rgb(0 0 0 / .07), 0 12px 20px -10px rgb(0 0 0 / .28);
+  --jps-shadow-lg: 0 3px 6px rgb(0 0 0 / .08), 0 18px 22px -12px rgb(0 0 0 / .34);
+}
+
+.jsprocket.jps-modern.jps-shadow-none .jps-strips-viewport {
+  --jps-shadow: none;
+  --jps-shadow-lg: none;
+}
+
+[data-bs-theme="dark"] .jsprocket.jps-modern .jps-strips-viewport {
+  --jps-shadow: 0 0 0 1px var(--jps-hairline);
+  --jps-shadow-lg: 0 0 0 1px color-mix(in srgb, var(--jps-ink) 26%, transparent), 0 16px 22px -12px rgb(0 0 0 / .6);
+}
+
+
+/* ============================================================================================
+ * Strips (overlay theme) and Grids
+ * ========================================================================================== */
+.jsprocket.jps-modern .jps-strip-overlay,
+.jsprocket.jps-modern .jps-grid-media,
+.jsprocket.jps-modern .jps-grids-overlay .jps-grid-figure {
+  border-radius: var(--jps-radius);
+}
+
+.jsprocket.jps-modern .jps-strip-caption,
+.jsprocket.jps-modern .jps-grids-overlay .jps-grid-caption {
+  padding: var(--jps-pad);
+}
+
+.jsprocket.jps-modern .jps-grids .jps-grid-caption {
+  padding-top: 1rem;
+}
+
+.jsprocket.jps-modern .jps-grids-overlay .jps-grid-caption {
+  padding-top: var(--jps-pad);
+}
+
+.jsprocket.jps-modern .jps-grid-title {
+  font-size: 1.15rem;
+}
+
+.jsprocket.jps-modern .jps-grids .jps-more-link {
+  font-weight: 500;
+  color: var(--jps-accent-ink);
+}
+
+.jsprocket.jps-modern .jps-grids-overlay .jps-more-link {
+  color: #fff;
+}
+
+/* ============================================================================================
+ * Mosaic tiles, gallery, portfolio
+ * ========================================================================================== */
+.jsprocket.jps-modern .jps-mosaic .jps-tile,
+.jsprocket.jps-modern .jps-gallery-figure {
+  border-radius: var(--jps-radius-sm);
+}
+
+.jsprocket.jps-modern .jps-gap-none .jps-gallery-figure {
+  border-radius: 0;
+}
+
+.jsprocket.jps-modern :is(.jps-mosaic-more, .jps-gallery-more) {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.jsprocket.jps-modern .jps-stripe {
+  background: var(--jps-card);
+  border: 0;
+  border-radius: var(--jps-radius);
+  box-shadow: var(--jps-shadow);
+}
+
+.jsprocket.jps-modern .jps-stripe-body {
+  gap: .65rem;
+  padding: clamp(1.5rem, 4cqi, 3rem);
+  justify-content: center;
+}
+
+.jsprocket.jps-modern .jps-stripe-title {
+  font-size: clamp(1.35rem, 3cqi, 2rem);
+  letter-spacing: -.02em;
+}
+
+/* ============================================================================================
+ * Headlines – a quiet pill-shaped bar
+ * ========================================================================================== */
+.jsprocket.jps-modern .jps-headlines {
+  --jps-ticker-height: 3.25rem;
+  padding: .35rem;
+  gap: .25rem;
+  border: 0;
+  border-radius: var(--jps-btn-radius);
+  background: var(--jps-surface);
+}
+
+.jsprocket.jps-modern .jps-headlines-label {
+  padding-inline: 1.1rem;
+  font-size: .75rem;
+  letter-spacing: .06em;
+  border-radius: var(--jps-btn-radius);
+  clip-path: none;
+}
+
+.jsprocket.jps-modern .jps-headline a {
+  color: var(--jps-ink);
+  font-weight: 500;
+}
+
+.jsprocket.jps-modern .jps-headline a:hover {
+  color: var(--jps-accent-ink);
+}
+
+.jsprocket.jps-modern .jps-headlines-controls {
+  border: 0;
+}
+
+.jsprocket.jps-modern .jps-headlines-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+}
+
+.jsprocket.jps-modern .jps-headlines-btn:hover {
+  background: var(--jps-surface-strong);
+}
+
+/* ============================================================================================
+ * Tables – airy pricing cards
+ * ========================================================================================== */
+.jsprocket.jps-modern .jps-tables {
+  gap: var(--jps-gap);
+}
+
+.jsprocket.jps-modern .jps-plan {
+  gap: 1rem;
+  padding: clamp(1.75rem, 3.5cqi, 2.5rem) clamp(1.5rem, 3cqi, 2.25rem);
+  background: var(--jps-card);
+  border: 0;
+  border-radius: calc(var(--jps-radius) * 1.25);
+  box-shadow: var(--jps-shadow);
+}
+
+.jsprocket.jps-modern .jps-plan:hover {
+  box-shadow: var(--jps-shadow-lg);
+}
+
+.jsprocket.jps-modern .jps-plan.is-highlight {
+  border: 0;
+  box-shadow: 0 0 0 2px var(--jps-accent), var(--jps-shadow-lg);
+}
+
+.jsprocket.jps-modern .jps-plan-title {
+  font-size: 1.35rem;
+}
+
+.jsprocket.jps-modern .jps-plan-amount {
+  font-size: clamp(2.5rem, 7cqi, 3.5rem);
+  letter-spacing: -.035em;
+}
+
+.jsprocket.jps-modern .jps-plan-badge {
+  padding: .35rem 1rem;
+  letter-spacing: .04em;
+  box-shadow: 0 4px 14px -4px rgb(0 0 0 / .25);
+}
+
+.jsprocket.jps-modern .jps-plan-features {
+  gap: .7rem;
+  padding-top: 1.25rem;
+  border-color: var(--jps-hairline);
+}
+
+/* ============================================================================================
+ * Quotes – large, calm type
+ * ========================================================================================== */
+.jsprocket.jps-modern .jps-quote {
+  gap: 1.5rem;
+  padding: clamp(2rem, 4cqi, 3rem) clamp(1.5rem, 3.5cqi, 2.5rem) clamp(1.75rem, 3cqi, 2.25rem);
+  background: var(--jps-surface);
+  border-radius: calc(var(--jps-radius) * 1.25);
+}
+
+.jsprocket.jps-modern .jps-quote::before {
+  inset-block-start: .5rem;
+  inset-inline-start: 1.5rem;
+  font-size: 4.5rem;
+  opacity: .25;
+}
+
+.jsprocket.jps-modern .jps-quote-text {
+  font-size: clamp(1.05rem, 1.8cqi, 1.25rem);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.5;
+}
+
+.jsprocket.jps-modern .jps-per-1 .jps-quote-text {
+  font-size: clamp(1.25rem, 3cqi, 1.85rem);
+  letter-spacing: -.02em;
+  line-height: 1.4;
+}
+
+.jsprocket.jps-modern .jps-quote-avatar {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.jsprocket.jps-modern .jps-quote-name {
+  font-weight: 600;
+}
+
+.jsprocket.jps-modern .jps-quotes-dots.carousel-indicators [data-bs-target] {
+  width: .5rem;
+  height: .5rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--jps-ink) 80%, var(--jps-canvas));
+  transition: width var(--jps-duration) var(--jps-ease);
+}
+
+.jsprocket.jps-modern .jps-quotes-dots.carousel-indicators [data-bs-target]:not(.active) {
+  opacity: 1;
+}
+
+.jsprocket.jps-modern .jps-quotes-dots.carousel-indicators .active {
+  width: 1.6rem;
+  background-color: var(--jps-ink);
+}
+
+/* ============================================================================================
+ * Sliders – rounder panels with a little more air
+ * ========================================================================================== */
+.jsprocket.jps-modern .jps-sliders {
+  gap: .6rem;
+}
+
+.jsprocket.jps-modern .jps-slider-panel {
+  border-radius: var(--jps-radius);
+}
+
+.jsprocket.jps-modern .jps-slider-content {
+  padding: var(--jps-pad);
+}
+
+/* ============================================================================================
+ * Helpers
+ * ========================================================================================== */
+.jsprocket.jps-modern.jps-surface-light,
+.jsprocket.jps-modern.jps-surface-dark {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--jps-radius);
+}
+
+.jsprocket.jps-modern.jps-surface-light {
+  background: var(--jps-surface);
+}
+
+[data-bs-theme="dark"] .jsprocket.jps-modern.jps-surface-light {
+  /* Logos made for light backgrounds stay readable in dark mode */
+  background: #f3f4f8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jsprocket.jps-modern :is(.jps-strips, .jps-mosaic) .jps-card:is(:hover, :focus-within) {
+    translate: none;
+  }
+
+  .jsprocket.jps-modern .btn:active {
+    scale: none;
+  }
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "floating": buttons at the window edge that slide out with their text (based on JP Floating Buttons 2.7, without UIkit) -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_FLOATING</title>
+    <description>COM_JSPROCKET_LAYOUT_FLOATING_DESC</description>
+    <providers>custom</providers>
+
+    <themes>
+        <theme name="slide">COM_JSPROCKET_THEME_FLOATING_SLIDE</theme>
+        <theme name="expand">COM_JSPROCKET_THEME_FLOATING_EXPAND</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.sidenav</style>
+        <script>com_jsprocket.sidenav</script>
+    </assets>
+
+    <params>
+        <field name="sn_position" type="list" label="COM_JSPROCKET_SN_POSITION_LABEL" default="right" validate="options">
+            <option value="left">COM_JSPROCKET_POSITION_LEFT</option>
+            <option value="right">COM_JSPROCKET_POSITION_RIGHT</option>
+        </field>
+        <field name="sn_top" type="number" label="COM_JSPROCKET_SN_TOP_LABEL" description="COM_JSPROCKET_SN_TOP_DESC" default="50" min="5" max="95" step="1" filter="integer" />
+        <field name="sn_size" type="list" label="COM_JSPROCKET_SN_SIZE_LABEL" default="m" validate="options">
+            <option value="s">COM_JSPROCKET_SIZE_S</option>
+            <option value="m">COM_JSPROCKET_SIZE_M</option>
+            <option value="l">COM_JSPROCKET_SIZE_L</option>
+        </field>
+        <field name="fb_width" type="number" label="COM_JSPROCKET_FB_WIDTH_LABEL" description="COM_JSPROCKET_FB_WIDTH_DESC" default="240" min="140" max="480" step="10" filter="integer" />
+        <field name="sn_color" type="color" label="COM_JSPROCKET_FB_COLOR_LABEL" description="COM_JSPROCKET_FB_COLOR_DESC" format="hex" default="" filter="string" />
+        <field name="sn_text_color" type="color" label="COM_JSPROCKET_FB_TEXT_COLOR_LABEL" format="hex" default="#ffffff" filter="string" />
+        <field name="sn_hide" type="list" label="COM_JSPROCKET_SN_HIDE_LABEL" default="none" validate="options">
+            <option value="none">COM_JSPROCKET_SN_HIDE_NONE</option>
+            <option value="phone">COM_JSPROCKET_SN_HIDE_PHONE</option>
+            <option value="tablet">COM_JSPROCKET_SN_HIDE_TABLET</option>
+        </field>
+    </params>
+
+    <itemfields>
+        <field name="icon" type="text" label="COM_JSPROCKET_ITEM_ICON_LABEL" description="COM_JSPROCKET_ITEM_ICON_DESC" hint="fa-solid fa-envelope" filter="string" />
+        <field name="color" type="color" label="COM_JSPROCKET_ITEM_FB_COLOR_LABEL" description="COM_JSPROCKET_ITEM_FB_COLOR_DESC" format="hex" default="" filter="string" />
+    </itemfields>
+</layout>

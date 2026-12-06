@@ -1,0 +1,1 @@
+-- JSprocket 0.6.0: no schema changes (portfolio layout, article modal)

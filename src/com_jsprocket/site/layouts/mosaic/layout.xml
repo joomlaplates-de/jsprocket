@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "mosaic": filterable tile grid (tags), sorting, "load more" -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_MOSAIC</title>
+    <description>COM_JSPROCKET_LAYOUT_MOSAIC_DESC</description>
+
+    <themes>
+        <theme name="default">COM_JSPROCKET_THEME_CARDS</theme>
+        <theme name="gallery">COM_JSPROCKET_THEME_GALLERY</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.mosaic</style>
+        <script>com_jsprocket.mosaic</script>
+    </assets>
+
+    <params>
+        <field name="mosaic_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" description="COM_JSPROCKET_MOSAIC_COLUMNS_DESC" default="3" filter="integer">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+        </field>
+        <field name="mosaic_style" type="list" label="COM_JSPROCKET_MOSAIC_STYLE_LABEL" description="COM_JSPROCKET_MOSAIC_STYLE_DESC" default="grid">
+            <option value="grid">COM_JSPROCKET_MOSAIC_STYLE_GRID</option>
+            <option value="masonry">COM_JSPROCKET_MOSAIC_STYLE_MASONRY</option>
+        </field>
+        <field name="mosaic_ratio" type="list" label="COM_JSPROCKET_MOSAIC_RATIO_LABEL" default="4/3" showon="mosaic_style:grid">
+            <option value="auto">COM_JSPROCKET_RATIO_ORIGINAL</option>
+            <option value="1/1">1:1</option>
+            <option value="4/3">4:3</option>
+            <option value="3/2">3:2</option>
+            <option value="16/9">16:9</option>
+            <option value="3/4">3:4</option>
+        </field>
+        <field name="mosaic_filter" type="radio" label="COM_JSPROCKET_MOSAIC_FILTER_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="mosaic_only_tags" type="text" label="COM_JSPROCKET_MOSAIC_ONLY_TAGS_LABEL" description="COM_JSPROCKET_MOSAIC_ONLY_TAGS_DESC" filter="string" showon="mosaic_filter:1" />
+        <field name="mosaic_sorting" type="radio" label="COM_JSPROCKET_MOSAIC_SORTING_LABEL" description="COM_JSPROCKET_MOSAIC_SORTING_DESC" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="mosaic_per_view" type="number" label="COM_JSPROCKET_MOSAIC_PER_VIEW_LABEL" description="COM_JSPROCKET_MOSAIC_PER_VIEW_DESC" default="0" min="0" filter="integer" />
+        <field name="mosaic_show_tags" type="radio" label="COM_JSPROCKET_MOSAIC_SHOW_TAGS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+    </params>
+
+    <itemfields>
+        <field name="mosaic_size" type="list" label="COM_JSPROCKET_ITEM_TILE_SIZE_LABEL" description="COM_JSPROCKET_ITEM_TILE_SIZE_DESC" default="">
+            <option value="">COM_JSPROCKET_TILE_NORMAL</option>
+            <option value="wide">COM_JSPROCKET_TILE_WIDE</option>
+            <option value="tall">COM_JSPROCKET_TILE_TALL</option>
+            <option value="big">COM_JSPROCKET_TILE_BIG</option>
+        </field>
+    </itemfields>
+</layout>

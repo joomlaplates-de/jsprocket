@@ -1,0 +1,260 @@
+/**
+ * JSprocket – layout "gallery" (themes grid and masonry).
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ *
+ * Columns follow the width of the widget (container queries). In the grid theme the row height is
+ * calculated from the widget width, so wide/tall/big tiles line up exactly with the normal ones.
+ */
+.jps-gallery {
+  --c: 2;
+  --jps-g: var(--jps-gap);
+}
+
+.jps-gap-none { --jps-g: 0px; }
+.jps-gap-small { --jps-g: .35rem; }
+.jps-gap-large { --jps-g: 2rem; }
+
+.jps-gallery-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jps-gallery-item[hidden] {
+  display: none !important;
+}
+
+/* Number of columns per widget width (never more than chosen) */
+@container jps (min-width: 36rem) {
+  .jps-gallery:is(.jps-cols-3, .jps-cols-4, .jps-cols-5, .jps-cols-6) { --c: 3; }
+}
+
+@container jps (min-width: 52rem) {
+  .jps-gallery:is(.jps-cols-4, .jps-cols-5, .jps-cols-6) { --c: 4; }
+}
+
+@container jps (min-width: 68rem) {
+  .jps-gallery:is(.jps-cols-5, .jps-cols-6) { --c: 5; }
+}
+
+@container jps (min-width: 80rem) {
+  .jps-gallery.jps-cols-6 { --c: 6; }
+}
+
+/* ---- Theme "grid" ------------------------------------------------------------------------ */
+.jps-gallery-grid .jps-gallery-list {
+  display: grid;
+  grid-template-columns: repeat(var(--c), minmax(0, 1fr));
+  grid-auto-rows: calc((100cqi - (var(--c) - 1) * var(--jps-g)) / var(--c) / var(--jps-r, 1));
+  grid-auto-flow: dense;
+  gap: var(--jps-g);
+}
+
+.jps-gallery-grid .jps-size-wide,
+.jps-gallery-grid .jps-size-big {
+  grid-column: span 2;
+}
+
+.jps-gallery-grid .jps-size-tall,
+.jps-gallery-grid .jps-size-big {
+  grid-row: span 2;
+}
+
+.jps-gallery-grid .jps-gallery-figure,
+.jps-gallery-grid .jps-gallery-link {
+  height: 100%;
+}
+
+.jps-gallery-grid .jps-gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Theme "masonry" --------------------------------------------------------------------- */
+.jps-gallery-masonry .jps-gallery-list {
+  columns: var(--c);
+  column-gap: var(--jps-g);
+}
+
+.jps-gallery-masonry .jps-gallery-item {
+  break-inside: avoid;
+  margin-bottom: var(--jps-g);
+}
+
+.jps-gallery-masonry .jps-gallery-img {
+  width: 100%;
+  height: auto;
+}
+
+/* With JS: grid in reading order, row spans are set by gallery.js (8px rows) */
+.jps-gallery-masonry.is-js-masonry .jps-gallery-list {
+  display: grid;
+  grid-template-columns: repeat(var(--c), minmax(0, 1fr));
+  grid-auto-rows: 8px;
+  grid-auto-flow: row dense;
+  column-gap: var(--jps-g);
+  columns: auto;
+}
+
+.jps-gallery-masonry.is-js-masonry .jps-gallery-item {
+  margin-bottom: 0;
+}
+
+.jps-gallery-masonry.is-js-masonry .jps-gallery-figure {
+  height: calc(100% - var(--jps-g));
+}
+
+.jps-gallery-masonry.is-js-masonry .jps-gallery-link,
+.jps-gallery-masonry.is-js-masonry .jps-gallery-img {
+  height: 100%;
+}
+
+.jps-gallery-masonry.is-js-masonry .jps-gallery-img {
+  object-fit: cover;
+}
+
+/* ---- Tiles ------------------------------------------------------------------------------- */
+.jps-gallery-figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--jps-radius);
+  background: var(--bs-secondary-bg, #e9ecef);
+}
+
+.jps-gap-none .jps-gallery-figure {
+  border-radius: 0;
+}
+
+.jps-gallery-link {
+  display: block;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.jps-gallery-link:not([data-jps-lightbox-item]) {
+  cursor: pointer;
+}
+
+.jps-gallery-link:focus-visible {
+  outline: 3px solid var(--bs-primary, #0d6efd);
+  outline-offset: -3px;
+}
+
+.jps-gallery-img {
+  display: block;
+  border-radius: 0;
+  transition: scale calc(var(--jps-duration) * 2) var(--jps-ease), filter var(--jps-duration) var(--jps-ease);
+}
+
+.jps-gallery-item:is(:hover, :focus-within) .jps-gallery-img {
+  will-change: scale;
+}
+
+.jps-hover-zoom .jps-gallery-figure:is(:hover, :focus-within) .jps-gallery-img { scale: 1.06; }
+.jps-hover-grayscale .jps-gallery-img { filter: grayscale(1); }
+.jps-hover-grayscale .jps-gallery-figure:is(:hover, :focus-within) .jps-gallery-img { filter: none; }
+.jps-hover-dim .jps-gallery-figure:is(:hover, :focus-within) .jps-gallery-img { filter: brightness(.7); }
+
+/* Zoom symbol on hover (lightbox) */
+.jps-gallery-link[data-jps-lightbox-item]::after {
+  content: "";
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / .45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5M11 8v6M8 11h6'/%3E%3C/svg%3E") center / 1.15rem no-repeat;
+  opacity: 0;
+  scale: .7;
+  transition: opacity var(--jps-duration) var(--jps-ease), scale var(--jps-duration) var(--jps-ease);
+  pointer-events: none;
+}
+
+.jps-gallery-figure:is(:hover, :focus-within) .jps-gallery-link::after {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Captions */
+.jps-gallery-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: .1rem;
+  padding: 2.25rem .9rem .8rem;
+  color: #fff;
+  background: linear-gradient(to top, rgb(0 0 0 / .72), transparent);
+  pointer-events: none;
+  transition: translate var(--jps-duration) var(--jps-ease), opacity var(--jps-duration) var(--jps-ease);
+}
+
+.jps-gallery-caption :is(.jps-gallery-title, .jps-subtitle) {
+  color: inherit;
+}
+
+.jps-gallery-title {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.jps-gallery-caption .jps-subtitle {
+  font-size: .85em;
+  opacity: .85;
+}
+
+.jps-captions-hover .jps-gallery-caption {
+  translate: 0 30%;
+  opacity: 0;
+}
+
+.jps-captions-hover .jps-gallery-figure:is(:hover, :focus-within) .jps-gallery-caption {
+  translate: 0 0;
+  opacity: 1;
+}
+
+/* Touch screens have no hover: show captions */
+@media (hover: none) {
+  .jps-captions-hover .jps-gallery-caption {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+/* "Load more" */
+.jps-gallery-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(var(--jps-g) + 1rem);
+}
+
+.jps-gallery-count {
+  font-size: .875rem;
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+.jps-gallery-item.jps-revealed {
+  animation: jps-fade-up var(--jps-duration) var(--jps-ease) both;
+  animation-delay: calc(var(--jps-reveal, 0) * var(--jps-stagger, 60ms));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-gallery-img,
+  .jps-gallery-caption,
+  .jps-gallery-link::after {
+    transition: none;
+  }
+
+  .jps-hover-zoom .jps-gallery-figure:is(:hover, :focus-within) .jps-gallery-img {
+    scale: none;
+  }
+
+  .jps-gallery-item.jps-revealed {
+    animation: none;
+  }
+}

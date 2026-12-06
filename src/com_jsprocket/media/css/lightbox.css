@@ -1,0 +1,191 @@
+/**
+ * JSprocket – lightbox (native <dialog>).
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+html.jps-lightbox-open {
+  overflow: hidden;
+}
+
+.jps-lightbox {
+  --jps-lb-bg: rgb(12 14 22 / .94);
+  --jps-lb-btn: rgb(255 255 255 / .12);
+  --jps-lb-btn-hover: rgb(255 255 255 / .26);
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: #fff;
+  background: var(--jps-lb-bg);
+  border: 0;
+  opacity: 0;
+  transition: opacity .25s ease, overlay .25s allow-discrete, display .25s allow-discrete;
+}
+
+.jps-lightbox[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .jps-lightbox[open] {
+    opacity: 0;
+  }
+}
+
+.jps-lightbox::backdrop {
+  background: transparent;
+}
+
+.jps-lb-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 3.75rem 4.75rem 3.5rem;
+}
+
+.jps-lb-figure {
+  display: grid;
+  justify-items: center;
+  gap: .9rem;
+  max-width: 100%;
+  margin: 0;
+}
+
+.jps-lb-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 10rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: .35rem;
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / .45);
+  transition: opacity .2s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.jps-lightbox.is-loading .jps-lb-img {
+  opacity: .35;
+}
+
+.jps-lb-img.is-entering {
+  animation: jps-lb-in .55s cubic-bezier(.25, .75, .3, 1);
+}
+
+.jps-lightbox[data-direction="next"] .jps-lb-img.is-entering { --jps-lb-from: 2.5rem; }
+.jps-lightbox[data-direction="prev"] .jps-lb-img.is-entering { --jps-lb-from: -2.5rem; }
+
+@keyframes jps-lb-in {
+  from {
+    opacity: 0;
+    translate: var(--jps-lb-from, 0) 0;
+    scale: .97;
+  }
+}
+
+.jps-lb-caption {
+  max-width: 48rem;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.jps-lb-title {
+  display: block;
+  font-weight: 600;
+}
+
+.jps-lb-desc {
+  display: block;
+  font-size: .9rem;
+  opacity: .8;
+}
+
+.jps-lb-counter {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.25rem;
+  margin: 0;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  opacity: .8;
+}
+
+.jps-lb-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  color: #fff;
+  background: var(--jps-lb-btn);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color .2s ease, scale .2s ease;
+}
+
+.jps-lb-btn:hover {
+  background: var(--jps-lb-btn-hover);
+}
+
+.jps-lb-btn:active {
+  scale: .94;
+}
+
+.jps-lb-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.jps-lb-btn[hidden] {
+  display: none;
+}
+
+.jps-lb-close {
+  top: .75rem;
+  right: .75rem;
+}
+
+.jps-lb-prev,
+.jps-lb-next {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.jps-lb-prev { left: 1rem; }
+.jps-lb-next { right: 1rem; }
+
+/* Phones: arrows at the bottom, picture uses the full width */
+@media (max-width: 40rem) {
+  .jps-lb-stage {
+    padding: 3.5rem .75rem 5rem;
+  }
+
+  .jps-lb-prev,
+  .jps-lb-next {
+    top: auto;
+    bottom: 1rem;
+    translate: none;
+  }
+
+  .jps-lb-prev { left: calc(50% - 3.5rem); }
+  .jps-lb-next { right: calc(50% - 3.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-lightbox,
+  .jps-lb-img {
+    transition: none;
+  }
+
+  .jps-lb-img.is-entering {
+    animation: none;
+  }
+}

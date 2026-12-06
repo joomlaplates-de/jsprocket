@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "tables": pricing / comparison tables with a highlighted entry -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_TABLES</title>
+    <description>COM_JSPROCKET_LAYOUT_TABLES_DESC</description>
+
+    <themes>
+        <theme name="default">COM_JSPROCKET_THEME_PRICING</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.tables</style>
+    </assets>
+
+    <params>
+        <field name="tables_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" description="COM_JSPROCKET_MOSAIC_COLUMNS_DESC" default="3" filter="integer">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </field>
+        <field name="tables_align" type="list" label="COM_JSPROCKET_TABLES_ALIGN_LABEL" default="center">
+            <option value="center">COM_JSPROCKET_POSITION_CENTER</option>
+            <option value="start">COM_JSPROCKET_POSITION_LEFT</option>
+        </field>
+        <field name="tables_show_image" type="radio" label="COM_JSPROCKET_FIELD_SHOW_IMAGE_LABEL" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+    </params>
+
+    <itemfields>
+        <field name="price" type="text" label="COM_JSPROCKET_ITEM_PRICE_LABEL" hint="49 €" filter="string" />
+        <field name="price_suffix" type="text" label="COM_JSPROCKET_ITEM_PRICE_SUFFIX_LABEL" hint="COM_JSPROCKET_ITEM_PRICE_SUFFIX_HINT" filter="string" />
+        <field name="features" type="textarea" label="COM_JSPROCKET_ITEM_FEATURES_LABEL" description="COM_JSPROCKET_ITEM_FEATURES_DESC" rows="5" filter="string" />
+        <field name="badge" type="text" label="COM_JSPROCKET_ITEM_BADGE_LABEL" hint="COM_JSPROCKET_ITEM_BADGE_HINT" filter="string" />
+        <field name="highlight" type="radio" label="COM_JSPROCKET_ITEM_HIGHLIGHT_LABEL" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </itemfields>
+</layout>

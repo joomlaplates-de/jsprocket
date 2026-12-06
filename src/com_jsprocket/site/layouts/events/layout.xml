@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "events": dates as list, cards or month calendar, optional view switch for visitors -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_EVENTS</title>
+    <description>COM_JSPROCKET_LAYOUT_EVENTS_DESC</description>
+    <providers>content</providers>
+
+    <themes>
+        <theme name="list">COM_JSPROCKET_THEME_EVENTS_LIST</theme>
+        <theme name="cards">COM_JSPROCKET_THEME_CARDS</theme>
+        <theme name="calendar">COM_JSPROCKET_THEME_EVENTS_CALENDAR</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.events</style>
+        <script>com_jsprocket.events</script>
+    </assets>
+
+    <params>
+        <field name="events_past" type="list" label="COM_JSPROCKET_EVENTS_PAST_LABEL" description="COM_JSPROCKET_EVENTS_PAST_DESC" default="hide" validate="options">
+            <option value="hide">COM_JSPROCKET_EVENTS_PAST_HIDE</option>
+            <option value="show">COM_JSPROCKET_EVENTS_PAST_SHOW</option>
+        </field>
+        <field name="events_switch" type="radio" label="COM_JSPROCKET_EVENTS_SWITCH_LABEL" description="COM_JSPROCKET_EVENTS_SWITCH_DESC" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="events_images" type="radio" label="COM_JSPROCKET_FIELD_SHOW_IMAGE_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="events_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" description="COM_JSPROCKET_EVENTS_COLUMNS_DESC" default="3" filter="integer">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </field>
+    </params>
+
+    <itemfields>
+        <field name="place" type="text" label="COM_JSPROCKET_ITEM_PLACE_LABEL" hint="COM_JSPROCKET_ITEM_PLACE_HINT" filter="string" />
+        <field name="label" type="text" label="COM_JSPROCKET_ITEM_EVENT_TYPE_LABEL" hint="COM_JSPROCKET_ITEM_EVENT_TYPE_HINT" filter="string" />
+    </itemfields>
+</layout>

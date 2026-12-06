@@ -1,0 +1,226 @@
+/**
+ * JSprocket – layout "mosaic" (filterable tile grid)
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jps-mosaic {
+  --jps-row: 12rem;
+  display: grid;
+  gap: var(--jps-gap);
+}
+
+/* Toolbar: filter buttons + sorting */
+.jps-mosaic-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jps-mosaic-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.jps-mosaic .jps-filter {
+  --bs-btn-border-color: var(--bs-border-color, #dee2e6);
+  --bs-btn-hover-bg: var(--bs-secondary-bg, #e9ecef);
+  --bs-btn-active-bg: var(--bs-primary, #0d6efd);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-border-color: var(--bs-primary, #0d6efd);
+  border-radius: 999px;
+  transition: background-color var(--jps-duration) var(--jps-ease), color var(--jps-duration) var(--jps-ease), transform 150ms ease;
+}
+
+.jps-mosaic .jps-filter:active {
+  transform: scale(.96);
+}
+
+.jps-mosaic-sort {
+  margin-inline-start: auto;
+}
+
+/* Grid – columns follow the width of the widget (container queries), not the viewport */
+.jps-mosaic-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: dense;
+  gap: var(--jps-gap);
+}
+
+.jps-mosaic-item[hidden] {
+  display: none !important;
+}
+
+@container jps (min-width: 30rem) {
+  .jps-mosaic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container jps (min-width: 48rem) {
+  :is(.jps-cols-3, .jps-cols-4, .jps-cols-5, .jps-cols-6) .jps-mosaic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container jps (min-width: 62rem) {
+  .jps-cols-4 .jps-mosaic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :is(.jps-cols-5, .jps-cols-6) .jps-mosaic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@container jps (min-width: 76rem) {
+  .jps-cols-5 .jps-mosaic-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .jps-cols-6 .jps-mosaic-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* Tile sizes (only once there are at least two columns) */
+@container jps (min-width: 30rem) {
+  .jps-mosaic-grid .jps-size-wide,
+  .jps-mosaic-grid .jps-size-big { grid-column: span 2; }
+  .jps-mosaic-gallery .jps-size-tall,
+  .jps-mosaic-gallery .jps-size-big { grid-row: span 2; }
+}
+
+/* Masonry: CSS columns, tiles keep their natural height */
+.jps-style-masonry .jps-mosaic-grid {
+  display: block;
+  columns: 1;
+  column-gap: var(--jps-gap);
+}
+
+.jps-style-masonry .jps-mosaic-item {
+  break-inside: avoid;
+  margin-bottom: var(--jps-gap);
+}
+
+@container jps (min-width: 30rem) { .jps-style-masonry .jps-mosaic-grid { columns: 2; } }
+@container jps (min-width: 48rem) { .jps-style-masonry:is(.jps-cols-3, .jps-cols-4, .jps-cols-5, .jps-cols-6) .jps-mosaic-grid { columns: 3; } }
+@container jps (min-width: 62rem) { .jps-style-masonry:is(.jps-cols-4, .jps-cols-5, .jps-cols-6) .jps-mosaic-grid { columns: 4; } }
+@container jps (min-width: 76rem) {
+  .jps-style-masonry.jps-cols-5 .jps-mosaic-grid { columns: 5; }
+  .jps-style-masonry.jps-cols-6 .jps-mosaic-grid { columns: 6; }
+}
+
+/* Theme "default": cards */
+.jps-mosaic .jps-card {
+  overflow: hidden;
+  transition: transform var(--jps-duration) var(--jps-ease), box-shadow var(--jps-duration) var(--jps-ease);
+}
+
+.jps-mosaic .jps-card:hover,
+.jps-mosaic .jps-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 .75rem 1.5rem rgb(0 0 0 / .12);
+}
+
+.jps-mosaic .jps-media {
+  overflow: hidden;
+}
+
+.jps-mosaic .jps-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--jps-ratio, auto);
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform calc(var(--jps-duration) * 2) var(--jps-ease);
+}
+
+.jps-style-masonry .jps-media img {
+  aspect-ratio: auto;
+}
+
+.jps-mosaic .jps-card:hover .jps-media img {
+  transform: scale(1.05);
+}
+
+.jps-mosaic .jps-text > :last-child {
+  margin-bottom: 0;
+}
+
+.jps-mosaic .jps-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  align-items: center;
+  background: transparent;
+}
+
+.jps-mosaic .jps-more-link {
+  margin-inline-start: auto;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--bs-link-color, #0d6efd);
+}
+
+/* Theme "gallery": image tiles with caption on hover */
+.jps-mosaic-gallery .jps-mosaic-grid {
+  grid-auto-rows: var(--jps-row);
+}
+
+.jps-mosaic .jps-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--jps-radius);
+  background: var(--bs-secondary-bg, #e9ecef);
+}
+
+.jps-mosaic .jps-tile img,
+.jps-mosaic .jps-tile-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform calc(var(--jps-duration) * 2) var(--jps-ease), filter var(--jps-duration) var(--jps-ease);
+}
+
+.jps-mosaic .jps-tile-placeholder {
+  background: linear-gradient(135deg, var(--bs-primary, #0d6efd), var(--bs-dark, #212529));
+}
+
+.jps-mosaic .jps-tile-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: .15rem;
+  padding: 2.5rem 1rem 1rem;
+  color: #fff;
+  background: linear-gradient(to top, rgb(0 0 0 / .75), transparent);
+  translate: 0 35%;
+  opacity: 0;
+  transition: translate var(--jps-duration) var(--jps-ease), opacity var(--jps-duration) var(--jps-ease);
+}
+
+.jps-mosaic .jps-tile-title {
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.jps-mosaic .jps-tile:is(:hover, :focus-within) .jps-tile-caption {
+  translate: 0 0;
+  opacity: 1;
+}
+
+.jps-mosaic .jps-tile:is(:hover, :focus-within) img {
+  transform: scale(1.06);
+}
+
+/* Touch devices have no hover – always show the caption */
+@media (hover: none) {
+  .jps-mosaic .jps-tile-caption { translate: 0 0; opacity: 1; }
+}
+
+/* "Load more" */
+.jps-mosaic-more {
+  text-align: center;
+}
+
+/* View transition while filtering/sorting (browsers with View Transitions API) */
+::view-transition-group(*.jps-tile-vt) {
+  animation-duration: var(--jps-vt-duration, var(--jps-duration, 750ms));
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+.jps-mosaic-gallery :is(.jps-tile-caption, .jps-tile-overlay) :is(h2, h3, h4, h5, h6) {
+  color: inherit;
+}

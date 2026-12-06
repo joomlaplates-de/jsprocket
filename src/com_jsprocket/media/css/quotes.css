@@ -1,0 +1,186 @@
+/**
+ * JSprocket – layout "quotes" (testimonials)
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jps-quotes-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--jps-gap);
+  align-items: stretch;
+}
+
+@container jps (min-width: 40rem) {
+  .jps-per-2 .jps-quotes-row,
+  .jps-per-3 .jps-quotes-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container jps (min-width: 60rem) {
+  .jps-per-3 .jps-quotes-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.jps-quote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  margin: 0;
+  padding: 2rem 1.75rem 1.5rem;
+  border-radius: calc(var(--jps-radius) * 2);
+  background: var(--bs-tertiary-bg, #f8f9fa);
+}
+
+/* Large quotation mark */
+.jps-quote::before {
+  content: "“";
+  position: absolute;
+  inset-block-start: -.25rem;
+  inset-inline-start: 1rem;
+  font-family: Georgia, serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--bs-primary, #0d6efd);
+  opacity: .2;
+}
+
+.jps-per-1 .jps-quote {
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
+  background: transparent;
+}
+
+.jps-per-1 .jps-quote::before {
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+
+.jps-quote-rating {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: .1em;
+  color: var(--bs-secondary-bg, #dee2e6);
+}
+
+.jps-quote-rating .is-on {
+  color: #f5b301;
+}
+
+.jps-quote-text {
+  flex: 1;
+  margin: 0;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.jps-per-1 .jps-quote-text {
+  font-size: clamp(1.1rem, 2.5cqi, 1.4rem);
+}
+
+.jps-quote-text > :last-child {
+  margin-bottom: 0;
+}
+
+.jps-quote-author {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+}
+
+.jps-per-1 .jps-quote-author {
+  justify-content: center;
+}
+
+.jsprocket .jps-quote-avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.jps-quote-who {
+  display: grid;
+  text-align: start;
+}
+
+.jps-quote-name {
+  font-weight: 700;
+  color: var(--bs-emphasis-color, inherit);
+}
+
+a.jps-quote-name {
+  text-decoration: none;
+}
+
+a.jps-quote-name:hover,
+a.jps-quote-name:focus-visible {
+  text-decoration: none;
+}
+
+.jps-quote-role {
+  font-size: .875rem;
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+/* Carousel navigation below the quotes */
+.jps-quotes-carousel .carousel-item {
+  padding: .5rem .25rem;
+}
+
+.jps-quotes-carousel .carousel-item.active .jps-quote {
+  animation: jps-fade-up var(--jps-duration) var(--jps-ease) both;
+}
+
+.jps-quotes-nav {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.jps-quotes-dots.carousel-indicators {
+  position: static;
+  margin: 0;
+}
+
+.jps-quotes-dots.carousel-indicators [data-bs-target] {
+  width: .6rem;
+  height: .6rem;
+  border-radius: 999px;
+  /* Inactive dots: mixed colour at full opacity instead of Bootstrap's 50 % – keeps 3:1 (WCAG 1.4.11) */
+  background-color: color-mix(in srgb, var(--bs-body-color, #212529) 80%, var(--bs-body-bg, #fff));
+  opacity: 1;
+}
+
+.jps-quotes-dots.carousel-indicators .active {
+  background-color: var(--bs-primary, #0d6efd);
+}
+
+.jps-quotes-btn {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6);
+  border-radius: 50%;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--bs-body-color, #212529);
+  background: var(--bs-body-bg, #fff);
+}
+
+.jps-quotes-btn:hover,
+.jps-quotes-btn:focus-visible {
+  background: var(--bs-secondary-bg, #e9ecef);
+}
+
+/* Templates often style <blockquote> with a side border and padding – the quote has its own design */
+.jps-quote .jps-quote-text {
+  padding: 0;
+  border: 0;
+  background: none;
+}

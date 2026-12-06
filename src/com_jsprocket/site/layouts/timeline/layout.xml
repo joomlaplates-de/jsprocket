@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket layout "timeline": milestones along a line, six designs (based on JP UK Timeline 2.8, without UIkit) -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_TIMELINE</title>
+    <description>COM_JSPROCKET_LAYOUT_TIMELINE_DESC</description>
+    <providers>content</providers>
+
+    <themes>
+        <theme name="classic">COM_JSPROCKET_THEME_TIMELINE_CLASSIC</theme>
+        <theme name="axis">COM_JSPROCKET_THEME_TIMELINE_AXIS</theme>
+        <theme name="line">COM_JSPROCKET_THEME_TIMELINE_LINE</theme>
+        <theme name="blocks">COM_JSPROCKET_THEME_TIMELINE_BLOCKS</theme>
+        <theme name="pills">COM_JSPROCKET_THEME_TIMELINE_PILLS</theme>
+        <theme name="circles">COM_JSPROCKET_THEME_TIMELINE_CIRCLES</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.timeline</style>
+    </assets>
+
+    <params>
+        <field name="timeline_align" type="list" label="COM_JSPROCKET_TIMELINE_ALIGN_LABEL" description="COM_JSPROCKET_TIMELINE_ALIGN_DESC" default="alternate" validate="options">
+            <option value="alternate">COM_JSPROCKET_TIMELINE_ALIGN_ALTERNATE</option>
+            <option value="start">COM_JSPROCKET_TIMELINE_ALIGN_START</option>
+        </field>
+        <field name="timeline_order" type="list" label="COM_JSPROCKET_TIMELINE_ORDER_LABEL" description="COM_JSPROCKET_TIMELINE_ORDER_DESC" default="" validate="options">
+            <option value="">COM_JSPROCKET_TIMELINE_ORDER_KEEP</option>
+            <option value="asc">COM_JSPROCKET_ORDER_DATE_ASC</option>
+            <option value="desc">COM_JSPROCKET_ORDER_DATE_DESC</option>
+        </field>
+        <field name="timeline_date_format" type="list" label="COM_JSPROCKET_TIMELINE_DATE_FORMAT_LABEL" description="COM_JSPROCKET_TIMELINE_DATE_FORMAT_DESC" default="year" validate="options">
+            <option value="year">COM_JSPROCKET_TIMELINE_DATE_YEAR</option>
+            <option value="month">COM_JSPROCKET_TIMELINE_DATE_MONTH</option>
+            <option value="day">COM_JSPROCKET_TIMELINE_DATE_DAY</option>
+            <option value="none">COM_JSPROCKET_TIMELINE_DATE_NONE</option>
+        </field>
+        <field name="timeline_date_size" type="list" label="COM_JSPROCKET_TIMELINE_DATE_SIZE_LABEL" default="m" validate="options">
+            <option value="s">COM_JSPROCKET_SIZE_S</option>
+            <option value="m">COM_JSPROCKET_SIZE_M</option>
+            <option value="l">COM_JSPROCKET_SIZE_L</option>
+        </field>
+        <field name="timeline_cards" type="list" label="COM_JSPROCKET_TIMELINE_CARDS_LABEL" description="COM_JSPROCKET_TIMELINE_CARDS_DESC" default="shadow" validate="options">
+            <option value="shadow">COM_JSPROCKET_TIMELINE_CARDS_SHADOW</option>
+            <option value="filled">COM_JSPROCKET_TIMELINE_CARDS_FILLED</option>
+            <option value="none">COM_JSPROCKET_TIMELINE_CARDS_NONE</option>
+        </field>
+        <field name="timeline_color" type="color" label="COM_JSPROCKET_TIMELINE_COLOR_LABEL" description="COM_JSPROCKET_TIMELINE_COLOR_DESC" format="hex" default="" filter="string" />
+        <field name="timeline_icons" type="radio" label="COM_JSPROCKET_TIMELINE_ICONS_LABEL" description="COM_JSPROCKET_TIMELINE_ICONS_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="timeline_heading" type="list" label="COM_JSPROCKET_HEADING_TAG_LABEL" default="h3" validate="options">
+            <option value="h2">h2</option>
+            <option value="h3">h3</option>
+            <option value="h4">h4</option>
+            <option value="h5">h5</option>
+            <option value="div">div</option>
+        </field>
+    </params>
+
+    <itemfields>
+        <field name="date_label" type="text" label="COM_JSPROCKET_ITEM_TIMELINE_DATE_LABEL" description="COM_JSPROCKET_ITEM_TIMELINE_DATE_DESC" hint="2008" filter="string" />
+        <field name="icon" type="text" label="COM_JSPROCKET_ITEM_ICON_LABEL" description="COM_JSPROCKET_ITEM_TIMELINE_ICON_DESC" hint="fa-solid fa-flag" filter="string" />
+    </itemfields>
+</layout>

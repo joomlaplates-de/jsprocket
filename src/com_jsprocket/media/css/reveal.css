@@ -1,0 +1,53 @@
+/* JSprocket – scroll effect (reveal.js).
+   (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+   Hidden only while JavaScript runs (class "jps-reveal-js" on <html>, set inline in the head),
+   so nothing stays invisible without it. Reduced motion: no effect at all. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .jsprocket[data-jps-reveal] {
+    --jps-reveal-duration: .75s;
+    --jps-reveal-ease: cubic-bezier(.22, 1, .36, 1);
+    --jps-reveal-distance: 28px;
+  }
+
+  .jsprocket[data-jps-reveal-speed="fast"] { --jps-reveal-duration: .45s; }
+  .jsprocket[data-jps-reveal-speed="slow"] { --jps-reveal-duration: 1.15s; }
+
+  /* Until reveal.js has picked the parts to animate, the whole widget waits invisibly. */
+  .jps-reveal-js .jsprocket[data-jps-reveal]:not(.jps-reveal-ready) { opacity: 0; }
+
+  .jps-reveal-ready [data-jps-reveal-target] {
+    opacity: 0;
+    transition:
+      opacity var(--jps-reveal-duration) var(--jps-reveal-ease) var(--jps-reveal-delay, 0ms),
+      transform var(--jps-reveal-duration) var(--jps-reveal-ease) var(--jps-reveal-delay, 0ms);
+  }
+
+  .jps-reveal-ready[data-jps-reveal="up"] [data-jps-reveal-target] { transform: translate3d(0, var(--jps-reveal-distance), 0); }
+  .jps-reveal-ready[data-jps-reveal="zoom"] [data-jps-reveal-target] { transform: scale(.94); }
+  .jps-reveal-ready[data-jps-reveal="left"] [data-jps-reveal-target] { transform: translate3d(calc(-1 * var(--jps-reveal-distance)), 0, 0); }
+  .jps-reveal-ready[data-jps-reveal="right"] [data-jps-reveal-target] { transform: translate3d(var(--jps-reveal-distance), 0, 0); }
+
+  /* The widget itself is the target (no stagger, sliders, tabs …) */
+  .jps-reveal-ready[data-jps-reveal-target] {
+    opacity: 0;
+    transition:
+      opacity var(--jps-reveal-duration) var(--jps-reveal-ease),
+      transform var(--jps-reveal-duration) var(--jps-reveal-ease);
+  }
+
+  .jps-reveal-ready[data-jps-reveal="up"][data-jps-reveal-target] { transform: translate3d(0, var(--jps-reveal-distance), 0); }
+  .jps-reveal-ready[data-jps-reveal="zoom"][data-jps-reveal-target] { transform: scale(.97); }
+  .jps-reveal-ready[data-jps-reveal="left"][data-jps-reveal-target] { transform: translate3d(calc(-1 * var(--jps-reveal-distance)), 0, 0); }
+  .jps-reveal-ready[data-jps-reveal="right"][data-jps-reveal-target] { transform: translate3d(var(--jps-reveal-distance), 0, 0); }
+
+  .jps-reveal-ready [data-jps-reveal-target].is-revealed,
+  .jps-reveal-ready[data-jps-reveal-target].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Sideways slides must not widen the page */
+  .jsprocket[data-jps-reveal="left"],
+  .jsprocket[data-jps-reveal="right"] { overflow-x: clip; overflow-clip-margin: 2rem; }
+}

@@ -1,0 +1,151 @@
+/**
+ * JSprocket – layout "tables" (pricing / comparison)
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jps-tables {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--jps-gap);
+  align-items: stretch;
+  padding-block: .75rem;
+}
+
+@container jps (min-width: 34rem) { .jps-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container jps (min-width: 50rem) { .jps-tables:is(.jps-cols-3, .jps-cols-4, .jps-cols-5) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container jps (min-width: 66rem) { .jps-tables:is(.jps-cols-4, .jps-cols-5) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container jps (min-width: 80rem) { .jps-tables.jps-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+.jps-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  border: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6);
+  border-radius: calc(var(--jps-radius) * 2);
+  background: var(--bs-body-bg, #fff);
+  transition: transform var(--jps-duration) var(--jps-ease), box-shadow var(--jps-duration) var(--jps-ease);
+}
+
+.jps-plan:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgb(0 0 0 / .08);
+}
+
+.jps-align-center .jps-plan { text-align: center; }
+
+.jps-plan.is-highlight {
+  border: 2px solid var(--bs-primary, #0d6efd);
+  box-shadow: 0 1rem 2.5rem rgb(13 110 253 / .18);
+}
+
+@container jps (min-width: 34rem) {
+  .jps-plan.is-highlight { transform: scale(1.03); z-index: 1; }
+  .jps-plan.is-highlight:hover { transform: scale(1.03) translateY(-4px); }
+}
+
+.jps-plan-badge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  padding: .3rem .9rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  border-radius: 999px;
+  background: var(--bs-primary, #0d6efd);
+}
+
+.jps-plan-image img {
+  max-height: 6rem;
+  width: auto;
+}
+
+.jps-plan-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.jps-plan .jps-subtitle {
+  margin: .25rem 0 0;
+}
+
+.jps-plan-price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  align-items: baseline;
+  margin: 0;
+}
+
+.jps-align-center .jps-plan-price { justify-content: center; }
+
+.jps-plan-amount {
+  font-size: clamp(2rem, 6cqi, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bs-emphasis-color, inherit);
+}
+
+.jps-plan-suffix {
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+.jps-plan-text > :last-child {
+  margin-bottom: 0;
+}
+
+.jps-plan-features {
+  display: grid;
+  gap: .5rem;
+  margin: .25rem 0 0;
+  padding: 0;
+  text-align: start;
+  list-style: none;
+  border-top: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6);
+  padding-top: 1rem;
+}
+
+.jps-plan-features li {
+  display: flex;
+  gap: .6rem;
+  align-items: baseline;
+}
+
+.jps-plan-features li::before {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1.1rem;
+  text-align: center;
+  border-radius: 50%;
+  translate: 0 .15rem;
+}
+
+.jps-plan-features .is-included::before {
+  content: "✓";
+  color: #fff;
+  background: var(--bs-success, #198754);
+}
+
+.jps-plan-features .is-excluded {
+  color: var(--bs-secondary-color, #6c757d);
+  text-decoration: line-through;
+}
+
+.jps-plan-features .is-excluded::before {
+  content: "✕";
+  color: var(--bs-secondary-color, #6c757d);
+  background: var(--bs-secondary-bg, #e9ecef);
+}
+
+.jps-plan-action {
+  margin: auto 0 0;
+  padding-top: .5rem;
+}

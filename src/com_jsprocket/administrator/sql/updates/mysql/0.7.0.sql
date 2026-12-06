@@ -1,0 +1,1 @@
+-- JSprocket 0.7.0: no schema changes (design "modern")

@@ -1,0 +1,456 @@
+/**
+ * JSprocket – layout "timeline": six designs along a vertical line.
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ *
+ * Mobile first: the line sits on the left, every entry to the right of it (also the option "one side").
+ * From 40rem widget width (container query) entries alternate left/right of a centred line.
+ *
+ * Custom properties (override in the template if needed):
+ *   --jps-tl-accent  line/markers/badges (widget option "Colour", otherwise the accent / primary colour)
+ *   --jps-tl-axis    width of the column that holds the line and the markers
+ */
+.jps-tl {
+  --jps-tl-accent: var(--jps-accent, var(--bs-primary, #0d6efd));
+  /* Text in accent colour: darker on light, lighter on dark backgrounds (WCAG AA also with light accents) */
+  --jps-tl-ink: color-mix(in srgb, var(--jps-tl-accent) 68%, var(--bs-emphasis-color, #000));
+  /* Badge background behind white text */
+  --jps-tl-badge: color-mix(in srgb, var(--jps-tl-accent) 76%, #000);
+  --jps-tl-line: var(--jps-tl-accent);
+  --jps-tl-canvas: var(--bs-body-bg, #fff);
+  --jps-tl-card: var(--jps-tl-canvas);
+  --jps-tl-hairline: color-mix(in srgb, var(--bs-body-color, #212529) 10%, transparent);
+  --jps-tl-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 12px 30px -14px rgb(0 0 0 / .22);
+  --jps-tl-radius: var(--jps-radius, .375rem);
+  --jps-tl-pad: 1.25rem 1.5rem;
+  --jps-tl-axis: 2.5rem;
+  --jps-tl-line-width: 2px;
+  --jps-tl-gap: 1.75rem;
+  --jps-tl-date-size: .9375rem;
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: .25rem 0;
+  list-style: none;
+}
+
+.jps-tl-date-s { --jps-tl-date-size: .8125rem; }
+.jps-tl-date-l { --jps-tl-date-size: 1.25rem; }
+
+/* The line */
+.jps-tl::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: calc(var(--jps-tl-axis) / 2);
+  width: var(--jps-tl-line-width);
+  translate: -50% 0;
+  background: var(--jps-tl-line);
+}
+
+.jps-tl-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--jps-tl-axis) minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: start;
+  min-width: 0;
+  margin: 0 0 var(--jps-tl-gap);
+  padding: 0;
+}
+
+.jps-tl-entry:last-child { margin-block-end: 0; }
+
+.jps-tl-date {
+  grid-area: 1 / 2;
+  justify-self: start;
+  max-width: 100%;
+  margin: 0 0 .6rem;
+  color: var(--jps-tl-ink);
+  font-size: var(--jps-tl-date-size);
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.jps-tl-marker {
+  grid-area: 1 / 1 / 3 / 2;
+  justify-self: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--jps-tl-accent);
+  border-radius: 50%;
+  color: var(--jps-tl-ink);
+  background: var(--jps-tl-canvas);
+}
+
+.jps-tl-marker:not(.has-icon)::after {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: var(--jps-tl-accent);
+}
+
+.jps-tl-card {
+  grid-area: 2 / 2;
+  position: relative;
+  min-width: 0;
+  padding: var(--jps-tl-pad);
+  border-radius: var(--jps-tl-radius);
+  color: var(--bs-body-color, #212529);
+  background: var(--jps-tl-card);
+  overflow-wrap: anywhere;
+}
+
+.jps-tl-cards-shadow .jps-tl-card {
+  box-shadow: var(--jps-tl-shadow), 0 0 0 1px var(--jps-tl-hairline);
+}
+
+.jps-tl-cards-filled {
+  --jps-tl-card: color-mix(in srgb, var(--bs-body-color, #212529) 5%, var(--jps-tl-canvas));
+}
+
+.jps-tl-cards-none {
+  --jps-tl-card: transparent;
+  --jps-tl-pad: .15rem 0 0;
+}
+
+.jps-tl-media { margin: 0 0 1rem; }
+.jps-tl-img { display: block; width: 100%; }
+
+.jps-tl-title {
+  margin: 0 0 .4rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.jps-tl-subtitle { margin: 0 0 .6rem; }
+.jps-tl-text > :first-child { margin-top: 0; }
+.jps-tl-text > :last-child { margin-bottom: 0; }
+.jps-tl-action { margin: 1rem 0 0; }
+
+/* ---------------------------------------------------------------------------------------------
+ * Alternating from 40rem widget width
+ * ------------------------------------------------------------------------------------------- */
+@container jps (min-width: 40rem) {
+  .jps-tl-alternate {
+    --jps-tl-axis: 4.5rem;
+  }
+
+  .jps-tl-alternate::before { inset-inline-start: 50%; }
+
+  .jps-tl-alternate .jps-tl-entry {
+    grid-template-columns: minmax(0, 1fr) var(--jps-tl-axis) minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .jps-tl-alternate .jps-tl-card { grid-area: 1 / 1; }
+  .jps-tl-alternate .jps-tl-marker { grid-area: 1 / 2; }
+
+  .jps-tl-alternate .jps-tl-date {
+    grid-area: 1 / 3;
+    justify-self: start;
+    margin: 1.15rem 0 0;
+  }
+
+  .jps-tl-alternate .jps-tl-even .jps-tl-card { grid-column: 3; }
+
+  .jps-tl-alternate .jps-tl-even .jps-tl-date {
+    grid-column: 1;
+    justify-self: end;
+    text-align: end;
+  }
+
+  .jps-tl-alternate .jps-tl-marker { margin-block-start: 1.2rem; }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Classic: date badge with pointer, card with arrow towards the line, ring markers on a grey line
+ * ------------------------------------------------------------------------------------------- */
+.jps-tl-classic {
+  --jps-tl-line: var(--bs-border-color, #dee2e6);
+  --jps-tl-line-width: 3px;
+}
+
+.jps-tl-classic .jps-tl-marker {
+  border-color: var(--bs-border-color, #dee2e6);
+}
+
+/* Badge and pointer are ONE shape (clip-path): no hairline seam between them at fractional pixel sizes */
+.jps-tl-classic .jps-tl-date {
+  --jps-tl-tip: .75rem;
+  padding-block: .3rem;
+  padding-inline: calc(1.1rem + var(--jps-tl-tip)) 1.1rem;
+  color: #fff;
+  background: var(--jps-tl-badge);
+  clip-path: polygon(var(--jps-tl-tip) 0, 100% 0, 100% 100%, var(--jps-tl-tip) 100%, 0 50%);
+}
+
+@container jps (min-width: 40rem) {
+  .jps-tl-classic.jps-tl-alternate {
+    --jps-tl-axis: 5rem;
+  }
+
+  .jps-tl-classic.jps-tl-alternate .jps-tl-entry { align-items: center; }
+
+  .jps-tl-classic.jps-tl-alternate .jps-tl-marker,
+  .jps-tl-classic.jps-tl-alternate .jps-tl-date { margin-block: 0; }
+
+  .jps-tl-classic.jps-tl-alternate .jps-tl-date { margin-inline-start: .75rem; }
+
+  .jps-tl-classic.jps-tl-alternate .jps-tl-even .jps-tl-date {
+    margin-inline: 0 .75rem;
+    padding-inline: 1.1rem calc(1.1rem + var(--jps-tl-tip));
+    clip-path: polygon(0 0, calc(100% - var(--jps-tl-tip)) 0, 100% 50%, calc(100% - var(--jps-tl-tip)) 100%, 0 100%);
+  }
+
+  /* Card arrow towards the line (same colour as the card) */
+  .jps-tl-classic.jps-tl-alternate:not(.jps-tl-cards-none) .jps-tl-card::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 100%;
+    width: .9rem;
+    height: 1.8rem;
+    translate: 0 -50%;
+    background: var(--jps-tl-card);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .jps-tl-classic.jps-tl-alternate:not(.jps-tl-cards-none) .jps-tl-even .jps-tl-card::after {
+    inset-inline: auto 100%;
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Axis: date as badge on a wide line, no markers
+ * ------------------------------------------------------------------------------------------- */
+.jps-tl-axis {
+  --jps-tl-line-width: 4px;
+  --jps-tl-axis: 1.25rem;
+}
+
+.jps-tl-axis .jps-tl-date {
+  padding: .4rem .8rem;
+  border-radius: calc(var(--jps-tl-radius) * .75);
+  color: #fff;
+  background: var(--jps-tl-badge);
+}
+
+@container jps (min-width: 40rem) {
+  .jps-tl-axis.jps-tl-alternate {
+    --jps-tl-axis: clamp(6rem, 18%, 10rem);
+  }
+
+  .jps-tl-axis.jps-tl-alternate .jps-tl-date,
+  .jps-tl-axis.jps-tl-alternate .jps-tl-even .jps-tl-date {
+    grid-area: 1 / 2;
+    justify-self: center;
+    max-width: calc(100% - 1rem);
+    margin: 1rem .5rem 0;
+    text-align: center;
+    box-shadow: 0 0 0 4px var(--jps-tl-canvas);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Line: ring markers, a thin connector from the card to the line
+ * ------------------------------------------------------------------------------------------- */
+.jps-tl-line .jps-tl-marker {
+  width: 1rem;
+  height: 1rem;
+  border-width: 3px;
+  margin-block-start: .2rem;
+}
+
+.jps-tl-line .jps-tl-marker::after { display: none; }
+
+@container jps (min-width: 40rem) {
+  .jps-tl-line.jps-tl-alternate .jps-tl-marker { margin-block-start: 1.25rem; }
+
+  .jps-tl-line.jps-tl-alternate .jps-tl-card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(1.25rem + .5rem - 1px);
+    inset-inline-start: 100%;
+    width: calc(var(--jps-tl-axis) / 2 - .5rem);
+    height: 2px;
+    background: var(--jps-tl-accent);
+  }
+
+  .jps-tl-line.jps-tl-alternate .jps-tl-even .jps-tl-card::before {
+    inset-inline: auto 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Blocks: cards with a rounded outer side on a wide line, date inside the card
+ * ------------------------------------------------------------------------------------------- */
+.jps-tl-blocks {
+  --jps-tl-block-radius: 1.25rem;
+}
+
+.jps-tl-blocks::before { display: none; }
+
+.jps-tl-blocks .jps-tl-entry {
+  display: block;
+  margin: 0;
+  padding: 0 0 1.4rem 4px;
+}
+
+.jps-tl-blocks .jps-tl-entry:last-child { padding-block-end: 0; }
+
+.jps-tl-blocks .jps-tl-entry::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+  background: var(--jps-tl-accent);
+}
+
+/* Round node on the line, level with the date badge of the block */
+.jps-tl-blocks { padding-inline-start: 7px; }
+
+.jps-tl-blocks .jps-tl-entry::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(1.25rem + (var(--jps-tl-date-size) * 1.35 + .5rem) / 2);
+  inset-inline-start: 2px;
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1rem;
+  translate: -50% -50%;
+  border: 3px solid var(--jps-tl-accent);
+  border-radius: 50%;
+  background: var(--jps-tl-canvas);
+}
+
+.jps-tl-blocks .jps-tl-card {
+  border-radius: 0 var(--jps-tl-block-radius) var(--jps-tl-block-radius) 0;
+}
+
+.jps-tl-blocks .jps-tl-date {
+  display: inline-block;
+  margin: 0 0 .75rem;
+  padding: .25rem .65rem;
+  border-radius: calc(var(--jps-tl-radius) * .75);
+  color: #fff;
+  background: var(--jps-tl-badge);
+}
+
+@container jps (min-width: 40rem) {
+  .jps-tl-blocks.jps-tl-alternate .jps-tl-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 0;
+  }
+
+  .jps-tl-blocks.jps-tl-alternate .jps-tl-entry::before { inset-inline-start: calc(50% - 2px); }
+
+  .jps-tl-blocks.jps-tl-alternate { padding-inline-start: 0; }
+  .jps-tl-blocks.jps-tl-alternate .jps-tl-entry::after { inset-inline-start: 50%; }
+
+  .jps-tl-blocks.jps-tl-alternate .jps-tl-card {
+    grid-column: 1;
+    border-radius: var(--jps-tl-block-radius) 0 0 var(--jps-tl-block-radius);
+  }
+
+  .jps-tl-blocks.jps-tl-alternate .jps-tl-even .jps-tl-card {
+    grid-column: 2;
+    border-radius: 0 var(--jps-tl-block-radius) var(--jps-tl-block-radius) 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Pills: icon markers, cards rounded towards the line
+ * ------------------------------------------------------------------------------------------- */
+.jps-tl-pills .jps-tl-marker,
+.jps-tl-circles .jps-tl-marker {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.05rem;
+}
+
+.jps-tl-pills .jps-tl-card {
+  padding-inline-end: 2.25rem;
+  border-radius: 0 2rem 2rem 0;
+}
+
+@container jps (min-width: 40rem) {
+  .jps-tl-pills.jps-tl-alternate {
+    --jps-tl-axis: 5rem;
+  }
+
+  .jps-tl-pills.jps-tl-alternate .jps-tl-entry { align-items: center; }
+
+  .jps-tl-pills.jps-tl-alternate .jps-tl-marker {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .jps-tl-pills.jps-tl-alternate .jps-tl-date { margin: 0; }
+
+  .jps-tl-pills.jps-tl-alternate .jps-tl-card {
+    padding-inline: 1.5rem 2.75rem;
+    border-radius: 0 4.5rem 4.5rem 0;
+  }
+
+  .jps-tl-pills.jps-tl-alternate .jps-tl-even .jps-tl-card {
+    padding-inline: 2.75rem 1.5rem;
+    border-radius: 4.5rem 0 0 4.5rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Circles: large icon circles, cards with one square corner next to the circle
+ * ------------------------------------------------------------------------------------------- */
+.jps-tl-circles {
+  --jps-tl-line-width: 4px;
+  --jps-tl-circle-radius: 2rem;
+}
+
+.jps-tl-circles .jps-tl-marker { border-width: 3px; }
+
+.jps-tl-circles .jps-tl-card {
+  border-radius: 0 var(--jps-tl-circle-radius) var(--jps-tl-circle-radius) var(--jps-tl-circle-radius);
+}
+
+@container jps (min-width: 40rem) {
+  .jps-tl-circles.jps-tl-alternate {
+    --jps-tl-axis: 6.5rem;
+    --jps-tl-circle-radius: 2.6rem;
+  }
+
+  .jps-tl-circles.jps-tl-alternate .jps-tl-marker {
+    width: 3.75rem;
+    height: 3.75rem;
+    margin-block-start: .5rem;
+    border-width: 4px;
+    font-size: 1.55rem;
+  }
+
+  .jps-tl-circles.jps-tl-alternate .jps-tl-date { margin-block-start: 1.6rem; }
+
+  .jps-tl-circles.jps-tl-alternate .jps-tl-card {
+    border-radius: var(--jps-tl-circle-radius) 0 var(--jps-tl-circle-radius) var(--jps-tl-circle-radius);
+  }
+
+  .jps-tl-circles.jps-tl-alternate .jps-tl-even .jps-tl-card {
+    border-radius: 0 var(--jps-tl-circle-radius) var(--jps-tl-circle-radius) var(--jps-tl-circle-radius);
+  }
+}
+
+/* Transparent cards: no padding at the line side needed, no arrows */
+.jps-tl-cards-none.jps-tl-pills .jps-tl-card,
+.jps-tl-cards-none.jps-tl-circles .jps-tl-card { padding-inline: 0; }

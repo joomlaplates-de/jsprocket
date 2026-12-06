@@ -1,0 +1,361 @@
+/**
+ * JSprocket – layout "features" (hero slider, Bootstrap 5 Carousel)
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jps-features {
+  --jps-caption-max: 40rem;
+  overflow: hidden;
+  border-radius: var(--jps-radius);
+  background: var(--bs-dark, #212529);
+}
+
+.jps-features .carousel-item {
+  position: relative;
+}
+
+/* Fixed height: images fill the slide */
+.jps-features.jps-height-fixed .carousel-item {
+  height: var(--jps-height, 60vh);
+  min-height: 18rem;
+}
+
+.jps-features.jps-height-fixed .jps-features-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.jps-features.jps-height-auto .jps-features-img {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+}
+
+.jps-features-placeholder {
+  min-height: 18rem;
+  background: linear-gradient(135deg, var(--bs-primary, #0d6efd), var(--bs-dark, #212529));
+}
+
+/* Caption */
+.jps-features .jps-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(1.25rem, 5cqi, 4rem);
+  padding-block-end: clamp(2.5rem, 6cqi, 4.5rem);
+  color: #fff;
+}
+
+.jps-features .jps-caption-center { justify-content: center; text-align: center; align-items: center; }
+.jps-features .jps-caption-end    { justify-content: flex-end; text-align: end; }
+
+.jps-features .jps-caption-inner {
+  max-width: var(--jps-caption-max);
+}
+
+.jps-features.jps-overlay .jps-caption {
+  background: linear-gradient(to top, rgb(0 0 0 / .65), rgb(0 0 0 / .15) 55%, transparent);
+}
+
+.jps-features.jps-overlay .jps-caption-center {
+  background: rgb(0 0 0 / .35);
+}
+
+.jps-features .jps-kicker {
+  margin: 0 0 .35rem;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+
+.jps-features .jps-features-title {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.5rem, 4cqi, 3rem);
+  line-height: 1.15;
+  color: inherit;
+  text-wrap: balance;
+}
+
+.jps-features .jps-features-text {
+  font-size: clamp(1rem, 1.6cqi, 1.2rem);
+  text-wrap: pretty;
+}
+
+.jps-features .jps-features-text > :last-child,
+.jps-features .jps-features-link {
+  margin-bottom: 0;
+}
+
+/* Animation speed (option "Animation speed"): slide change, caption and card */
+.jps-features,
+.jps-overlap {
+  --jps-slide-duration: 1.1s;
+  --jps-slide-ease: cubic-bezier(.65, 0, .35, 1);
+  --jps-text-duration: 1.2s;
+  --jps-text-ease: cubic-bezier(.25, .8, .25, 1);
+  --jps-text-step: 180ms;
+  /* Texts start while the new slide is still moving in */
+  --jps-text-delay: calc(var(--jps-slide-duration) * .35);
+  --jps-kenburns-duration: 14s;
+}
+
+.jps-speed-slow {
+  --jps-slide-duration: 1.6s;
+  --jps-text-duration: 1.7s;
+  --jps-text-step: 260ms;
+  --jps-kenburns-duration: 18s;
+}
+
+.jps-speed-fast {
+  --jps-slide-duration: .6s;
+  --jps-text-duration: .7s;
+  --jps-text-step: 110ms;
+  --jps-kenburns-duration: 10s;
+}
+
+/* Bootstrap reads the duration from the CSS, so the slider waits for the slower transition */
+.jsprocket :is(.jps-features, .jps-overlap) .carousel-item {
+  transition-duration: var(--jps-slide-duration);
+  transition-timing-function: var(--jps-slide-ease);
+}
+
+.jsprocket :is(.jps-features, .jps-overlap).carousel-fade .active:is(.carousel-item-start, .carousel-item-end) {
+  transition-duration: 0s;
+  transition-delay: var(--jps-slide-duration);
+}
+
+/* Caption content of the incoming slide fades up one after another */
+.jps-features .carousel-item:is(.active, .carousel-item-next, .carousel-item-prev) .jps-caption-inner > * {
+  animation: jps-fade-up var(--jps-text-duration) var(--jps-text-ease) both;
+  animation-delay: var(--jps-text-delay);
+}
+
+.jps-features .carousel-item:is(.active, .carousel-item-next, .carousel-item-prev) .jps-caption-inner > :nth-child(2) { animation-delay: calc(var(--jps-text-delay) + var(--jps-text-step)); }
+.jps-features .carousel-item:is(.active, .carousel-item-next, .carousel-item-prev) .jps-caption-inner > :nth-child(3) { animation-delay: calc(var(--jps-text-delay) + 2 * var(--jps-text-step)); }
+.jps-features .carousel-item:is(.active, .carousel-item-next, .carousel-item-prev) .jps-caption-inner > :nth-child(4) { animation-delay: calc(var(--jps-text-delay) + 3 * var(--jps-text-step)); }
+
+/* Ken Burns: slow zoom on the active image */
+@keyframes jps-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+.jps-features.jps-kenburns .carousel-item:is(.active, .carousel-item-next, .carousel-item-prev) .jps-features-img {
+  animation: jps-kenburns var(--jps-kenburns-duration) cubic-bezier(.3, 0, .4, 1) both;
+}
+
+.jps-features .carousel-indicators {
+  z-index: 3;
+  margin-bottom: .75rem;
+}
+
+/* Theme "showcase": image and text side by side */
+.jps-showcase {
+  background: var(--bs-tertiary-bg, #f8f9fa);
+}
+
+.jps-showcase .jps-showcase-slide {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem 1.5rem 3rem;
+}
+
+.jps-showcase .jps-showcase-media {
+  overflow: hidden;
+  border-radius: var(--jps-radius);
+}
+
+.jps-showcase .jps-features-img {
+  border-radius: var(--jps-radius);
+}
+
+.jps-showcase .jps-features-title {
+  color: var(--bs-emphasis-color, inherit);
+}
+
+.jps-showcase .carousel-control-prev,
+.jps-showcase .carousel-control-next {
+  width: 3rem;
+  filter: invert(1) grayscale(100);
+}
+
+.jps-showcase .carousel-indicators [data-bs-target] {
+  background-color: var(--bs-emphasis-color, #000);
+}
+
+.jps-showcase .jps-play-toggle {
+  inset-block-end: .5rem;
+}
+
+@container jps (min-width: 48rem) {
+  .jps-showcase .jps-showcase-slide {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    padding: 2.5rem 4rem 3.5rem;
+  }
+
+  .jps-showcase .jps-caption-end .jps-showcase-media { order: 2; }
+  .jps-showcase .jps-caption-center { grid-template-columns: 1fr; text-align: center; }
+}
+
+/* Theme "overlap": large image with an overlapping text card */
+.jps-overlap {
+  --jps-overlap-shadow: 0 18px 48px rgb(0 0 0 / .14);
+  position: relative;
+}
+
+.jps-overlap .carousel-inner { overflow: visible; }
+
+/* Fading slides stack in one grid cell, so the tallest slide sets the height and shadows are not clipped */
+.jps-overlap .carousel-inner {
+  display: grid;
+}
+
+.jps-overlap .carousel-item {
+  display: block;
+  grid-area: 1 / 1;
+  margin-right: 0;
+  visibility: hidden;
+}
+
+.jps-overlap .carousel-item.active,
+.jps-overlap .carousel-item-next,
+.jps-overlap .carousel-item-prev { visibility: visible; }
+
+.jps-overlap-slide {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  padding-block: 1.5rem;
+}
+
+.jps-overlap-media {
+  grid-row: 1;
+  grid-column: 5 / 13;
+  overflow: hidden;
+  border-radius: var(--jps-radius);
+}
+
+.jsprocket .jps-overlap-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.jps-overlap-card {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+  grid-column: 1 / 6;
+  padding: clamp(1.5rem, 3cqi, 2.5rem) clamp(1.25rem, 3cqi, 2.25rem);
+  border-radius: var(--jps-radius);
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #212529);
+  box-shadow: var(--jps-overlap-shadow);
+}
+
+.jps-overlap-right .jps-overlap-media { grid-column: 1 / 9; }
+.jps-overlap-right .jps-overlap-card { grid-column: 8 / 13; }
+
+[data-bs-theme="dark"] .jps-overlap-card {
+  background: var(--bs-tertiary-bg, #2b3035);
+  box-shadow: 0 18px 48px rgb(0 0 0 / .45), inset 0 0 0 1px rgb(255 255 255 / .06);
+}
+
+.jps-overlap-title { margin: 0 0 .75rem; font-size: clamp(1.25rem, 1rem + 1cqi, 1.75rem); }
+.jps-overlap-text { margin-bottom: 1.25rem; color: var(--bs-secondary-color, #6c757d); }
+.jps-overlap-text > :last-child { margin-bottom: 0; }
+.jps-overlap-link { margin: 0; }
+
+/* Ken Burns on the active image */
+.jps-overlap.jps-kenburns .carousel-item:is(.active, .carousel-item-next, .carousel-item-prev) .jps-overlap-img { animation: jps-overlap-zoom var(--jps-kenburns-duration) cubic-bezier(.3, 0, .4, 1) both; }
+
+/* The card glides in with every slide */
+.jps-overlap .carousel-item:is(.active, .carousel-item-next, .carousel-item-prev) .jps-overlap-card { animation: jps-overlap-card var(--jps-text-duration) var(--jps-text-ease) var(--jps-text-delay) both; }
+.jps-overlap-right .carousel-item:is(.active, .carousel-item-next, .carousel-item-prev) .jps-overlap-card { animation-name: jps-overlap-card-right; }
+
+@keyframes jps-overlap-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+@keyframes jps-overlap-card { from { opacity: 0; transform: translateX(-1.5rem); } to { opacity: 1; transform: none; } }
+@keyframes jps-overlap-card-right { from { opacity: 0; transform: translateX(1.5rem); } to { opacity: 1; transform: none; } }
+@keyframes jps-overlap-card-up { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
+
+/* Navigation below the slide */
+.jps-overlap-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .875rem;
+  margin-top: 1rem;
+}
+
+.jsprocket .jps-overlap-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: var(--jps-btn-radius, 50%);
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #212529);
+  transition: border-color .2s, color .2s;
+}
+
+.jsprocket .jps-overlap-arrow:hover {
+  border-color: var(--jps-accent, var(--bs-primary, #0d6efd));
+  color: var(--jps-accent, var(--bs-primary, #0d6efd));
+}
+
+.jps-overlap-glyph {
+  width: 1.1rem;
+  height: 1.1rem;
+  background: currentColor;
+  -webkit-mask: var(--jps-overlap-icon) center / contain no-repeat;
+  mask: var(--jps-overlap-icon) center / contain no-repeat;
+}
+
+.jps-overlap-prev { --jps-overlap-icon: var(--jps-icon-prev, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E")); }
+.jps-overlap-next { --jps-overlap-icon: var(--jps-icon-next, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")); }
+
+.jsprocket .jps-overlap .jps-overlap-dots {
+  position: static;
+  margin: 0;
+  gap: .5rem;
+}
+
+.jsprocket .jps-overlap .jps-overlap-dots [data-bs-target] {
+  width: .625rem;
+  height: .625rem;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bs-border-color, #dee2e6);
+  opacity: 1;
+  text-indent: 0;
+  transition: width .3s, background-color .3s;
+}
+
+.jsprocket .jps-overlap .jps-overlap-dots .active {
+  width: 1.625rem;
+  background: var(--jps-accent, var(--bs-primary, #0d6efd));
+}
+
+.jsprocket .jps-overlap .jps-play-toggle { position: static; }
+
+@container jps (max-width: 760px) {
+  .jps-overlap-slide { display: block; padding-block: 0 1.5rem; }
+  .jps-overlap-card { margin: -3rem 1rem 0; }
+  .jps-overlap .carousel-item:is(.active, .carousel-item-next, .carousel-item-prev) .jps-overlap-card { animation-name: jps-overlap-card-up; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-overlap .carousel-item :is(.jps-overlap-card, .jps-overlap-img) { animation: none !important; }
+}

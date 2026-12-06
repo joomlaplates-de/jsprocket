@@ -1,0 +1,334 @@
+/**
+ * JSprocket – backend: picture card picker for layouts and themes.
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jps-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+  max-width: 1100px;
+}
+
+.jps-picker-sm {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 220px));
+}
+
+.jps-picker-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--body-bg, #fff);
+  border: 2px solid var(--template-bg-dark-10, #dfe3e7);
+  border-radius: .5rem;
+  transition: border-color .2s, box-shadow .2s, translate .2s;
+}
+
+.jps-picker-card:hover {
+  border-color: var(--template-bg-dark-40, #9aa4b0);
+  translate: 0 -2px;
+  box-shadow: 0 .35rem 1rem rgb(0 0 0 / .08);
+}
+
+.jps-picker-card:has(input:checked) {
+  border-color: var(--template-link-color, #6354dc);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--template-link-color, #6354dc) 20%, transparent);
+}
+
+.jps-picker-card:has(input:focus-visible) {
+  outline: 3px solid var(--focus, #2a69b8);
+  outline-offset: 2px;
+}
+
+.jps-picker-image {
+  position: relative;
+  display: block;
+  aspect-ratio: 8 / 5;
+  background: #f6f7fb;
+  border-bottom: 1px solid var(--template-bg-dark-10, #dfe3e7);
+}
+
+.jps-picker-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jps-picker-noimage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  color: #c9cddd;
+}
+
+.jps-picker-check {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: .8rem;
+  color: #fff;
+  background: var(--template-link-color, #6354dc);
+  border-radius: 50%;
+  opacity: 0;
+  scale: .6;
+  transition: opacity .2s, scale .2s;
+}
+
+.jps-picker-card:has(input:checked) .jps-picker-check {
+  opacity: 1;
+  scale: 1;
+}
+
+.jps-picker-body {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .6rem .75rem .7rem;
+}
+
+.jps-picker-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+  font-weight: 600;
+}
+
+.jps-picker-title .badge {
+  font-weight: 500;
+}
+
+.jps-picker-desc {
+  font-size: .8125rem;
+  line-height: 1.35;
+  color: var(--template-text-light, #6c757d);
+}
+
+/* List view: small thumbnail in front of the layout name */
+.jps-list-thumb {
+  display: block;
+  width: 96px;
+  height: auto;
+  margin-bottom: .25rem;
+  border: 1px solid var(--template-bg-dark-10, #dfe3e7);
+  border-radius: .25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-picker-card,
+  .jps-picker-check {
+    transition: none;
+  }
+
+  .jps-picker-card:hover {
+    translate: none;
+  }
+}
+
+/* While the form reloads after choosing another layout */
+.jps-picker.is-reloading {
+  cursor: progress;
+}
+
+.jps-picker.is-reloading .jps-picker-card {
+  pointer-events: none;
+}
+
+.jps-picker.is-reloading .jps-picker-card:not(:has(input:checked)) {
+  opacity: .45;
+}
+
+.jps-picker.is-reloading .jps-picker-card:has(input:checked) .jps-picker-check {
+  animation: jps-picker-pulse .9s ease-in-out infinite;
+}
+
+@keyframes jps-picker-pulse {
+  50% { scale: .8; opacity: .6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-picker.is-reloading .jps-picker-card:has(input:checked) .jps-picker-check {
+    animation: none;
+  }
+}
+
+/* Cards hidden by the search (the card's display: flex would beat the hidden attribute) */
+.jps-picker-card[hidden] {
+  display: none;
+}
+
+a.jps-picker-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.jps-picker-card:focus-visible {
+  outline: 3px solid var(--focus, #2a69b8);
+  outline-offset: 2px;
+}
+
+.jps-picker-lg {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+  max-width: none;
+}
+
+/* Themes: small tiles in a row – picture and name only */
+.jps-picker-xs {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 170px));
+  gap: .75rem;
+}
+
+.jps-picker-xs .jps-picker-body {
+  padding: .4rem .6rem .5rem;
+}
+
+.jps-picker-xs .jps-picker-title {
+  font-size: .875rem;
+}
+
+.jps-picker-xs .jps-picker-check {
+  top: .35rem;
+  right: .35rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  font-size: .7rem;
+}
+
+/* ---- Search box ---------------------------------------------------------------------------- */
+.jps-search {
+  max-width: 26rem;
+}
+
+.jps-search-empty {
+  margin: 1rem 0 0;
+  color: var(--template-text-light, #6c757d);
+}
+
+/* ---- Compact layout field ------------------------------------------------------------------ */
+.jps-layoutfield {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  align-items: center;
+}
+
+.jps-layoutfield-current {
+  display: flex;
+  gap: .9rem;
+  align-items: center;
+  max-width: 36rem;
+  padding: .5rem .9rem .5rem .5rem;
+  background: var(--body-bg, #fff);
+  border: 1px solid var(--template-bg-dark-10, #dfe3e7);
+  border-radius: .5rem;
+}
+
+.jps-layoutfield-image {
+  flex: 0 0 auto;
+  overflow: hidden;
+  width: 112px;
+  aspect-ratio: 8 / 5;
+  background: #f6f7fb;
+  border-radius: .3rem;
+}
+
+.jps-layoutfield-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jps-layoutfield-body {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  min-width: 0;
+}
+
+/* ---- Dialog -------------------------------------------------------------------------------- */
+.jps-dialog {
+  width: min(1100px, calc(100vw - 2rem));
+  /* Fixed height: the dialog must not jump while the search filters the cards */
+  height: min(52rem, calc(100dvh - 3rem));
+  max-height: none;
+  padding: 0;
+  color: var(--body-color, #22262a);
+  background: var(--body-bg, #fff);
+  border: 0;
+  border-radius: .75rem;
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / .35);
+}
+
+.jps-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.jps-dialog::backdrop {
+  background: rgb(10 14 20 / .55);
+  backdrop-filter: blur(2px);
+}
+
+.jps-dialog-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--template-bg-dark-10, #dfe3e7);
+}
+
+.jps-dialog-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.jps-dialog-head .jps-search {
+  flex: 1 1 16rem;
+}
+
+.jps-dialog-head .btn-close {
+  margin-inline-start: auto;
+}
+
+.jps-dialog-body {
+  overflow: auto;
+  padding: 1.25rem;
+}
+
+.jps-dialog-body .jps-picker {
+  max-width: none;
+}
+
+[data-color-scheme="dark"] .jps-dialog-head .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ---- "New widget" page --------------------------------------------------------------------- */
+.jps-select-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.jps-select-intro {
+  margin: 0;
+  max-width: 40rem;
+}
+
+.jps-select .jps-search {
+  flex: 0 1 22rem;
+}

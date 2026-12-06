@@ -1,0 +1,183 @@
+/**
+ * JSprocket – layout "strips" (horizontal strip with scroll snap)
+ * (C) 2026 JoomlaPlates – GNU General Public License version 2 or later
+ */
+.jps-strips {
+  /* Visible entries: 1 on small widgets, up to the configured number on wide ones */
+  --jps-visible: 1;
+  display: grid;
+  gap: .75rem;
+}
+
+@container jps (min-width: 30rem) { .jps-strips { --jps-visible: min(2, var(--jps-per-view)); } }
+@container jps (min-width: 48rem) { .jps-strips { --jps-visible: min(3, var(--jps-per-view)); } }
+@container jps (min-width: 62rem) { .jps-strips { --jps-visible: min(4, var(--jps-per-view)); } }
+@container jps (min-width: 76rem) { .jps-strips { --jps-visible: var(--jps-per-view); } }
+
+.jps-strips-viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--jps-radius);
+}
+
+.jps-strips-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.jps-strips-viewport:focus-visible {
+  outline: 2px solid var(--bs-primary, #0d6efd);
+  outline-offset: 3px;
+}
+
+.jps-strips-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--jps-visible) - 1) * var(--jps-gap)) / var(--jps-visible));
+  gap: var(--jps-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jps-strip {
+  position: relative;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+/* Theme "default": text on the image */
+.jps-strip-overlay {
+  overflow: hidden;
+  border-radius: var(--jps-radius);
+  aspect-ratio: var(--jps-ratio, 4 / 3);
+  background: var(--bs-secondary-bg, #e9ecef);
+}
+
+.jps-strip-overlay .jps-strip-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform calc(var(--jps-duration) * 2) var(--jps-ease);
+}
+
+.jps-strip-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3rem 1rem 1rem;
+  color: #fff;
+  background: linear-gradient(to top, rgb(0 0 0 / .75), transparent);
+}
+
+.jps-strip-caption .jps-kicker {
+  display: block;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+
+.jps-strip-title {
+  margin: 0;
+  font-size: 1.15rem;
+  color: inherit;
+}
+
+.jps-strip-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.jps-strip-text {
+  display: -webkit-box;
+  margin-top: .35rem;
+  overflow: hidden;
+  font-size: .9rem;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.jps-strip-text > :last-child {
+  margin-bottom: 0;
+}
+
+.jps-strip-overlay:is(:hover, :focus-within) .jps-strip-img {
+  transform: scale(1.06);
+}
+
+/* Theme "cards" */
+.jps-strips .jps-media {
+  overflow: hidden;
+}
+
+.jps-strips .jps-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--jps-ratio, 4 / 3);
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.jps-strips .jps-card {
+  transition: transform var(--jps-duration) var(--jps-ease), box-shadow var(--jps-duration) var(--jps-ease);
+}
+
+.jps-strips .jps-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 .5rem 1.25rem rgb(0 0 0 / .1);
+}
+
+.jps-strips .jps-text > :last-child {
+  margin-bottom: 0;
+}
+
+/* Navigation */
+.jps-strips-nav {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.jps-strips-nav [data-prev],
+.jps-strips-nav [data-next] {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.jps-strips-dots {
+  display: flex;
+  gap: .35rem;
+}
+
+.jps-strips-dots button {
+  width: .6rem;
+  height: .6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  /* 80 % text colour on the page background: at least 3:1 in light and dark mode (WCAG 1.4.11) */
+  background: color-mix(in srgb, var(--bs-body-color, #212529) 80%, var(--bs-body-bg, #fff));
+  transition: width var(--jps-duration) var(--jps-ease), background-color var(--jps-duration) var(--jps-ease);
+}
+
+.jps-strips-dots button[aria-current="true"] {
+  width: 1.5rem;
+  background: var(--bs-primary, #0d6efd);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-strips-viewport { scroll-behavior: auto; }
+}
+
+.jps-strip-overlay :is(h2, h3, h4, h5, h6, .jps-subtitle) {
+  color: inherit;
+}

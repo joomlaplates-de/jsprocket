@@ -1,0 +1,1 @@
+-- JSprocket 0.4.0: no schema changes (layout preview graphics)
