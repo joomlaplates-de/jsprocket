@@ -22,7 +22,7 @@ Nothing is locked: the free version contains every layout with every option.
 
 ## Installation
 
-1. Download `pkg_jsprocket-<version>.zip` from the [releases](../../releases) or build it yourself (see below).
+1. Download [pkg_jsprocket.zip](https://github.com/joomlaplates-de/jsprocket/releases/latest/download/pkg_jsprocket.zip) from the latest release, choose a versioned archive from the [releases](../../releases), or build it yourself (see below).
 2. In Joomla go to **System → Install → Extensions** and upload the file.
 3. Go to **Components → JSprocket** and create your first widget.
 
@@ -38,7 +38,9 @@ Start with [Getting started](docs/getting-started.md). The [documentation](docs/
 ./build.sh
 ```
 
-This creates `dist/pkg_jsprocket-<version>.zip`, the installable package with component, module and content plugin, plus `dist/updates/pkg_jsprocket.xml` for the update server. Building needs `bash`, `zip` and `sha512sum`.
+This creates `dist/pkg_jsprocket-<version>.zip` and a byte-identical `dist/pkg_jsprocket.zip`, containing the component, module and content plugin. It also creates `dist/updates/pkg_jsprocket.xml` for the update server. Building needs `bash`, `zip` and `sha512sum`.
+
+When publishing a GitHub release, upload both ZIPs. Always attach `pkg_jsprocket.zip` to the latest release so the stable download link above keeps working as versions change. The package manifest inside the ZIP still contains the actual version number.
 
 ## Repository layout
 

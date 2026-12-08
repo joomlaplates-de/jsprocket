@@ -42,6 +42,11 @@ build_package() {
   (cd "$tmp" && zip -qr -X "$DIST/$pkg-$version.zip" .)
   rm -rf "$tmp"
   echo "  ✔ dist/$pkg-$version.zip"
+  if [[ "$pkg" == "pkg_jsprocket" ]]; then
+    # Upload this stable filename with every public release; keep the versioned archive too.
+    cp "$DIST/$pkg-$version.zip" "$DIST/$pkg.zip"
+    echo "  ✔ dist/$pkg.zip (stable public download filename)"
+  fi
   write_update_xml "$pkg" "$version"
 }
 
