@@ -54,7 +54,11 @@ When publishing a GitHub release, upload both ZIPs. Always attach `pkg_jsprocket
 
 ## JSprocket Pro
 
-JSprocket Pro is an optional paid add-on. It adds content sources: Joomla articles with custom fields, categories, contacts, tagged content and RSS / JSON feeds. You install it on top of the free version. More at [joomlaplates.com](https://www.joomlaplates.com).
+JSprocket Pro is an optional paid add-on. It adds content sources: Joomla articles with custom fields, categories, contacts, tagged content and RSS / JSON feeds. You install it on top of the free version. More at [jsprocket.com](https://jsprocket.com/).
+
+## Support
+
+Read the [online documentation](https://jsprocket.com/docs/) and [FAQ](https://jsprocket.com/docs/faq/) first. For free-version help, public bug reports and feature requests, use [GitHub Issues](https://github.com/joomlaplates-de/jsprocket/issues). Active Pro customers can use [Pro email support](https://jsprocket.com/index.php/pro-support).
 
 ## License
 
